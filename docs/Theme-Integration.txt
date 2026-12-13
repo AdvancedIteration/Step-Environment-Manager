@@ -1,0 +1,149 @@
+Theme integration — Manager/theme.json
+======================================
+
+日本語
+テーマ作者向けのデータ形式です（通常の利用者は編集不要です）。
+対象テーマのフォルダ内に `Manager/theme.json` を配置します。`AdditionalFolders` や
+ジャンクション経由で参照されるテーマでも、実体フォルダ内の定義を読み込みます。
+操作対象ゲームの切り替え時、または「推奨設定」タブの再読込時に読み込まれます（読み込みだけでは設定は保存されません）。
+
+必須：`schema_version=1`、`id`（英数字・`_`・`-`）。任意：`name`、`default_preset`。
+`presets` は推奨プリセットの配列です。各要素に `schema_version`、`id`、`name`、`description`、
+`theme`（実際のテーマフォルダ名）、`engines`（`outfox` / `itgmania` / `stepmania`）、`native`、`theme_values` を指定します。
+`native` は `Preferences.ini` に既に存在する対応項目のみを対象とし、未知・未対応のキーは追加しません。
+`theme_values` は `Save/UserPrefs/<テーマ名>/<キー>.cfg` に保存される設定値です。
+`recommendations` は画面表示用の参考推奨値であり、ファイルへ直接書き込まれる項目ではありません。
+プリセットを選択し、変更案を確認して適用すると保存されます（変更前の設定は管理ツール側にバックアップされます）。
+画面解像度・判定オフセット・コントローラー割り当てなど、環境ごとに異なる項目を一律変更する推奨値は設定しないでください。
+
+assetsは読取専用の必要素材一覧です。id、name、scope、path、kindを指定します。
+scope：theme / noteskins / announcers / stages / characters。
+pathはその素材ルートからの相対パスです。*などのglobを使用できます。
+kindはfileまたはdirectory。descriptionは任意の短い説明です。
+一致が1件以上あれば導入あり、0件なら不足と表示します。
+存在確認なので、完全なファイル構成や動画の再生可否は保証しません。
+絶対パス・..・ドライブ指定・範囲外へ逃げる内部リンクは使用できません。
+
+`compatibility=a3-ai-v1` は A3 AI 専用の組み込み互換処理を選択する識別子です。
+他のテーマには指定できず、新しい実行処理や外部プログラムを登録することもできません。
+`material_reference` は A3 AI の素材照合に使用するテーマ内のJSON基準ファイルを指定します。
+パッチの許可ハッシュ・バックアップ・復元処理は管理ツール側で管理され、テーマ定義から Lua・Python・外部コマンド等は実行されません。
+定義の形式が不正な場合は推奨設定は適用されず、汎用の「素材の存在確認」のみ利用できます。
+
+English
+For theme authors (general users do not need to edit this file).
+Place Manager/theme.json inside the target theme folder. Themes referenced via
+AdditionalFolders or directory junctions are also supported. Switching games or
+reloading Recommended settings reads this file; loading alone never modifies settings.
+
+Required: schema_version=1 and an id (alphanumeric, _, or -). Optional: name, default_preset.
+Each presets entry includes schema_version, id, name, description, theme (exact
+theme folder name), engines (outfox/itgmania/stepmania), native, and theme_values.
+Only existing supported native preferences can be modified; unknown keys are not
+added. theme_values are written to Save/UserPrefs/<theme>/<key>.cfg.
+recommendations provides display-only reference values. Changes are reviewed before
+applying, and backups are stored in Manager. Avoid prescribing resolution, timing
+offsets, or device assignments uniformly across user environments.
+
+Each assets entry includes id, name, scope, path, and kind (description is optional).
+Scopes: theme, noteskins, announcers, stages, characters. path is a relative glob
+pattern, and kind is file or directory. At least one match counts as installed (it
+does not verify file contents or playback compatibility). Absolute paths, parent
+directory traversal (..), and links pointing outside the allowed root are rejected.
+
+compatibility=a3-ai-v1 is reserved exclusively for A3 AI's built-in handlers.
+material_reference specifies its theme-local JSON asset reference. Other themes
+cannot register custom executable handlers; patch allowlists, backups, and
+restoration remain managed by Manager, and no Lua, Python, or shell commands are
+executed from theme definitions. Invalid definitions cannot be applied, though
+standard asset presence checks remain available.
+
+한국어
+테마 제작자용 데이터 형식입니다(일반 사용자는 편집할 필요가 없습니다).
+대상 테마 폴더 안에 Manager/theme.json을 배치합니다. AdditionalFolders나 정션으로
+참조되는 테마도 실제 폴더의 정의를 읽어 들입니다. 대상 게임 전환 또는 권장 설정
+다시 불러오기 시 파일을 읽으며, 불러오기만으로는 설정이 변경되지 않습니다.
+
+필수 항목: schema_version=1, id(영숫자·_·-). 선택 항목: name, default_preset.
+presets 각 항목에는 schema_version, id, name, description, theme(실제 테마 폴더명),
+engines(outfox/itgmania/stepmania), native, theme_values를 지정합니다.
+native는 Preferences.ini에 이미 존재하는 지원 항목만 변경하며 알 수 없는 키는 추가하지
+않습니다. theme_values는 Save/UserPrefs/<테마명>/<키>.cfg에 저장되는 값입니다.
+recommendations는 화면 표시용 참고 권장값입니다. 변경안을 확인하고 적용하면 저장되며
+백업은 관리 도구에 보관됩니다. 해상도·판정 오프셋·기기 할당은 일괄 권장하지 마세요.
+
+assets 각 항목에는 id, name, scope, path, kind를 지정합니다(description은 선택).
+scope: theme / noteskins / announcers / stages / characters. path는 상대 glob 패턴,
+kind는 file 또는 directory입니다. 1개 이상 일치하면 설치됨으로 표시하지만 전체 파일 구성이나
+재생 호환성까지 보장하지는 않습니다. 절대 경로, 상위 폴더 이동(..), 허용 루트 밖을
+가리키는 링크는 사용할 수 없습니다.
+
+compatibility=a3-ai-v1은 A3 AI 전용 내장 호환 처리를 선택하는 식별자입니다.
+다른 테마에는 지정할 수 없으며 새로운 실행 처리도 등록할 수 없습니다. material_reference는
+A3 AI의 소재 대조에 사용하는 테마 내 JSON 기준 파일입니다. 패치 허용 해시·백업·복원은
+관리 도구가 관리하며 테마 정의에서 Lua·Python·외부 명령은 실행하지 않습니다.
+정의 형식이 잘못된 경우 권장값은 적용되지 않으며 범용 소재 존재 확인만 사용할 수 있습니다.
+
+Minimal example / 最小例 / 최소 예
+----------------------------------
+{
+  "schema_version": 1,
+  "id": "example-theme",
+  "default_preset": "standard",
+  "presets": [{
+    "schema_version": 1,
+    "id": "standard",
+    "name": "Example Standard",
+    "description": "Review current and proposed settings before applying.",
+    "theme": "Example Theme",
+    "engines": ["outfox", "itgmania", "stepmania"],
+    "native": {"SongsPerPlay": "3"},
+    "theme_values": {"ExampleOption": "On"}
+  }],
+  "assets": [{
+    "id": "banner",
+    "name": "Banner image",
+    "scope": "theme",
+    "path": "Graphics/banner.png",
+    "kind": "file"
+  }]
+}
+
+
+Asset sources / 素材の配布元 / 소재 배포처
+-----------------------------------------
+sources maps each source id to {name, url, installer?}, referenced by an asset's
+source field. url must use HTTP(S) without embedded credentials. installer may be
+"sch" or "selection"; omit it for manual installation from the linked page.
+Executable installers, scripts, and arbitrary ZIP extraction paths cannot be specified.
+
+`sources` に配布元IDと `name`・`url` を定義し、`assets` の `source` から参照します。
+`installer` には `sch` または `selection` のみ指定でき、省略時は配布ページへのリンク案内のみとなります。
+配布元の追加・変更はテーマ定義内で管理され、外部インストーラーやコマンドは指定できません。
+
+sources에 배포처 ID와 name·url을 정의하고 assets의 source에서 참조합니다.
+installer는 sch 또는 selection만 지정할 수 있으며 생략하면 배포처 링크만 안내합니다.
+배포처 추가·수정은 테마 정의 내에서 관리하며 외부 설치 프로그램이나 명령은 지정할 수 없습니다.
+
+Example:
+"sources": {"skin": {"name": "Skin source", "url": "https://example.com/skin", "installer": "sch"}}
+An asset entry then includes "source": "skin".
+
+
+settings_ui（任意のデータ専用UI定義）
+hide_native: settings_catalog.ROWS 内の既存キーの配列。例: ["Theme"]。
+hide_theme: 自身の presets.theme_values に含まれるキーの配列。
+options: {"TimingMode": ["ENGINE", "DDR"]} のような保存値の配列。
+labels: {"TimingMode": {"ENGINE": "ENGINE", "DDR": "DDR"}} のような任意の表示名マップ。
+未定義の参照、空または重複した選択肢、選択肢外のプリセット値、重複した表示名、未知のUIフィールドがある場合は定義全体がエラーになります（スクリプトやコマンドは実行されません）。
+選択肢定義のないテーマ独自設定は読み取り専用となり、画面上での編集対象にはなりません。また、非表示にしたテーマ項目は設定の適用・未設定補完の対象から除外されます。
+編集対象のテーマはツール側の選択状態で管理され、適用時にゲーム本体の現在テーマと異なる場合のみ切り替え確認を行います。
+
+
+Author editor / 作者向け編集 / 제작자 편집
+Open Theme setup → For theme authors to edit, duplicate, validate/save, or restore presets.
+Per-preset recommendations override top-level recommendations (display hints); native takes precedence.
+Per-preset visibility overrides settings_ui.hide_native/hide_theme, while options and labels remain shared.
+Example preset fields: "recommendations": {"SongsPerPlay":"3"}, "visibility": {"hide_native":["Theme"],"hide_theme":["TimingMode"]}.
+作者向け画面ではテーマ定義（theme.json）のみを保存します。ゲームの現在の設定値は通常の設定画面から適用してください。
+제작자 화면에서는 테마 정의(theme.json)만 저장합니다. 게임의 현재 설정값은 일반 설정 화면에서 적용하세요.

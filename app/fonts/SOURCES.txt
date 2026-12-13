@@ -1,0 +1,7 @@
+Pretendard Regular and Bold
+https://github.com/orioncactus/pretendard
+License: Pretendard-LICENSE.txt
+Loaded privately for the Manager process.
+Noto Sans JP and Verdana use the installed Windows fonts.
+
+SEM-NotoSansJP-Regular.ttf / Bold.ttf: static weight 400/700 instances of the bundled NotoSansJP-VF.ttf, generated with fontTools. Renamed SEM Noto Sans JP. Covered by NotoSansJP-LICENSE.txt.

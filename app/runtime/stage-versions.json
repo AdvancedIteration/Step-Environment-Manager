@@ -1,0 +1,2228 @@
+{
+  "source": "Enciso0720DDR v1.1.SuperPhase (including Just Updated Content)",
+  "files": {
+    "DanceStages/(SN) GLOW 1/Cameras.lua": {
+      "baseline": "3691302b1d8b5c9ff6099bf24bd9a0f87a78e8c78e4a5fe87197e2a94ce40056",
+      "accepted": [
+        {
+          "size": 2247,
+          "sha256": "64e8f48986e753ed32179ac8c1c97365ad81bb2a44e3ea465db1cda792d0c2f9"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_A1.txt": {
+      "baseline": "56a125e87b8203f7ebcecffc0834a849007bef43854e9e956681d6155a05021a",
+      "accepted": [
+        {
+          "size": 234839,
+          "sha256": "1bc521e27b1a162a005ebc62b75eabbdf282aabcd604c40582db15d4ce00af03"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_A2.txt": {
+      "baseline": "ad39aea2e6cd13c666b95703e2a3fb5b4caaafa8d3c8670489d65a1b8deb06af",
+      "accepted": [
+        {
+          "size": 180286,
+          "sha256": "070c1595c2a18bf29382a710b25d0594c1f74b8bcc3039eeaf5b38bd3f43f709"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_B1.txt": {
+      "baseline": "5bb616523814ad2c33b5544a2e6607007f5cab8672eecb8ec9a97ed052a52155",
+      "accepted": [
+        {
+          "size": 21360,
+          "sha256": "f681e44dfd45bb05894f33b0bfadeeb675a3fe614f70aec50fb1057dd3d98c45"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_C.txt": {
+      "baseline": "f4cb2f585924402c934a924a472200df7eb1bf49d1ebb496b79321da86acff84",
+      "accepted": [
+        {
+          "size": 1394,
+          "sha256": "05c0bdd17fb038b19cbe2962fe05cc048902a234ab99f27b84746a9eb8952b55"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_E1.txt": {
+      "baseline": "7378d4b794948c5c78a82b3c19c3b0fa8bab72a11301f5fc8eb99d38c684b663",
+      "accepted": [
+        {
+          "size": 25887,
+          "sha256": "df0a9a9a0f32a4813cf4cf7983c8a7a4af17cd4146c9a8ca7bc9ead055550e03"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_E2.txt": {
+      "baseline": "9f2c9f166e35f4f09637da426c44dce6376f1a4314dc6e11070ed91ebdf45907",
+      "accepted": [
+        {
+          "size": 30476,
+          "sha256": "4549038d6fc21bb0853576dd35aa15f331d68898c1caa5c97fd43113d2c6ed9a"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_E3.txt": {
+      "baseline": "7876915015a6829bd2d48c079f24d4433109940d644cd0d49608c4f61caabb38",
+      "accepted": [
+        {
+          "size": 18929,
+          "sha256": "b45a5b33e9f979d820128267328b5550f35d6de723e9ea49e7f6068e3dda7653"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_F1.txt": {
+      "baseline": "8d675d58d951fd1402800dead01a3eb69b2bce128e8f5a5e538001c0884810e4",
+      "accepted": [
+        {
+          "size": 1367,
+          "sha256": "79bf8596cb71cb0a752caf2b9cfbaabadcae9869c1fb83c23a7ddd05dede1da7"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Map_F2.txt": {
+      "baseline": "c229cfb91cdbbe963183b14eb3b1884072781411e32855f39e01930c135c178e",
+      "accepted": [
+        {
+          "size": 1366,
+          "sha256": "50c53571e54dc7f0a0e4a0f790ec5264e43cc88dd3206bd8ad8b53491e00165d"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 1/Stage.ini": {
+      "baseline": "6b7767c0e9a1b0df3d907f99dcace448fb06e29be56666f69ab0f16ceb6609c1",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "19ab7108b271dfdd00bfd7d712ef06c96b2741d5c1f7243211d07613e46f0b77"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Cameras.lua": {
+      "baseline": "3691302b1d8b5c9ff6099bf24bd9a0f87a78e8c78e4a5fe87197e2a94ce40056",
+      "accepted": [
+        {
+          "size": 2247,
+          "sha256": "64e8f48986e753ed32179ac8c1c97365ad81bb2a44e3ea465db1cda792d0c2f9"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_A1.txt": {
+      "baseline": "56a125e87b8203f7ebcecffc0834a849007bef43854e9e956681d6155a05021a",
+      "accepted": [
+        {
+          "size": 234839,
+          "sha256": "1bc521e27b1a162a005ebc62b75eabbdf282aabcd604c40582db15d4ce00af03"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_A2.txt": {
+      "baseline": "ad39aea2e6cd13c666b95703e2a3fb5b4caaafa8d3c8670489d65a1b8deb06af",
+      "accepted": [
+        {
+          "size": 180286,
+          "sha256": "070c1595c2a18bf29382a710b25d0594c1f74b8bcc3039eeaf5b38bd3f43f709"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_B1.txt": {
+      "baseline": "5bb616523814ad2c33b5544a2e6607007f5cab8672eecb8ec9a97ed052a52155",
+      "accepted": [
+        {
+          "size": 21360,
+          "sha256": "f681e44dfd45bb05894f33b0bfadeeb675a3fe614f70aec50fb1057dd3d98c45"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_C.txt": {
+      "baseline": "f4cb2f585924402c934a924a472200df7eb1bf49d1ebb496b79321da86acff84",
+      "accepted": [
+        {
+          "size": 1394,
+          "sha256": "05c0bdd17fb038b19cbe2962fe05cc048902a234ab99f27b84746a9eb8952b55"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_E1.txt": {
+      "baseline": "7378d4b794948c5c78a82b3c19c3b0fa8bab72a11301f5fc8eb99d38c684b663",
+      "accepted": [
+        {
+          "size": 25887,
+          "sha256": "df0a9a9a0f32a4813cf4cf7983c8a7a4af17cd4146c9a8ca7bc9ead055550e03"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_E2.txt": {
+      "baseline": "9f2c9f166e35f4f09637da426c44dce6376f1a4314dc6e11070ed91ebdf45907",
+      "accepted": [
+        {
+          "size": 30476,
+          "sha256": "4549038d6fc21bb0853576dd35aa15f331d68898c1caa5c97fd43113d2c6ed9a"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_E3.txt": {
+      "baseline": "7876915015a6829bd2d48c079f24d4433109940d644cd0d49608c4f61caabb38",
+      "accepted": [
+        {
+          "size": 18929,
+          "sha256": "b45a5b33e9f979d820128267328b5550f35d6de723e9ea49e7f6068e3dda7653"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_F1.txt": {
+      "baseline": "8d675d58d951fd1402800dead01a3eb69b2bce128e8f5a5e538001c0884810e4",
+      "accepted": [
+        {
+          "size": 1367,
+          "sha256": "79bf8596cb71cb0a752caf2b9cfbaabadcae9869c1fb83c23a7ddd05dede1da7"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Map_F2.txt": {
+      "baseline": "c229cfb91cdbbe963183b14eb3b1884072781411e32855f39e01930c135c178e",
+      "accepted": [
+        {
+          "size": 1366,
+          "sha256": "50c53571e54dc7f0a0e4a0f790ec5264e43cc88dd3206bd8ad8b53491e00165d"
+        }
+      ]
+    },
+    "DanceStages/(SN) GLOW 2/Stage.ini": {
+      "baseline": "2246b00dedd8c96f929cd3e2838ba2dcb5c77c371c94f0114885ec71ba52ecd6",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "482f7ce8b2f466f3ac90de5e8b91d9360557b2318b5afc7ae3a1d2d64852dd25"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Cameras.lua": {
+      "baseline": "1bc942fbf3184df27e0db9d715f14573c0a0469dfc06de26882085e96a64b419",
+      "accepted": [
+        {
+          "size": 2534,
+          "sha256": "db593701e0d8d6f302a8979d6011f7432c718ada06d864a4c43db4587d62ecfd"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_A1.txt": {
+      "baseline": "cc596e5c20ae2e5ea3d3eea0cccbe595a9805c6cf27afcc8f699370e4021f6f0",
+      "accepted": [
+        {
+          "size": 178766,
+          "sha256": "7fb291efae02f80eb4d91789b19ab0894ac395f7a961a4f3c7d437a16c2d1541"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_A2.txt": {
+      "baseline": "fd9139e2fa073f10fa5d7eecc89318bf7651859bfe94bfef83242dc380a06724",
+      "accepted": [
+        {
+          "size": 89186,
+          "sha256": "997b1615b3591dbaa32b1fa40b739c861b5adcf17220a19ba809fb6691ba227f"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_B.txt": {
+      "baseline": "00b4e34e0144e9baf340771eae844d4b5cce64fda276f437c7c0f12d276b54df",
+      "accepted": [
+        {
+          "size": 9001,
+          "sha256": "b62102636980a82032a8226644139136f87e248d6a572fd3990f767effefabf9"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_C1.txt": {
+      "baseline": "720848c035522f4628cc05e32c4b4fa697939df89879975df14a54269033856a",
+      "accepted": [
+        {
+          "size": 1399,
+          "sha256": "c1da47693a59245f8497f2a1e483d72b9e817fe8a5eb600661cbcda4fb22a108"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_C2.txt": {
+      "baseline": "2ea0515242d1900509ec15e9beba9a094007fe1cb99d0138b7c1c3bc25252fb5",
+      "accepted": [
+        {
+          "size": 48451,
+          "sha256": "1db1cd5d9c72650b18973db10ed90106934aff87d37777aac9c6beb4ad72fc93"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_C3.txt": {
+      "baseline": "287e54de3f8db2a6c195b4199ab46bda968d64b2f6383c9eb4d8e505ea74ce69",
+      "accepted": [
+        {
+          "size": 37811,
+          "sha256": "846cf59ec86dd210fd419eb9444639e1926d78fa57f0486df5abab419b29780f"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_C4.txt": {
+      "baseline": "e436c41626f4468aee8b122cb1048becd8669dc564798a10cdbec927396f1f85",
+      "accepted": [
+        {
+          "size": 10976,
+          "sha256": "e0b98944b64c0381396eb21192d89028ffba82a8a720aff8424bcd3854ebf637"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_D.txt": {
+      "baseline": "c50f895962c51549635cfe5f0bc457fe9d0bd28904545b20c7cdefc0fe6636f3",
+      "accepted": [
+        {
+          "size": 7547,
+          "sha256": "478449d79eae00ba68ebb27c2c2d649a0b21c4d397541f9b6f453e44f3d8f5fe"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_E.txt": {
+      "baseline": "ac6a044cd00b72c6a3cf1054def4b1ce4e0c728a7db2b635b02dcf44fae78527",
+      "accepted": [
+        {
+          "size": 2211,
+          "sha256": "2db2a382529e864eecb42142d67e812c13ad61cd03c811591f38afc547779453"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_F1.txt": {
+      "baseline": "6875a8069a9f7e45abb8032665d7b4e89984e6670ed9c33660c2391e1bafe7eb",
+      "accepted": [
+        {
+          "size": 154873,
+          "sha256": "e94fad5db4b2a33d143126fee31c14ffcde9484c10216d3e48ea7f2dec86ab9a"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Map_F2.txt": {
+      "baseline": "52ba00eaafb504dab8affd45149869be52a2ce35d62494fdbac7350b776d96ae",
+      "accepted": [
+        {
+          "size": 154873,
+          "sha256": "71444ebd2dfabac652b22e024e58dcd33a9ed0ef758f098c54df2bdaed621bbc"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Slider.ini": {
+      "baseline": "31c4d81f9ced8c6c48f53102957d015336ad7894e17735f734d6a1dc1316fde1",
+      "accepted": [
+        {
+          "size": 69,
+          "sha256": "553c5c5065c5cb2f164c74b7206a0e21287497878e2b8600110b52dbaaed3ba3"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 1/Stage.ini": {
+      "baseline": "7d4fbcc0b120732dca355a4f9d6d96acc6d4441f3f761c4db57da801c0471791",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "991184caf7eff669d7967c655d22aa2e515bb17fdf1c9c4067b1da4e097d7b3c"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Cameras.lua": {
+      "baseline": "a95b2366b67d52a04944df9a4719f6eaa2924e5c674aba45b16a8f1ae818d9b6",
+      "accepted": [
+        {
+          "size": 2574,
+          "sha256": "5f84f3fa751c706f870bf5738aa7204f45b4e3b325bb4199a6709a3ab9e76855"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_A1.txt": {
+      "baseline": "cc596e5c20ae2e5ea3d3eea0cccbe595a9805c6cf27afcc8f699370e4021f6f0",
+      "accepted": [
+        {
+          "size": 178766,
+          "sha256": "7fb291efae02f80eb4d91789b19ab0894ac395f7a961a4f3c7d437a16c2d1541"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_A2.txt": {
+      "baseline": "fd9139e2fa073f10fa5d7eecc89318bf7651859bfe94bfef83242dc380a06724",
+      "accepted": [
+        {
+          "size": 89186,
+          "sha256": "997b1615b3591dbaa32b1fa40b739c861b5adcf17220a19ba809fb6691ba227f"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_B.txt": {
+      "baseline": "00b4e34e0144e9baf340771eae844d4b5cce64fda276f437c7c0f12d276b54df",
+      "accepted": [
+        {
+          "size": 9001,
+          "sha256": "b62102636980a82032a8226644139136f87e248d6a572fd3990f767effefabf9"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_C1.txt": {
+      "baseline": "720848c035522f4628cc05e32c4b4fa697939df89879975df14a54269033856a",
+      "accepted": [
+        {
+          "size": 1399,
+          "sha256": "c1da47693a59245f8497f2a1e483d72b9e817fe8a5eb600661cbcda4fb22a108"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_C2.txt": {
+      "baseline": "2ea0515242d1900509ec15e9beba9a094007fe1cb99d0138b7c1c3bc25252fb5",
+      "accepted": [
+        {
+          "size": 48451,
+          "sha256": "1db1cd5d9c72650b18973db10ed90106934aff87d37777aac9c6beb4ad72fc93"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_C3.txt": {
+      "baseline": "287e54de3f8db2a6c195b4199ab46bda968d64b2f6383c9eb4d8e505ea74ce69",
+      "accepted": [
+        {
+          "size": 37811,
+          "sha256": "846cf59ec86dd210fd419eb9444639e1926d78fa57f0486df5abab419b29780f"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_C4.txt": {
+      "baseline": "e436c41626f4468aee8b122cb1048becd8669dc564798a10cdbec927396f1f85",
+      "accepted": [
+        {
+          "size": 10976,
+          "sha256": "e0b98944b64c0381396eb21192d89028ffba82a8a720aff8424bcd3854ebf637"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_D.txt": {
+      "baseline": "c50f895962c51549635cfe5f0bc457fe9d0bd28904545b20c7cdefc0fe6636f3",
+      "accepted": [
+        {
+          "size": 7547,
+          "sha256": "478449d79eae00ba68ebb27c2c2d649a0b21c4d397541f9b6f453e44f3d8f5fe"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_E.txt": {
+      "baseline": "ac6a044cd00b72c6a3cf1054def4b1ce4e0c728a7db2b635b02dcf44fae78527",
+      "accepted": [
+        {
+          "size": 2211,
+          "sha256": "2db2a382529e864eecb42142d67e812c13ad61cd03c811591f38afc547779453"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_F1.txt": {
+      "baseline": "6875a8069a9f7e45abb8032665d7b4e89984e6670ed9c33660c2391e1bafe7eb",
+      "accepted": [
+        {
+          "size": 154873,
+          "sha256": "e94fad5db4b2a33d143126fee31c14ffcde9484c10216d3e48ea7f2dec86ab9a"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Map_F2.txt": {
+      "baseline": "52ba00eaafb504dab8affd45149869be52a2ce35d62494fdbac7350b776d96ae",
+      "accepted": [
+        {
+          "size": 154873,
+          "sha256": "71444ebd2dfabac652b22e024e58dcd33a9ed0ef758f098c54df2bdaed621bbc"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Slider.ini": {
+      "baseline": "31c4d81f9ced8c6c48f53102957d015336ad7894e17735f734d6a1dc1316fde1",
+      "accepted": [
+        {
+          "size": 69,
+          "sha256": "553c5c5065c5cb2f164c74b7206a0e21287497878e2b8600110b52dbaaed3ba3"
+        }
+      ]
+    },
+    "DanceStages/(SN) NITRO 2/Stage.ini": {
+      "baseline": "05a4e84063ab15a6f5bd1c9062d03ab10ce5f3a22b8be13db834d52c473d16b0",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "4d38152497ff7d60d1219442e6e98394deb3a36bc30e55ab0f43162cd389ab3c"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Cameras.lua": {
+      "baseline": "a9607c527f14ce8f16015fe13308aaf78134dfb6e39294ed23802d9d0ae85cbb",
+      "accepted": [
+        {
+          "size": 2534,
+          "sha256": "86d30e706fa78f71fdc5faa2ab40aab3e412ac06998777c433d8b1a9d2a39f81"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/LIGHT.ini": {
+      "baseline": "2c303fe870f41dbdbff58f5b36c8607f314f108e36cca57a6f353c09c584a745",
+      "accepted": [
+        {
+          "size": 67,
+          "sha256": "5a39f85b90c44608b604559fa0a2bf6f1d90b7f4d02f2f400580191e06214c3e"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Map_A.txt": {
+      "baseline": "be54beffe2aea0d7fe20f54a7da3eaa0c9b4334b1c1984e8bcdcbb9817c82682",
+      "accepted": [
+        {
+          "size": 2824,
+          "sha256": "acb518c501be7e177736d443b12198532426103f6ca5a468266db92902ff9dc6"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Map_B1.txt": {
+      "baseline": "c7e1aff55aade20cd00a030f0e97a33be8afe3a959a4b84773c0771f33544367",
+      "accepted": [
+        {
+          "size": 77491,
+          "sha256": "0ea4dc5f874cfde7df55d66daf4bd5d886f956e888560154529f1b817f0565f9"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Map_B2.txt": {
+      "baseline": "7f872400eba7c758ef61cab02a625a6429f5ecc4e6e2a78f4bbd6ee610e6ea09",
+      "accepted": [
+        {
+          "size": 75562,
+          "sha256": "3f57c923f48a5aedef96f429e2348d6b303fa9f78c2b8c8bd3ef67bc055ccda7"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Map_B3.txt": {
+      "baseline": "3387a32f87e92d342ab0bc24f8fb37bcb496d168ab195cb4a0571f8e22e6f6da",
+      "accepted": [
+        {
+          "size": 76825,
+          "sha256": "a9fa0a203f9cd23c52a903a187a40ea36bc91870b20cad6991459c3ca7d5a52a"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Map_C.txt": {
+      "baseline": "487ab00722c3811134bf809ae68a3b2916454cf2011dac9aea66d741bda2e84a",
+      "accepted": [
+        {
+          "size": 28216,
+          "sha256": "ea142a118b9a531aebd4379f87b3d254d0da478bef9a9d8b1d9be60e61295945"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Map_D.txt": {
+      "baseline": "6b78433df2f0b911ee8685dc0783df4113cbc65b53371acf47258da05cadf3c3",
+      "accepted": [
+        {
+          "size": 9163,
+          "sha256": "571bc0547aa2f1d68238914ad037b0e50cbb1c12ca9bb8035a1ebd20e2a9c6dc"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/MOVEMENT.ini": {
+      "baseline": "5df166d3040018c97eb3962fe67f3d773eabb72b33213242911d7a0cf7c958c1",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "d7e5cbb3edd93c5ac0f11a3d4f3f25e776adeef477acf6b814685c43f4101fcd"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 1/Stage.ini": {
+      "baseline": "2246b00dedd8c96f929cd3e2838ba2dcb5c77c371c94f0114885ec71ba52ecd6",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "482f7ce8b2f466f3ac90de5e8b91d9360557b2318b5afc7ae3a1d2d64852dd25"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Cameras.lua": {
+      "baseline": "a9607c527f14ce8f16015fe13308aaf78134dfb6e39294ed23802d9d0ae85cbb",
+      "accepted": [
+        {
+          "size": 2534,
+          "sha256": "86d30e706fa78f71fdc5faa2ab40aab3e412ac06998777c433d8b1a9d2a39f81"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/LIGHT.ini": {
+      "baseline": "2c303fe870f41dbdbff58f5b36c8607f314f108e36cca57a6f353c09c584a745",
+      "accepted": [
+        {
+          "size": 67,
+          "sha256": "5a39f85b90c44608b604559fa0a2bf6f1d90b7f4d02f2f400580191e06214c3e"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Map_A.txt": {
+      "baseline": "be54beffe2aea0d7fe20f54a7da3eaa0c9b4334b1c1984e8bcdcbb9817c82682",
+      "accepted": [
+        {
+          "size": 2824,
+          "sha256": "acb518c501be7e177736d443b12198532426103f6ca5a468266db92902ff9dc6"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Map_B1.txt": {
+      "baseline": "c7e1aff55aade20cd00a030f0e97a33be8afe3a959a4b84773c0771f33544367",
+      "accepted": [
+        {
+          "size": 77491,
+          "sha256": "0ea4dc5f874cfde7df55d66daf4bd5d886f956e888560154529f1b817f0565f9"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Map_B2.txt": {
+      "baseline": "7f872400eba7c758ef61cab02a625a6429f5ecc4e6e2a78f4bbd6ee610e6ea09",
+      "accepted": [
+        {
+          "size": 75562,
+          "sha256": "3f57c923f48a5aedef96f429e2348d6b303fa9f78c2b8c8bd3ef67bc055ccda7"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Map_B3.txt": {
+      "baseline": "3387a32f87e92d342ab0bc24f8fb37bcb496d168ab195cb4a0571f8e22e6f6da",
+      "accepted": [
+        {
+          "size": 76825,
+          "sha256": "a9fa0a203f9cd23c52a903a187a40ea36bc91870b20cad6991459c3ca7d5a52a"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Map_C.txt": {
+      "baseline": "487ab00722c3811134bf809ae68a3b2916454cf2011dac9aea66d741bda2e84a",
+      "accepted": [
+        {
+          "size": 28216,
+          "sha256": "ea142a118b9a531aebd4379f87b3d254d0da478bef9a9d8b1d9be60e61295945"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Map_D.txt": {
+      "baseline": "6b78433df2f0b911ee8685dc0783df4113cbc65b53371acf47258da05cadf3c3",
+      "accepted": [
+        {
+          "size": 9163,
+          "sha256": "571bc0547aa2f1d68238914ad037b0e50cbb1c12ca9bb8035a1ebd20e2a9c6dc"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/MOVEMENT.ini": {
+      "baseline": "5df166d3040018c97eb3962fe67f3d773eabb72b33213242911d7a0cf7c958c1",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "d7e5cbb3edd93c5ac0f11a3d4f3f25e776adeef477acf6b814685c43f4101fcd"
+        }
+      ]
+    },
+    "DanceStages/(SN) PHANTOM 2/Stage.ini": {
+      "baseline": "57f7e3ec48c432e6ad152e5fb1e3cd5316a1afd6c0ff56f6ad0c32f976ce82ab",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "445a22c1f0d8b38136fd4ddc8be762c281c60d489907a71791ea256b273b06c2"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 1/Cameras.lua": {
+      "baseline": "a4446a26ab305e20bfcb41ef6b1876f971865721e7b173940aa981a8c468175b",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "7c6f4a06189e6af35165837c413e61e5a85dcf12d2d18ebf2fc5934c2032e4a0"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 1/LIGHT.ini": {
+      "baseline": "ecac272f69e42fdf900105ccaf9e9338c8aa5d71c48e984f91dfe58ac1975abd",
+      "accepted": [
+        {
+          "size": 67,
+          "sha256": "d8e98e835193985ff2e8bdde1180541f6f18639e0c22bd37b5193a047bf6d3e4"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 1/Map_A.txt": {
+      "baseline": "ed3789ef557ae8764577694d838665d1fb699d4042bcaec105b299c040d74c85",
+      "accepted": [
+        {
+          "size": 35076,
+          "sha256": "3607bafc810f58a57b54cd1b98b28a3d73a25a7815a0538ce69ff27cb4e906d5"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 1/Map_B.txt": {
+      "baseline": "2277ac9b9f259db0c1f3cca86a87a0d2f6d37e67dad738d18fed95a3a2539689",
+      "accepted": [
+        {
+          "size": 565,
+          "sha256": "e79c1be10e9c77045870d2135c75d2398221b9f93f2a9e7cba22c27e8032fbd8"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 1/Stage.ini": {
+      "baseline": "6b7767c0e9a1b0df3d907f99dcace448fb06e29be56666f69ab0f16ceb6609c1",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "19ab7108b271dfdd00bfd7d712ef06c96b2741d5c1f7243211d07613e46f0b77"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 1/WALL_1.ini": {
+      "baseline": "8f946baa5adc8f10b976b49fa518f36c8e1f6e09f64dc507d70c0dc59f47b79e",
+      "accepted": [
+        {
+          "size": 69,
+          "sha256": "c34abd1156de9d3c08b255bdfbdd5d747b59e2c76d30980a878c75f4c4f26d24"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 2/Cameras.lua": {
+      "baseline": "a4446a26ab305e20bfcb41ef6b1876f971865721e7b173940aa981a8c468175b",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "7c6f4a06189e6af35165837c413e61e5a85dcf12d2d18ebf2fc5934c2032e4a0"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 2/LIGHT.ini": {
+      "baseline": "ecac272f69e42fdf900105ccaf9e9338c8aa5d71c48e984f91dfe58ac1975abd",
+      "accepted": [
+        {
+          "size": 67,
+          "sha256": "d8e98e835193985ff2e8bdde1180541f6f18639e0c22bd37b5193a047bf6d3e4"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 2/Map_A.txt": {
+      "baseline": "ed3789ef557ae8764577694d838665d1fb699d4042bcaec105b299c040d74c85",
+      "accepted": [
+        {
+          "size": 35076,
+          "sha256": "3607bafc810f58a57b54cd1b98b28a3d73a25a7815a0538ce69ff27cb4e906d5"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 2/Map_B.txt": {
+      "baseline": "2277ac9b9f259db0c1f3cca86a87a0d2f6d37e67dad738d18fed95a3a2539689",
+      "accepted": [
+        {
+          "size": 565,
+          "sha256": "e79c1be10e9c77045870d2135c75d2398221b9f93f2a9e7cba22c27e8032fbd8"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 2/Stage.ini": {
+      "baseline": "df81c3b957a3d51eac216bdfd88beb695edc1a058ff8055da192d4b3b09dec21",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "d1c5225a36d5df1461d8f874cda7bf496e79a272acaa4c750dfe43757cced21d"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIERIA 2/WALL_1.ini": {
+      "baseline": "8f946baa5adc8f10b976b49fa518f36c8e1f6e09f64dc507d70c0dc59f47b79e",
+      "accepted": [
+        {
+          "size": 69,
+          "sha256": "c34abd1156de9d3c08b255bdfbdd5d747b59e2c76d30980a878c75f4c4f26d24"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Cameras.lua": {
+      "baseline": "4830d8446cf4598872394f5a1c83fd71bd9df1304ba25b31e8f73554c694096b",
+      "accepted": [
+        {
+          "size": 2958,
+          "sha256": "a28583900c75a648072316ac26eb9da66c12e9454846c8ea1fe2215de4145677"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_A.txt": {
+      "baseline": "d12430524fb1765d38d8b0f0a84c37a12f98cda93dc27e6f88d8e9ff1f4fe425",
+      "accepted": [
+        {
+          "size": 12580,
+          "sha256": "40fab836fa70c4a19a0c45344ddbdaab7f55a68a1d7bac6c4bbd99588aa887eb"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_C1.txt": {
+      "baseline": "7044a569eb956bad9d513ca98101b42f06c9a7eff0cbcbfe3d1e0e226bbc427b",
+      "accepted": [
+        {
+          "size": 792,
+          "sha256": "c4ca69c4389cf0d48e7c005b698b2eead0f53c5b002cb62fc29ba0dc8c69fa1e"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_C2.txt": {
+      "baseline": "45819abe35e22e4bbbefdad9b4f83056177b586694f27a93abfedb8448f98e1d",
+      "accepted": [
+        {
+          "size": 792,
+          "sha256": "f220f6b734c8cc15bc8cc92871d88c9ef37bf0b77fd1da5f193878125397bc1b"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_C3.txt": {
+      "baseline": "5e7e9e132c6a7de2e2ea209c85e6724c384ef990749132f8d4ef53f1ff36f2cc",
+      "accepted": [
+        {
+          "size": 824,
+          "sha256": "c0e341775dc34d902383cc0679397c85727646576c1dba850f6900fe430da316"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_C4.txt": {
+      "baseline": "e20093b515a38067a42328a0489273ba5bb97d9ca9356e1c803c8a247617b78b",
+      "accepted": [
+        {
+          "size": 820,
+          "sha256": "9b25b117e3d12f10b80164f5c78c9c10e493e5b45125a6f12a02d3c95599e230"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_D1.txt": {
+      "baseline": "9682b5c8f11c9709b0c9c6794b00fc3fd35961122bcd6d72f817e3a0be3b587a",
+      "accepted": [
+        {
+          "size": 611,
+          "sha256": "fc3a967604889bf6861287f2d26c1228aff328b7e21e02dd8cea0bcbff31813b"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_D2.txt": {
+      "baseline": "e4dd1ef17c6f21080d9962eaef3267b678d55ee7633b82d1f52d7122d5719e29",
+      "accepted": [
+        {
+          "size": 637,
+          "sha256": "b465b9b32de500d8bcd131089b31974f1f033b6db411d939474e93ac8e442189"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 1/Map_G.txt": {
+      "baseline": "b1785148f225f10c48635838f45da4a542b3a0d23ffcc3598082074362debf6e",
+      "accepted": [
+        {
+          "size": 3951,
+          "sha256": "85a7a5b02eb7f1a8002edd83fb2d94fc6ff30265fdecda4830e216f908e7aeb1"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Cameras.lua": {
+      "baseline": "4830d8446cf4598872394f5a1c83fd71bd9df1304ba25b31e8f73554c694096b",
+      "accepted": [
+        {
+          "size": 2958,
+          "sha256": "a28583900c75a648072316ac26eb9da66c12e9454846c8ea1fe2215de4145677"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_A.txt": {
+      "baseline": "d12430524fb1765d38d8b0f0a84c37a12f98cda93dc27e6f88d8e9ff1f4fe425",
+      "accepted": [
+        {
+          "size": 12580,
+          "sha256": "40fab836fa70c4a19a0c45344ddbdaab7f55a68a1d7bac6c4bbd99588aa887eb"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_C1.txt": {
+      "baseline": "7044a569eb956bad9d513ca98101b42f06c9a7eff0cbcbfe3d1e0e226bbc427b",
+      "accepted": [
+        {
+          "size": 792,
+          "sha256": "c4ca69c4389cf0d48e7c005b698b2eead0f53c5b002cb62fc29ba0dc8c69fa1e"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_C2.txt": {
+      "baseline": "45819abe35e22e4bbbefdad9b4f83056177b586694f27a93abfedb8448f98e1d",
+      "accepted": [
+        {
+          "size": 792,
+          "sha256": "f220f6b734c8cc15bc8cc92871d88c9ef37bf0b77fd1da5f193878125397bc1b"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_C3.txt": {
+      "baseline": "5e7e9e132c6a7de2e2ea209c85e6724c384ef990749132f8d4ef53f1ff36f2cc",
+      "accepted": [
+        {
+          "size": 824,
+          "sha256": "c0e341775dc34d902383cc0679397c85727646576c1dba850f6900fe430da316"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_C4.txt": {
+      "baseline": "e20093b515a38067a42328a0489273ba5bb97d9ca9356e1c803c8a247617b78b",
+      "accepted": [
+        {
+          "size": 820,
+          "sha256": "9b25b117e3d12f10b80164f5c78c9c10e493e5b45125a6f12a02d3c95599e230"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_D1.txt": {
+      "baseline": "bdf1ddaed400eff168f200190e89a20f6d444b2f320d98a50c604de8a684800c",
+      "accepted": [
+        {
+          "size": 612,
+          "sha256": "8e4fb7e25e59e075e5aa564cb3e638d34aea56a78d1792f7b1bdb31358593076"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_D2.txt": {
+      "baseline": "bcea07a0b3da30d3032ef4d0ba725ddd706ff616436d199b44ed19d2fa5edde1",
+      "accepted": [
+        {
+          "size": 638,
+          "sha256": "e88d0fbff6b6009813d93eb1c9948e3d78848b74606467f6abeb28c39e687388"
+        }
+      ]
+    },
+    "DanceStages/(SN) PIZZA BOX 2/Map_G.txt": {
+      "baseline": "b1785148f225f10c48635838f45da4a542b3a0d23ffcc3598082074362debf6e",
+      "accepted": [
+        {
+          "size": 3951,
+          "sha256": "85a7a5b02eb7f1a8002edd83fb2d94fc6ff30265fdecda4830e216f908e7aeb1"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Cameras.lua": {
+      "baseline": "d43640b11e231f123d4645083a017e02200fee9088f0a29f8b7f6f0e2183c60f",
+      "accepted": [
+        {
+          "size": 2539,
+          "sha256": "42c38e89f452e8898eda77fcb34954b9fc6f45e6f8af04a34c5fb7ba363bc2d3"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Map_A.txt": {
+      "baseline": "4a48c9755b009cc867aef699c0c62ac9eca612573e5a1bdbb5260a7dc87270f7",
+      "accepted": [
+        {
+          "size": 1813,
+          "sha256": "a29a632c503234de1ceef460ad728f523916a900a7dcfe2574da3ad16f527fe2"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Map_B.txt": {
+      "baseline": "ac04c9087158d1ac0a25b676e02f8588b52fc323e3ea3dc53e280ed6ba5d12f6",
+      "accepted": [
+        {
+          "size": 9859,
+          "sha256": "5957877337bba35690812617c0a4ee32a5cd59bcebf7383a269ead79b62530e7"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Map_C.txt": {
+      "baseline": "16ac59c08e8080970e461a1152a6aef0cdb16695fdb48dd43c6595faa59a4a24",
+      "accepted": [
+        {
+          "size": 2505,
+          "sha256": "4ae96e74954cd6ed0fcd780d0e4f3fa553eb174c2fe8883c38955a85cbc9068e"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Map_D.txt": {
+      "baseline": "4d6fb88a31206f7c5486da1df09a3cbf7640c8c502e7502ba442e544fc15e964",
+      "accepted": [
+        {
+          "size": 6025,
+          "sha256": "f4988b3a7457b0c889d91507ca15135a4009e5694bd84d75a809f5421f1f8f71"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Map_D1.txt": {
+      "baseline": "6e763eb95bf2f1c66c81ae9820ac83691e0ad084292a234022ab6cb9a17565a2",
+      "accepted": [
+        {
+          "size": 3763,
+          "sha256": "d7cbad1a8b09ee3f4a73213bb3fa4ba70e885e175611f9f394382f031f2d6a4e"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Map_E.txt": {
+      "baseline": "0077715b34c71fe0a2b985e4783430bbdb7acc89be01cc9279401f1437196066",
+      "accepted": [
+        {
+          "size": 10366,
+          "sha256": "ca5890195385ab1ddf9f2f2aa2907d90808f40e75f2e0a47aa6605397f577a64"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/MOVEMENT_1.ini": {
+      "baseline": "4bd09fb591a465d3e9e4d27bdfa10e19a69f666f8543ecbd0b950ea49bf7b3a7",
+      "accepted": [
+        {
+          "size": 71,
+          "sha256": "9600dd6a3ea0401756a28e69125c6b9434bef6770b327eed3d584532e01b352d"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/MOVEMENT_2.ini": {
+      "baseline": "4bd09fb591a465d3e9e4d27bdfa10e19a69f666f8543ecbd0b950ea49bf7b3a7",
+      "accepted": [
+        {
+          "size": 71,
+          "sha256": "9600dd6a3ea0401756a28e69125c6b9434bef6770b327eed3d584532e01b352d"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 1/Stage.ini": {
+      "baseline": "ae1e312f6e77fa24f8b0347b392151c461f2c68d9af68be8fabd29c454d8b685",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "dbb8011f936cf7ad0e8163f7c85716d4d6c56bb7fc2b82d21b6931a829014173"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Cameras.lua": {
+      "baseline": "d43640b11e231f123d4645083a017e02200fee9088f0a29f8b7f6f0e2183c60f",
+      "accepted": [
+        {
+          "size": 2539,
+          "sha256": "42c38e89f452e8898eda77fcb34954b9fc6f45e6f8af04a34c5fb7ba363bc2d3"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Map_A.txt": {
+      "baseline": "4a48c9755b009cc867aef699c0c62ac9eca612573e5a1bdbb5260a7dc87270f7",
+      "accepted": [
+        {
+          "size": 1813,
+          "sha256": "a29a632c503234de1ceef460ad728f523916a900a7dcfe2574da3ad16f527fe2"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Map_B.txt": {
+      "baseline": "ac04c9087158d1ac0a25b676e02f8588b52fc323e3ea3dc53e280ed6ba5d12f6",
+      "accepted": [
+        {
+          "size": 9859,
+          "sha256": "5957877337bba35690812617c0a4ee32a5cd59bcebf7383a269ead79b62530e7"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Map_C.txt": {
+      "baseline": "16ac59c08e8080970e461a1152a6aef0cdb16695fdb48dd43c6595faa59a4a24",
+      "accepted": [
+        {
+          "size": 2505,
+          "sha256": "4ae96e74954cd6ed0fcd780d0e4f3fa553eb174c2fe8883c38955a85cbc9068e"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Map_D.txt": {
+      "baseline": "4d6fb88a31206f7c5486da1df09a3cbf7640c8c502e7502ba442e544fc15e964",
+      "accepted": [
+        {
+          "size": 6025,
+          "sha256": "f4988b3a7457b0c889d91507ca15135a4009e5694bd84d75a809f5421f1f8f71"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Map_D1.txt": {
+      "baseline": "6e763eb95bf2f1c66c81ae9820ac83691e0ad084292a234022ab6cb9a17565a2",
+      "accepted": [
+        {
+          "size": 3763,
+          "sha256": "d7cbad1a8b09ee3f4a73213bb3fa4ba70e885e175611f9f394382f031f2d6a4e"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Map_E.txt": {
+      "baseline": "0077715b34c71fe0a2b985e4783430bbdb7acc89be01cc9279401f1437196066",
+      "accepted": [
+        {
+          "size": 10366,
+          "sha256": "ca5890195385ab1ddf9f2f2aa2907d90808f40e75f2e0a47aa6605397f577a64"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/MOVEMENT_1.ini": {
+      "baseline": "4bd09fb591a465d3e9e4d27bdfa10e19a69f666f8543ecbd0b950ea49bf7b3a7",
+      "accepted": [
+        {
+          "size": 71,
+          "sha256": "9600dd6a3ea0401756a28e69125c6b9434bef6770b327eed3d584532e01b352d"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/MOVEMENT_2.ini": {
+      "baseline": "4bd09fb591a465d3e9e4d27bdfa10e19a69f666f8543ecbd0b950ea49bf7b3a7",
+      "accepted": [
+        {
+          "size": 71,
+          "sha256": "9600dd6a3ea0401756a28e69125c6b9434bef6770b327eed3d584532e01b352d"
+        }
+      ]
+    },
+    "DanceStages/(SN) POP CORN 2/Stage.ini": {
+      "baseline": "20cee7566feba849d46bc06eb74939c153112923692a520337f439d6ac406519",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "6bd137efb146e553dd484af16ec9b4dbb210eefcc7cf28357378bf1eb49f2524"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Cameras.lua": {
+      "baseline": "2cbf22b69622a064b00faed7bd13facf5b215fd0dc1acf070365c71973ccc2d1",
+      "accepted": [
+        {
+          "size": 2241,
+          "sha256": "01769e7d710ef1f01a84c5cf300e812bfb61ea0cff1a3491798d4fe24bdd3bee"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_A1.txt": {
+      "baseline": "79f5906f6938ebdcd5760255ba3ae1b81cf58e291364b909bbbed27bdd59b898",
+      "accepted": [
+        {
+          "size": 13413,
+          "sha256": "ba2d320ca91b6e09cfa0d91935de2499b408dfbf2a2a0315c6345f1cb69ab2b8"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_B.txt": {
+      "baseline": "a323dca4b2b7f90b3200002ed7af677a32751dd0a3f470e55298a1d58a9ebf15",
+      "accepted": [
+        {
+          "size": 31108,
+          "sha256": "9ba9a1c0c4d788521b3f9f83f8359b7715e2135cdb1c97c6184591f2f6275de7"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_C1.txt": {
+      "baseline": "f1d4bafd21041b7056c4ce6de6cebca69f2d3bb173be1bc18fbf3fad4023cbce",
+      "accepted": [
+        {
+          "size": 2222,
+          "sha256": "7a34ce383cef1899c60c385f0933b8565e166123da1dc7b195b7ac6655565360"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_C2.txt": {
+      "baseline": "be8ee7c7f419669f70e0a52f0b68c12cba8261d63448534251a5257acbb894d3",
+      "accepted": [
+        {
+          "size": 2222,
+          "sha256": "48f6793fe671ee925004182adb5bd17b8f3b9bcf033ed18a550ce6ec80262023"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_D.txt": {
+      "baseline": "cd570e9758f5b4b8c52e975c2cb084a8e03515b6b849e426ba6b345171d9dc9e",
+      "accepted": [
+        {
+          "size": 5890,
+          "sha256": "c726e924722bd920a13b284d5ec44b5bbf1024c6d5529a658471ae53830818cc"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_E1.txt": {
+      "baseline": "f7566472c2ee8c51aedb8c13527a53c6c01100397d8bf2616df736983a556160",
+      "accepted": [
+        {
+          "size": 14090,
+          "sha256": "03f5fbe553e66827da5a4391801355cf0d3c4a4cb68254f68c07ccc9750f0796"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_E2.txt": {
+      "baseline": "da77de7dc2f77e8b6a1d621fef35378f0f5cd0ebad2815a77a47c56aef047fcc",
+      "accepted": [
+        {
+          "size": 14092,
+          "sha256": "5e63071876fe78a34d1fdd0bcab2c1ac66c121d030d53c967b2e95d652c2d08f"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Map_F.txt": {
+      "baseline": "9714777baa912dcd85f085912bee2c7efb8ccec29806f243023d0c4b9b642480",
+      "accepted": [
+        {
+          "size": 587245,
+          "sha256": "2d912a1807a6203641fe43777aa97581eaa9515b5e0f3fe34eee31fd96bde833"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 1/Stage.ini": {
+      "baseline": "6b7767c0e9a1b0df3d907f99dcace448fb06e29be56666f69ab0f16ceb6609c1",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "19ab7108b271dfdd00bfd7d712ef06c96b2741d5c1f7243211d07613e46f0b77"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Cameras.lua": {
+      "baseline": "2cbf22b69622a064b00faed7bd13facf5b215fd0dc1acf070365c71973ccc2d1",
+      "accepted": [
+        {
+          "size": 2241,
+          "sha256": "01769e7d710ef1f01a84c5cf300e812bfb61ea0cff1a3491798d4fe24bdd3bee"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_A1.txt": {
+      "baseline": "79f5906f6938ebdcd5760255ba3ae1b81cf58e291364b909bbbed27bdd59b898",
+      "accepted": [
+        {
+          "size": 13413,
+          "sha256": "ba2d320ca91b6e09cfa0d91935de2499b408dfbf2a2a0315c6345f1cb69ab2b8"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_B.txt": {
+      "baseline": "a323dca4b2b7f90b3200002ed7af677a32751dd0a3f470e55298a1d58a9ebf15",
+      "accepted": [
+        {
+          "size": 31108,
+          "sha256": "9ba9a1c0c4d788521b3f9f83f8359b7715e2135cdb1c97c6184591f2f6275de7"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_C1.txt": {
+      "baseline": "f1d4bafd21041b7056c4ce6de6cebca69f2d3bb173be1bc18fbf3fad4023cbce",
+      "accepted": [
+        {
+          "size": 2222,
+          "sha256": "7a34ce383cef1899c60c385f0933b8565e166123da1dc7b195b7ac6655565360"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_C2.txt": {
+      "baseline": "be8ee7c7f419669f70e0a52f0b68c12cba8261d63448534251a5257acbb894d3",
+      "accepted": [
+        {
+          "size": 2222,
+          "sha256": "48f6793fe671ee925004182adb5bd17b8f3b9bcf033ed18a550ce6ec80262023"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_D.txt": {
+      "baseline": "cd570e9758f5b4b8c52e975c2cb084a8e03515b6b849e426ba6b345171d9dc9e",
+      "accepted": [
+        {
+          "size": 5890,
+          "sha256": "c726e924722bd920a13b284d5ec44b5bbf1024c6d5529a658471ae53830818cc"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_E1.txt": {
+      "baseline": "f7566472c2ee8c51aedb8c13527a53c6c01100397d8bf2616df736983a556160",
+      "accepted": [
+        {
+          "size": 14090,
+          "sha256": "03f5fbe553e66827da5a4391801355cf0d3c4a4cb68254f68c07ccc9750f0796"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_E2.txt": {
+      "baseline": "da77de7dc2f77e8b6a1d621fef35378f0f5cd0ebad2815a77a47c56aef047fcc",
+      "accepted": [
+        {
+          "size": 14092,
+          "sha256": "5e63071876fe78a34d1fdd0bcab2c1ac66c121d030d53c967b2e95d652c2d08f"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Map_F.txt": {
+      "baseline": "9714777baa912dcd85f085912bee2c7efb8ccec29806f243023d0c4b9b642480",
+      "accepted": [
+        {
+          "size": 587245,
+          "sha256": "2d912a1807a6203641fe43777aa97581eaa9515b5e0f3fe34eee31fd96bde833"
+        }
+      ]
+    },
+    "DanceStages/(SN) RED DOLPHIN 2/Stage.ini": {
+      "baseline": "8e2108660ac7b275241aa4799c3bb8ad62ffd7a15f959a609c0201a662b3e47c",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "dc0095546f5e78d7ea1a797ccc463f951d68c2751565ad130cbd0999aaabedae"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Cameras.lua": {
+      "baseline": "a101f73dbb5f9377887415b0a61cec56eba9cf06bce723db16c8a37889c880b6",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "b751b6c50c637e2826865f76236c3b29a2095d5db4e53754c506e5b7dc32ab13"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/CROSS.ini": {
+      "baseline": "6d550b2aacba6b7043a58963026fbce9a57c43140039f2fcd6991dc9a9b22165",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "9ca521e27341c13974899e25095db66f405e6e3d93c323235c6f8be5c022e09b"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Map_A.txt": {
+      "baseline": "673d1b02322e59b7470527465ae9f28f292dd6d74edc66eee544031c5a117870",
+      "accepted": [
+        {
+          "size": 24617,
+          "sha256": "2dcbf10e27899c44118253a1dbe7072bb07c812e15ef0cfd3f9d3b8129b727b6"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Map_B.txt": {
+      "baseline": "bdc523e7996e65dadf10e54e6ab73c20524cbee5259ce5c3350c147235f4cbe3",
+      "accepted": [
+        {
+          "size": 17876,
+          "sha256": "425edf90c41099c40c98cdef5b78039aeca080a318695250d0f50b1573623a74"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Map_C.txt": {
+      "baseline": "14698fa2da7daf9ec72b6ec27fecca1c9559951d4106404e400f11c39e73c82e",
+      "accepted": [
+        {
+          "size": 24587,
+          "sha256": "ddcd486e6d377bd0e209ee4b578396a04a48ef1b954c0b2934a398f611041bea"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Map_D.txt": {
+      "baseline": "7bbd377d5eb10b5c7f96521786befca04faa65753a1eb8f13145a0fa20740437",
+      "accepted": [
+        {
+          "size": 32853,
+          "sha256": "baa63bb81f69c77939387f2da2adb61b1a1b03fb250ec963ed940588e768b635"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Map_E.txt": {
+      "baseline": "12c01de254a4c2e3157fe3b79ab4f6dabda48df8692e6d2f3e43dc03335aef9e",
+      "accepted": [
+        {
+          "size": 38860,
+          "sha256": "538f436de025ce9c32340a7cfa3a1befaa76312e54dc5de2855f289133a0b60b"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Map_F.txt": {
+      "baseline": "05b0a83fc711e1759871afce6846cfacd07d9ec3bada098400046b11b4f232ab",
+      "accepted": [
+        {
+          "size": 38860,
+          "sha256": "964ce56bf50729020c3c44d873196314590373a6d689e28531146373ca2d80f8"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/PATTERN_1.ini": {
+      "baseline": "2ed1d5da87a4e24a98dc79fa3770464330ace293301e62711ef79a6530c903bf",
+      "accepted": [
+        {
+          "size": 73,
+          "sha256": "30934e83dd4ca1a2bc439382b05f020e4eb626286d1be7d7b8c374ea120812ac"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/SQ.ini": {
+      "baseline": "81b8e1deb567a25722313cf0869a9dae1feb9bf73a44dd7a6f33f17d612344fa",
+      "accepted": [
+        {
+          "size": 65,
+          "sha256": "72b4f7465e6e5402295046a16fa841a10e82101f9fdf9a8d63442ed1a2200d12"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/Stage.ini": {
+      "baseline": "05a4e84063ab15a6f5bd1c9062d03ab10ce5f3a22b8be13db834d52c473d16b0",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "4d38152497ff7d60d1219442e6e98394deb3a36bc30e55ab0f43162cd389ab3c"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 1/UPPER LIGHT.ini": {
+      "baseline": "7a85a071f0cc9721c3ad9d18b4fd37452aaba284f167c0dffbb0940e5198223f",
+      "accepted": [
+        {
+          "size": 76,
+          "sha256": "7607f2c4585a62c1072ef04c8759ab4bb3dcba42ad8d43e302072a882454ea0f"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Cameras.lua": {
+      "baseline": "a101f73dbb5f9377887415b0a61cec56eba9cf06bce723db16c8a37889c880b6",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "b751b6c50c637e2826865f76236c3b29a2095d5db4e53754c506e5b7dc32ab13"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/CROSS.ini": {
+      "baseline": "6d550b2aacba6b7043a58963026fbce9a57c43140039f2fcd6991dc9a9b22165",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "9ca521e27341c13974899e25095db66f405e6e3d93c323235c6f8be5c022e09b"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_A.txt": {
+      "baseline": "673d1b02322e59b7470527465ae9f28f292dd6d74edc66eee544031c5a117870",
+      "accepted": [
+        {
+          "size": 24617,
+          "sha256": "2dcbf10e27899c44118253a1dbe7072bb07c812e15ef0cfd3f9d3b8129b727b6"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_B1.txt": {
+      "baseline": "24714292d9b8137d1d8d05f06a44e645e9b0f5fe19fd70be374b5a5e96c8ee25",
+      "accepted": [
+        {
+          "size": 7953,
+          "sha256": "e09546e58799bd2d137866a54e8e84dfa6d056783df3cc5a9f6b2c9cbf8b27a6"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_B2.txt": {
+      "baseline": "165d11e707c853b0910760d8c2651944231ee5d64dfea09a4e738c19b4bb24e7",
+      "accepted": [
+        {
+          "size": 2355,
+          "sha256": "3559978640ac2561f97b6e5f31b1517bfd0201a31b42e32d1d599d173061c0fc"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_B3.txt": {
+      "baseline": "86611f700f16cf2485d334a3334cd719b9b9eebf9858230daa72982cba026ae3",
+      "accepted": [
+        {
+          "size": 8040,
+          "sha256": "a783bf5645ddda076a6ce111e1a4e584c9a957bf0e9eff4b714a10c80ebb3e9b"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_C.txt": {
+      "baseline": "14698fa2da7daf9ec72b6ec27fecca1c9559951d4106404e400f11c39e73c82e",
+      "accepted": [
+        {
+          "size": 24587,
+          "sha256": "ddcd486e6d377bd0e209ee4b578396a04a48ef1b954c0b2934a398f611041bea"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_D.txt": {
+      "baseline": "6a517eb4961d352a0e29ed813c98542b19f296591b4997210dc5931f78df7f5a",
+      "accepted": [
+        {
+          "size": 17159,
+          "sha256": "effb3ed5f7259482acc2014d5c190a2d961832b6efa7028e1146b22c813d9e82"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_D1.txt": {
+      "baseline": "682aadbe242e1a01742e848ad30990c00f168979d1881afcfc8e1a05dc9a9993",
+      "accepted": [
+        {
+          "size": 17097,
+          "sha256": "19df0b943629c69e9feba197261d142a1bf33e790bb38ba624d08688e46a0f1a"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_E.txt": {
+      "baseline": "b7586ce839b82674cb39ec6c3fb9f65fa6f9487fc865c834fb1ae6241ef12870",
+      "accepted": [
+        {
+          "size": 38860,
+          "sha256": "ff7b6e177cf6e142449c72b3c08e583d725cf02f9569dcdb59d45e3e75e2fe40"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Map_F.txt": {
+      "baseline": "f558b4bba74d5c8081c4b1abeec03216309faf43d46a95b6432a106597b6dcaf",
+      "accepted": [
+        {
+          "size": 38860,
+          "sha256": "38d7d687d65272109f978580a22f19a71c6136b03e9f7d221fe6c07ecbc3f9f9"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/PATTERN_1.ini": {
+      "baseline": "2ed1d5da87a4e24a98dc79fa3770464330ace293301e62711ef79a6530c903bf",
+      "accepted": [
+        {
+          "size": 73,
+          "sha256": "30934e83dd4ca1a2bc439382b05f020e4eb626286d1be7d7b8c374ea120812ac"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/SQ.ini": {
+      "baseline": "81b8e1deb567a25722313cf0869a9dae1feb9bf73a44dd7a6f33f17d612344fa",
+      "accepted": [
+        {
+          "size": 65,
+          "sha256": "72b4f7465e6e5402295046a16fa841a10e82101f9fdf9a8d63442ed1a2200d12"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/Stage.ini": {
+      "baseline": "92f1bf683d6d5dce731fb51ccfc05bc0901794f2bd4b06013b5b9311a79039d4",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "3986b6c388951a58372e4488d42d7c1aab5c52b3d1866f0bcf9fde5f9a311f29"
+        }
+      ]
+    },
+    "DanceStages/(SN) THE LAST 2/UPPER LIGHT.ini": {
+      "baseline": "7a85a071f0cc9721c3ad9d18b4fd37452aaba284f167c0dffbb0940e5198223f",
+      "accepted": [
+        {
+          "size": 76,
+          "sha256": "7607f2c4585a62c1072ef04c8759ab4bb3dcba42ad8d43e302072a882454ea0f"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Cameras.lua": {
+      "baseline": "01226a4da8f0798778c28ae70fc09191c8314c48e725a79dfe0396b8a7366f49",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "1053c958cba0969c7f19278ce2e3344ce32909ad44b3c5fc429a16dad61794f7"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Map_A.txt": {
+      "baseline": "95a15ab57c29d82f66282f196b0a38fe9d228726563d532e4333f2178d96231c",
+      "accepted": [
+        {
+          "size": 2448,
+          "sha256": "ba5adb521b9cfcb1c0c2cddb212de342e2169a9c6af7e82a4a9a37bbcc9824b7"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Map_B1.txt": {
+      "baseline": "18348355a84aedceca979bfc3f4a8d5835f52bfa394a1ae465fb7fb84990c8d2",
+      "accepted": [
+        {
+          "size": 5488,
+          "sha256": "3311ed70cbfe8b6bdd68fa6ac83984fec38e101f0ea2696d03e5b654337f64e6"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Map_B2.txt": {
+      "baseline": "26bdbf2b7f523a4693013c71f948d2e0d995f5108236c1fd422f17a0eff19933",
+      "accepted": [
+        {
+          "size": 5555,
+          "sha256": "c7216bd0bd769a8212ada8f1c99a62114744e1c75192f1117e636872edc62ea1"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Map_C.txt": {
+      "baseline": "b64b401e0b0678369d6a3496291d130a5d9124ade542d8cc39fd0148106beab7",
+      "accepted": [
+        {
+          "size": 2871,
+          "sha256": "1f6cb238c05b9516bf551222f3bf0eaca3ceff8fbb8c51185050222c3e0cb908"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Map_D1.txt": {
+      "baseline": "a2f3c970c05f960bd6bd0e3682515c910749066a9d53456cb901d415488f747a",
+      "accepted": [
+        {
+          "size": 3260,
+          "sha256": "43e0b13b6b5ebcc9be8d72bc5091505923fcb6abab294b5990713a5d414a6465"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Map_D2.txt": {
+      "baseline": "51192ea8e0bb4e9c7abe7ef37ab62d6c2d860ee368cbe138099a6e6782120b6e",
+      "accepted": [
+        {
+          "size": 3295,
+          "sha256": "71cb14c7f160f881512d2e0dbce5243eb62e4b8cb1143fc5e35450238f097cc5"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Map_E.txt": {
+      "baseline": "6ff86f790118b25cfcddcfca6a0ed5cc53837db920dc1bdcf5a0cd54fe75283c",
+      "accepted": [
+        {
+          "size": 17033,
+          "sha256": "48291a16938fcca07c6a91c90ec24892807d17fafebb1bded545af16d10dbe82"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/RED.ini": {
+      "baseline": "cd22f889f9a611cc555862e12ab23f98c0c60d9e827c7bbd15b64016f67632e2",
+      "accepted": [
+        {
+          "size": 67,
+          "sha256": "e16535c9e23935d2fcdcf3b50541580452aace76f0631dc0c2ba15f56340c5a2"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 1/Stage.ini": {
+      "baseline": "ae1e312f6e77fa24f8b0347b392151c461f2c68d9af68be8fabd29c454d8b685",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "dbb8011f936cf7ad0e8163f7c85716d4d6c56bb7fc2b82d21b6931a829014173"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Cameras.lua": {
+      "baseline": "01226a4da8f0798778c28ae70fc09191c8314c48e725a79dfe0396b8a7366f49",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "1053c958cba0969c7f19278ce2e3344ce32909ad44b3c5fc429a16dad61794f7"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_A.txt": {
+      "baseline": "95a15ab57c29d82f66282f196b0a38fe9d228726563d532e4333f2178d96231c",
+      "accepted": [
+        {
+          "size": 2448,
+          "sha256": "ba5adb521b9cfcb1c0c2cddb212de342e2169a9c6af7e82a4a9a37bbcc9824b7"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_B1.txt": {
+      "baseline": "18348355a84aedceca979bfc3f4a8d5835f52bfa394a1ae465fb7fb84990c8d2",
+      "accepted": [
+        {
+          "size": 5488,
+          "sha256": "3311ed70cbfe8b6bdd68fa6ac83984fec38e101f0ea2696d03e5b654337f64e6"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_B2.txt": {
+      "baseline": "26bdbf2b7f523a4693013c71f948d2e0d995f5108236c1fd422f17a0eff19933",
+      "accepted": [
+        {
+          "size": 5555,
+          "sha256": "c7216bd0bd769a8212ada8f1c99a62114744e1c75192f1117e636872edc62ea1"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_C.txt": {
+      "baseline": "b64b401e0b0678369d6a3496291d130a5d9124ade542d8cc39fd0148106beab7",
+      "accepted": [
+        {
+          "size": 2871,
+          "sha256": "1f6cb238c05b9516bf551222f3bf0eaca3ceff8fbb8c51185050222c3e0cb908"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_D1.txt": {
+      "baseline": "a2f3c970c05f960bd6bd0e3682515c910749066a9d53456cb901d415488f747a",
+      "accepted": [
+        {
+          "size": 3260,
+          "sha256": "43e0b13b6b5ebcc9be8d72bc5091505923fcb6abab294b5990713a5d414a6465"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_D2.txt": {
+      "baseline": "51192ea8e0bb4e9c7abe7ef37ab62d6c2d860ee368cbe138099a6e6782120b6e",
+      "accepted": [
+        {
+          "size": 3295,
+          "sha256": "71cb14c7f160f881512d2e0dbce5243eb62e4b8cb1143fc5e35450238f097cc5"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_E.txt": {
+      "baseline": "6ff86f790118b25cfcddcfca6a0ed5cc53837db920dc1bdcf5a0cd54fe75283c",
+      "accepted": [
+        {
+          "size": 17033,
+          "sha256": "48291a16938fcca07c6a91c90ec24892807d17fafebb1bded545af16d10dbe82"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_E1.txt": {
+      "baseline": "efc7f326c8cc745fb83e37bff06c5389ec2b8ae5c71bf14b32adbe314c5a7d8c",
+      "accepted": [
+        {
+          "size": 13391,
+          "sha256": "678ca6240d973abb37d9c1bc8ecfa3edf12e55d217289cf5f7d72e4412de45b4"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Map_E2.txt": {
+      "baseline": "938778539d16219572f9665a3b970d5adce006d37ce465e63ce448a32c092dea",
+      "accepted": [
+        {
+          "size": 3660,
+          "sha256": "9820f63403bcf746a1347687f8f2216ab6218f514c87d044b0a68e4d16ef6b45"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/RED.ini": {
+      "baseline": "cd22f889f9a611cc555862e12ab23f98c0c60d9e827c7bbd15b64016f67632e2",
+      "accepted": [
+        {
+          "size": 67,
+          "sha256": "e16535c9e23935d2fcdcf3b50541580452aace76f0631dc0c2ba15f56340c5a2"
+        }
+      ]
+    },
+    "DanceStages/(SN) TWIN HEARTS 2/Stage.ini": {
+      "baseline": "4ac7b431cf8c605c92fed04090153318c776278ef47266746a4da141a6da1aed",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "41d3a10910fff7b7429c054743125fb9b2ff4ce9b04e881ede88d351ec62bbd5"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/BG_EFFECT.ini": {
+      "baseline": "f7d7b6482d90cad142b77fa739110bac29520a5bd92889e66e66e38c05d7116d",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "8f8401cfd95fdc8b788c4aeb5f9d5369b1719a23a9dbb74515ec339718d86e4f"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Cameras.lua": {
+      "baseline": "2bac61319754e46e00305ed275ae68d0e50bfcf5330589b3089c2d5ea7796075",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "ddb225700ee201807cde1fa6e0b2dcef733116914620e9c8101b614d10fea4f8"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_A.txt": {
+      "baseline": "51af43227c05b7cd995ab59dfc34e8d60d8af74a85091c053ca11b8c93cd6677",
+      "accepted": [
+        {
+          "size": 4724,
+          "sha256": "6ed92f850bf2b0cefb55053979e2ffbf93aa37b97d6e2ef2c232e51dd843305e"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_A1.txt": {
+      "baseline": "27f89c121f9d4416ec7abb2ecfd792e1b345fb668a4bbffaf9eb095abc886e46",
+      "accepted": [
+        {
+          "size": 12543,
+          "sha256": "a2197d0d5793601623b73ed276950d30c58ce44a976ef568dfc22dab7289711a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_A2.txt": {
+      "baseline": "e05e9b7d054588c4327f6bcdd9e8982b8479ae13894e76af48bea82d367264b1",
+      "accepted": [
+        {
+          "size": 15016,
+          "sha256": "86834078f17a38ac1783c8705c43dcef6f6f4aa2fbf2b027780c2c8a08d51f3c"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_A3.txt": {
+      "baseline": "7c58874bd6cc91423281657cf95bd128fabf1ad91f2a6de0d33c6248f86b8e3d",
+      "accepted": [
+        {
+          "size": 852,
+          "sha256": "5e0e400bd22031b4f18b71c7c6290d78858aab208f554b48804ba39c28e08976"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_B1.1.txt": {
+      "baseline": "9491fc338446d287631ae3312563df2cee98740465f7972947d22998345947d0",
+      "accepted": [
+        {
+          "size": 569,
+          "sha256": "95e5e025ac13fc4d833f48c525343b202da1bcd7c9dd1880133b1c1bd1ec3fef"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_B1.2.txt": {
+      "baseline": "89d0c7271b59a0aaed51d10a90184d0ffd8bd8da625d3bb3b7c4f1fdebdcf8ea",
+      "accepted": [
+        {
+          "size": 1040,
+          "sha256": "ba1c4659fbe6048254d3bc90342474587638e09d501d6587cc14d6f07d3c0e0a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_B2.1.txt": {
+      "baseline": "6868a0ccbeb88971e75cbcf2fac7d0f2ecfbd4009393858f31aaa4deb8edb2b7",
+      "accepted": [
+        {
+          "size": 565,
+          "sha256": "9719aefeab33fe123fa3e8b9c9bb04851be53240607355cff1a96ae85c306cde"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_B2.2.txt": {
+      "baseline": "b2d0622ac59c35b05453d4941af555bb57c401ccbda572a20113fde6e3dbb7e9",
+      "accepted": [
+        {
+          "size": 1038,
+          "sha256": "acbb609dfccd8c2aada3fdce1b7f43ddca1c94736f85c81789adee0183798fdb"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_C1.txt": {
+      "baseline": "ccf5412dc9b9284549cee236cac8a47e7ee207af7738d2fd94e30742e5965c51",
+      "accepted": [
+        {
+          "size": 13673,
+          "sha256": "e90b79a6035532c5f3dc869eb2e4565a5625cbe5907a243904f542754a40aa1a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_C2.txt": {
+      "baseline": "ba7984ceb70024e45c43c3f10914b1c85b6a223f7c918d2f1454dc322ae4ebaa",
+      "accepted": [
+        {
+          "size": 14293,
+          "sha256": "30233b62dc7928c31b144a62069f0155b96eb43a74e3cbe68133db9f74e6b829"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Map_D.txt": {
+      "baseline": "5d134ce1d972e849dfba2230485493ea2245c22cc00c7e612638e9eb5b684c50",
+      "accepted": [
+        {
+          "size": 756613,
+          "sha256": "e0d610e5e44d516d7e3a2da8a6a4af2fafe90d2e1733c2b62f7c24dfce92235a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/Stage.ini": {
+      "baseline": "5c8e9a6f0b05223d1d53ddf70551e5ba70af6082c1ef7e6bf67b3ab67ff7407c",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "040f5073cc2dcd66e75f3b58d4fd021095065a7f0caa08999e01f0910afff5b7"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 1/TEXT.ini": {
+      "baseline": "f20d29e5b4426d6476463b12385d16e7d4832e66efc2cfedde5fd0458c13749e",
+      "accepted": [
+        {
+          "size": 68,
+          "sha256": "11a6a52b1220a4ac8f9f1ec32f883bb6d0f01b92bf589e4a861bbb6487b48b11"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/BG_EFFECT.ini": {
+      "baseline": "f7d7b6482d90cad142b77fa739110bac29520a5bd92889e66e66e38c05d7116d",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "8f8401cfd95fdc8b788c4aeb5f9d5369b1719a23a9dbb74515ec339718d86e4f"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Cameras.lua": {
+      "baseline": "2bac61319754e46e00305ed275ae68d0e50bfcf5330589b3089c2d5ea7796075",
+      "accepted": [
+        {
+          "size": 2537,
+          "sha256": "ddb225700ee201807cde1fa6e0b2dcef733116914620e9c8101b614d10fea4f8"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_A.txt": {
+      "baseline": "51af43227c05b7cd995ab59dfc34e8d60d8af74a85091c053ca11b8c93cd6677",
+      "accepted": [
+        {
+          "size": 4724,
+          "sha256": "6ed92f850bf2b0cefb55053979e2ffbf93aa37b97d6e2ef2c232e51dd843305e"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_A1.txt": {
+      "baseline": "27f89c121f9d4416ec7abb2ecfd792e1b345fb668a4bbffaf9eb095abc886e46",
+      "accepted": [
+        {
+          "size": 12543,
+          "sha256": "a2197d0d5793601623b73ed276950d30c58ce44a976ef568dfc22dab7289711a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_A2.txt": {
+      "baseline": "e05e9b7d054588c4327f6bcdd9e8982b8479ae13894e76af48bea82d367264b1",
+      "accepted": [
+        {
+          "size": 15016,
+          "sha256": "86834078f17a38ac1783c8705c43dcef6f6f4aa2fbf2b027780c2c8a08d51f3c"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_A3.txt": {
+      "baseline": "7c58874bd6cc91423281657cf95bd128fabf1ad91f2a6de0d33c6248f86b8e3d",
+      "accepted": [
+        {
+          "size": 852,
+          "sha256": "5e0e400bd22031b4f18b71c7c6290d78858aab208f554b48804ba39c28e08976"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_B1.1.txt": {
+      "baseline": "9491fc338446d287631ae3312563df2cee98740465f7972947d22998345947d0",
+      "accepted": [
+        {
+          "size": 569,
+          "sha256": "95e5e025ac13fc4d833f48c525343b202da1bcd7c9dd1880133b1c1bd1ec3fef"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_B1.2.txt": {
+      "baseline": "89d0c7271b59a0aaed51d10a90184d0ffd8bd8da625d3bb3b7c4f1fdebdcf8ea",
+      "accepted": [
+        {
+          "size": 1040,
+          "sha256": "ba1c4659fbe6048254d3bc90342474587638e09d501d6587cc14d6f07d3c0e0a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_B2.1.txt": {
+      "baseline": "6868a0ccbeb88971e75cbcf2fac7d0f2ecfbd4009393858f31aaa4deb8edb2b7",
+      "accepted": [
+        {
+          "size": 565,
+          "sha256": "9719aefeab33fe123fa3e8b9c9bb04851be53240607355cff1a96ae85c306cde"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_B2.2.txt": {
+      "baseline": "b2d0622ac59c35b05453d4941af555bb57c401ccbda572a20113fde6e3dbb7e9",
+      "accepted": [
+        {
+          "size": 1038,
+          "sha256": "acbb609dfccd8c2aada3fdce1b7f43ddca1c94736f85c81789adee0183798fdb"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_C1.txt": {
+      "baseline": "ccf5412dc9b9284549cee236cac8a47e7ee207af7738d2fd94e30742e5965c51",
+      "accepted": [
+        {
+          "size": 13673,
+          "sha256": "e90b79a6035532c5f3dc869eb2e4565a5625cbe5907a243904f542754a40aa1a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_C2.txt": {
+      "baseline": "ba7984ceb70024e45c43c3f10914b1c85b6a223f7c918d2f1454dc322ae4ebaa",
+      "accepted": [
+        {
+          "size": 14293,
+          "sha256": "30233b62dc7928c31b144a62069f0155b96eb43a74e3cbe68133db9f74e6b829"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Map_D.txt": {
+      "baseline": "5d134ce1d972e849dfba2230485493ea2245c22cc00c7e612638e9eb5b684c50",
+      "accepted": [
+        {
+          "size": 756613,
+          "sha256": "e0d610e5e44d516d7e3a2da8a6a4af2fafe90d2e1733c2b62f7c24dfce92235a"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/Stage.ini": {
+      "baseline": "6c062be1e45c7b8102b71d1bf449a20b893b338ab8fb5bf2606469e551e68b62",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "3a01b97c49e952fce7fe3e6eabdba6038fc140759ef42a18b2e5b1c4cf6cccc5"
+        }
+      ]
+    },
+    "DanceStages/(SN) UGUISU 2/TEXT.ini": {
+      "baseline": "f20d29e5b4426d6476463b12385d16e7d4832e66efc2cfedde5fd0458c13749e",
+      "accepted": [
+        {
+          "size": 68,
+          "sha256": "11a6a52b1220a4ac8f9f1ec32f883bb6d0f01b92bf589e4a861bbb6487b48b11"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Cameras.lua": {
+      "baseline": "f15f0a2f6fc0421fc92b3a0980b2e89608bf59d955e50ee152a575e73824c088",
+      "accepted": [
+        {
+          "size": 2364,
+          "sha256": "0ccadfac8ff8c7aadb6994767644bc67d32c6feddc408e79ca915ccb1ba0831a"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/ELECTRO_1.ini": {
+      "baseline": "73fa55cfeefa92f319ca3f83d2937b347cc29eca28fd38d64bdde4132cd2eacf",
+      "accepted": [
+        {
+          "size": 69,
+          "sha256": "92741384fdabceebe98c90b222590ffc3b30689d60625349526831f3b31ebd1d"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/ELECTRO_2.ini": {
+      "baseline": "ca65986fd69bb22cac19266c67406387cf247d272658c789e02f913796ff36ef",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "6ba57c69da49d517a237bba5caa43e6867acf9ead6b178283d71d36e935ad9ea"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/ELECTRO_3.ini": {
+      "baseline": "1eee1200d3a4eee8f304d627f0c8c27f760ad37b1b555ed1df3f09fbb0215d1e",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "0b42bc09d7a5928dfe30cc92ac0a79ea2dfa71ea90c2ca16899da55e4db087f8"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/ELECTRO_4.ini": {
+      "baseline": "ec389e8df2ef5380b454f016d95827206e63aceb3494f42a0b0f2fe0dfddd1d5",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "ef575548aabfab743e912e2155d7bfaaaf999e1af6b760fa513d89c4648daa68"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/LIGHT.ini": {
+      "baseline": "e0e4b0fb920546862333815a6fd31e960e26164cabfb7f9bb5e20b208aa8e886",
+      "accepted": [
+        {
+          "size": 68,
+          "sha256": "f04431a61ab6366804a0363fd1dd0dab0ec6f5163390a59888e370cbe3b59286"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Map_A.txt": {
+      "baseline": "d32d0992897a44977d5a0921c0c2b87369d11a2c9a90a0dae02fa7ef9e06f75b",
+      "accepted": [
+        {
+          "size": 550274,
+          "sha256": "666ca5bada6669683bf8a1de2acfe674b068c78687c0c90a975262d8924de228"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Map_B.txt": {
+      "baseline": "5bdd9592fd5070e1af765cf0c4fbc9f0aaaee6d6c2581e047efb347667c8bd49",
+      "accepted": [
+        {
+          "size": 27536,
+          "sha256": "1cb31341b0d0b06a49a0fe8b94f7ab49dcc1663a4b3ad1fcb2a70756a96d3949"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Map_C.txt": {
+      "baseline": "5414e26e7e51c35b7b4ab306cac4335a8bcb6ade2da4f87bc0837643025f6e9e",
+      "accepted": [
+        {
+          "size": 65204,
+          "sha256": "bca9cee60bb49c0f518953a715b895878103de685e59f1b97f27197c142c38d7"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Map_C2.txt": {
+      "baseline": "c073eda64a72ddb0c1feb4073033ee4b92c243c2973133872ccb41a648ba3238",
+      "accepted": [
+        {
+          "size": 4465,
+          "sha256": "2c62c4e34c7c2893633892a28200f5a92ff29be1ab9d98621122790fa95c568c"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Map_D.txt": {
+      "baseline": "8f0ef3caefd1f42984d027534741cbd3d10bbeed1d6e77ccd6857a4c053b4162",
+      "accepted": [
+        {
+          "size": 5710,
+          "sha256": "40a4a6bd189761ee41331dab6621895bd8eea625c19535208e123ff98f3593f0"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Map_E.txt": {
+      "baseline": "9caf62e60467c0767a45cd57b2d950a7dfe668f03ae5b96e60e21fcd40ef9144",
+      "accepted": [
+        {
+          "size": 7419,
+          "sha256": "77c9e71a8177182a07901b265ad03e3c22e74ff5dae2dd15b1e3d10f45017221"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Platform.txt": {
+      "baseline": "1d2ba9d61b3c166a6faf4190290341accaaece2736f9c65a1652eb363b39b02f",
+      "accepted": [
+        {
+          "size": 46921,
+          "sha256": "e1d6c35dc14d1a76db8865735dce2f73c0aa5c70069ed72093943e4c0732592a"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 1/Stage.ini": {
+      "baseline": "6c062be1e45c7b8102b71d1bf449a20b893b338ab8fb5bf2606469e551e68b62",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "3a01b97c49e952fce7fe3e6eabdba6038fc140759ef42a18b2e5b1c4cf6cccc5"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Cameras.lua": {
+      "baseline": "f15f0a2f6fc0421fc92b3a0980b2e89608bf59d955e50ee152a575e73824c088",
+      "accepted": [
+        {
+          "size": 2364,
+          "sha256": "0ccadfac8ff8c7aadb6994767644bc67d32c6feddc408e79ca915ccb1ba0831a"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/ELECTRO_1.ini": {
+      "baseline": "73fa55cfeefa92f319ca3f83d2937b347cc29eca28fd38d64bdde4132cd2eacf",
+      "accepted": [
+        {
+          "size": 69,
+          "sha256": "92741384fdabceebe98c90b222590ffc3b30689d60625349526831f3b31ebd1d"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/ELECTRO_2.ini": {
+      "baseline": "ca65986fd69bb22cac19266c67406387cf247d272658c789e02f913796ff36ef",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "6ba57c69da49d517a237bba5caa43e6867acf9ead6b178283d71d36e935ad9ea"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/ELECTRO_3.ini": {
+      "baseline": "1eee1200d3a4eee8f304d627f0c8c27f760ad37b1b555ed1df3f09fbb0215d1e",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "0b42bc09d7a5928dfe30cc92ac0a79ea2dfa71ea90c2ca16899da55e4db087f8"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/ELECTRO_4.ini": {
+      "baseline": "ec389e8df2ef5380b454f016d95827206e63aceb3494f42a0b0f2fe0dfddd1d5",
+      "accepted": [
+        {
+          "size": 70,
+          "sha256": "ef575548aabfab743e912e2155d7bfaaaf999e1af6b760fa513d89c4648daa68"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/LIGHT.ini": {
+      "baseline": "e0e4b0fb920546862333815a6fd31e960e26164cabfb7f9bb5e20b208aa8e886",
+      "accepted": [
+        {
+          "size": 68,
+          "sha256": "f04431a61ab6366804a0363fd1dd0dab0ec6f5163390a59888e370cbe3b59286"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Map_A.txt": {
+      "baseline": "d32d0992897a44977d5a0921c0c2b87369d11a2c9a90a0dae02fa7ef9e06f75b",
+      "accepted": [
+        {
+          "size": 550274,
+          "sha256": "666ca5bada6669683bf8a1de2acfe674b068c78687c0c90a975262d8924de228"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Map_B.txt": {
+      "baseline": "5bdd9592fd5070e1af765cf0c4fbc9f0aaaee6d6c2581e047efb347667c8bd49",
+      "accepted": [
+        {
+          "size": 27536,
+          "sha256": "1cb31341b0d0b06a49a0fe8b94f7ab49dcc1663a4b3ad1fcb2a70756a96d3949"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Map_C.txt": {
+      "baseline": "5414e26e7e51c35b7b4ab306cac4335a8bcb6ade2da4f87bc0837643025f6e9e",
+      "accepted": [
+        {
+          "size": 65204,
+          "sha256": "bca9cee60bb49c0f518953a715b895878103de685e59f1b97f27197c142c38d7"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Map_C2.txt": {
+      "baseline": "c073eda64a72ddb0c1feb4073033ee4b92c243c2973133872ccb41a648ba3238",
+      "accepted": [
+        {
+          "size": 4465,
+          "sha256": "2c62c4e34c7c2893633892a28200f5a92ff29be1ab9d98621122790fa95c568c"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Map_D.txt": {
+      "baseline": "8f0ef3caefd1f42984d027534741cbd3d10bbeed1d6e77ccd6857a4c053b4162",
+      "accepted": [
+        {
+          "size": 5710,
+          "sha256": "40a4a6bd189761ee41331dab6621895bd8eea625c19535208e123ff98f3593f0"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Map_E.txt": {
+      "baseline": "9caf62e60467c0767a45cd57b2d950a7dfe668f03ae5b96e60e21fcd40ef9144",
+      "accepted": [
+        {
+          "size": 7419,
+          "sha256": "77c9e71a8177182a07901b265ad03e3c22e74ff5dae2dd15b1e3d10f45017221"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Platform.txt": {
+      "baseline": "1d2ba9d61b3c166a6faf4190290341accaaece2736f9c65a1652eb363b39b02f",
+      "accepted": [
+        {
+          "size": 46921,
+          "sha256": "e1d6c35dc14d1a76db8865735dce2f73c0aa5c70069ed72093943e4c0732592a"
+        }
+      ]
+    },
+    "DanceStages/(SN) VELOCITY 2/Stage.ini": {
+      "baseline": "92f1bf683d6d5dce731fb51ccfc05bc0901794f2bd4b06013b5b9311a79039d4",
+      "accepted": [
+        {
+          "size": 32,
+          "sha256": "3986b6c388951a58372e4488d42d7c1aab5c52b3d1866f0bcf9fde5f9a311f29"
+        }
+      ]
+    }
+  }
+}

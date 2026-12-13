@@ -11,3 +11,5 @@ The MIT license at the package root covers the Manager's original code and docum
 Windows fonts such as Verdana and Consolas are referenced from the operating system and are not bundled.
 
 OutFox, ITGMania, StepMania, PayPal, GitHub, SkillAttack, Zenius -I- vanisher, and other referenced services and products belong to their respective owners. This project is not affiliated with or endorsed by them. Downloaded game assets remain subject to their owners' terms and are not licensed by this project.
+
+- **libsndfile (libsndfile-1.2.2)**: used through its dynamic C API to render standalone preview WAVs. The Windows DLL is supplied by the soundfile 0.13.1 Windows wheel. Upstream-provided licenses and the verified wheel URL/hash are retained in `app/runtime/random-audio/decoder/`. libsndfile is LGPL-2.1-or-later; source: https://github.com/libsndfile/libsndfile . No system installation is required.

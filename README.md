@@ -2,7 +2,7 @@
 
 A Windows desktop tool for managing OutFox, ITGMania, and StepMania environments.
 
-**Stable release: 1.0.0** | [Downloads](https://github.com/AdvancedIteration/Step-Environment-Manager/releases) | [Support development (PayPal, USD)](https://www.paypal.com/ncp/payment/BTWDTLSNDNQBG)
+**Version: 1.1.1** | [Downloads](https://github.com/AdvancedIteration/Step-Environment-Manager/releases) | [Support development (PayPal, USD)](https://www.paypal.com/ncp/payment/BTWDTLSNDNQBG)
 
 ## Features
 
@@ -10,6 +10,9 @@ A Windows desktop tool for managing OutFox, ITGMania, and StepMania environments
 - Check Theme assets, install supported asset ZIPs, and review recommended settings.
 - Check Zenius -I- vanisher song metadata, download selected updates, review differences, and apply or restore changes.
 - Manage song genres, duplicates, and missing song/course references.
+- Reorganize mapped song folders with score/course path updates and reversible backups.
+- Browse user simfiles, filter favorite packs or last-updating users, sample songs, and manage optional retention periods.
+- Convert SM-only random-audio targets to SSC, validating exact notes and bounded timing deviations.
 - Configure supported controllers and optional B2L keypad/card-reader integration.
 - Synchronize selected profile and score data between registered games using reviewed plans and backups.
 - Configure SkillAttack integration using supported local data and server workflows (Japanese UI).
@@ -30,14 +33,14 @@ Game executables, songs, commercial audiovisual assets, Themes, and the vJoy dri
 
 ## Install and start
 
-1. Download **Step-Environment-Manager-1.0.0-Windows.zip** from [Releases](https://github.com/AdvancedIteration/Step-Environment-Manager/releases). GitHub's automatically generated **Source code** archives are not the portable Windows package.
+1. Download **Step-Environment-Manager-1.1.1-Windows.zip** from [Releases](https://github.com/AdvancedIteration/Step-Environment-Manager/releases). GitHub's automatically generated **Source code** archives are not the portable Windows package.
 2. Extract the entire ZIP to a writable folder. Keep `app`, `docs`, and the launchers together.
 3. Run `Launch-Step-Environment-Manager.cmd`.
 4. Open the game selector and choose **Add game**. Select the game executable.
 5. Inspect the registered game's details, especially its active Save, Songs, and Theme locations.
 6. Use the in-app Help for each workflow. Review proposed changes before applying them.
 
-To create a shortcut after choosing the installation folder, run `Create-App-Shortcut.cmd`.
+To create a shortcut after choosing the installation folder, run `app/Create-App-Shortcut.cmd`.
 
 ## Updating
 

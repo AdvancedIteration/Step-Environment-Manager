@@ -1,0 +1,125 @@
+{
+  "basis": "A3 AI Standard / shared new-install defaults",
+  "files": [
+    {
+      "name": "CardLoginDefaultSide.cfg",
+      "sha256": "fbeae7c18667b6987518f3ae61ed8b19038e5961e8e7368597428eff76e4842a"
+    },
+    {
+      "name": "OptionRowModel.cfg",
+      "sha256": "6249df4367d0a2e088c8eb1117ef59430f0d7dad4bf0fcf8a01d7f0415f4d511"
+    },
+    {
+      "name": "LeagueAuto.cfg",
+      "sha256": "130011756125313c72f2cab730db4347e2841526d236a89cb25f38789fa49229"
+    },
+    {
+      "name": "OptionRowGoldenLeague.cfg",
+      "sha256": "d916515d826cf07e09085057ba1c998b0500a754c38701829b587101ab80ffed"
+    },
+    {
+      "name": "LeaguePeriod.cfg",
+      "sha256": "5816876d8491b5ffe4bf0f3a9a28d702a77aa56c22d48a27af8ceb32f635a5fe"
+    },
+    {
+      "name": "ExtraStageType.cfg",
+      "sha256": "107f68998570eb934182fd1e6eef11c068e78984f10dcec08913598037308985"
+    },
+    {
+      "name": "OptionRowGrooveRadar.cfg",
+      "sha256": "63ec69fde300e6d6040089df9d6f27ab61f1d07933c6cb04985963386b9ed4b6"
+    },
+    {
+      "name": "OptionRowLevelConvert.cfg",
+      "sha256": "130011756125313c72f2cab730db4347e2841526d236a89cb25f38789fa49229"
+    },
+    {
+      "name": "LevelConvertGroups.cfg",
+      "sha256": "88a76002f48df4c8606a7318088ac55ed8b7826d499b884a732609328c3eb24b"
+    },
+    {
+      "name": "HoldWindowOn.cfg",
+      "sha256": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1"
+    },
+    {
+      "name": "HoldWindowSec.cfg",
+      "sha256": "bffb16d6fe1445f051b3cff3025340011b817b391ffc04dcd77d1452efa10c25"
+    },
+    {
+      "name": "OptionRowSkillAttack.cfg",
+      "sha256": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1"
+    },
+    {
+      "name": "SkillAttackArea.cfg",
+      "sha256": "66edb07ca8f217e4462f57cd31120e1f913816de301e2c771bca212c1ab4602a"
+    },
+    {
+      "name": "OptionRowGameplayBackground.cfg",
+      "sha256": "2fa49ac225771bdc57d3efc198edf2558f0f9fa0e5b9b37d858792d9bc2c6962"
+    },
+    {
+      "name": "OptionRowJudgementAnimation.cfg",
+      "sha256": "a7248eeb45eb1ce247f81693283e22e8b39e8a50890cecd22d02e75025547d90"
+    },
+    {
+      "name": "OptionRowStreamMode.cfg",
+      "sha256": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1"
+    },
+    {
+      "name": "NTOption.cfg",
+      "sha256": "130011756125313c72f2cab730db4347e2841526d236a89cb25f38789fa49229"
+    },
+    {
+      "name": "OptionSet.cfg",
+      "sha256": "1398b376fdcce25c5a5399367e76891e85121c010ec919cc243b1a519d95bbc6"
+    },
+    {
+      "name": "OptionRowComboUnderField.cfg",
+      "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    {
+      "name": "OptionRowEXScore.cfg",
+      "sha256": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1"
+    },
+    {
+      "name": "OptionRowBPM.cfg",
+      "sha256": "dcd1d5223f73b3a965c07e3ff5dbee3eedcfedb806686a05b9b3868a2c3d6d50"
+    },
+    {
+      "name": "OptionRowSpeedDisplay.cfg",
+      "sha256": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1"
+    },
+    {
+      "name": "Mate1.cfg",
+      "sha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91"
+    },
+    {
+      "name": "Mate2.cfg",
+      "sha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91"
+    },
+    {
+      "name": "Mate3.cfg",
+      "sha256": "dc937b59892604f5a86ac96936cd7ff09e25f18ae6b758e8014a24c7fa039e91"
+    },
+    {
+      "name": "OptionRowCutIns.cfg",
+      "sha256": "ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1"
+    },
+    {
+      "name": "CharacterSync.cfg",
+      "sha256": "a7248eeb45eb1ce247f81693283e22e8b39e8a50890cecd22d02e75025547d90"
+    },
+    {
+      "name": "BoomSync.cfg",
+      "sha256": "44265fb90c7694912376948fe18c66c426e742d1a692feb4b719fc7522c96c19"
+    },
+    {
+      "name": "DiscoStars.cfg",
+      "sha256": "a7248eeb45eb1ce247f81693283e22e8b39e8a50890cecd22d02e75025547d90"
+    },
+    {
+      "name": "RMStage.cfg",
+      "sha256": "72822a040d6a9d4e975c61db0d8c2049d8cb8867e79089e078dddd895913c797"
+    }
+  ]
+}

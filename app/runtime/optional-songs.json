@@ -1,0 +1,33 @@
+{
+  "tohoku": {
+    "folder": "Tohoku EVOLVED",
+    "feature": "BEGINNER以外の最後の90度同時踏みをランダム化します。",
+    "files": {
+      "1.sm": "3c13f2b7c6423e790a55945ad71de9a60e799368795e9092eb3ea0845c75a54d",
+      "Tohoku EVOLVED (TYPE1).sm": "f3cbaeb80ec18e064c39d8f00afde5803d1dffe2e714c3d7a1e50b1eddc7ce8b",
+      "Tohoku EVOLVED (TYPE1).ogg": "8c68c134169e40279bf20f8994796fec3535cf9c05032375b752f6e9a15a141d"
+    },
+    "theme": {
+      "Appearance/Themes/DDR A3 - Advanced Iteration/BGAnimations/ScreenGameplay decorations/RandomStep/default.lua": "e241b5077e310fe902e13496b97b8edc94587fd15396ed11c4b105b02f17d7d9"
+    }
+  },
+  "goldrush": {
+    "folder": "GOLD RUSH",
+    "feature": "プレイごとにAC／CS／DXの音源と動画をセットでランダム再生し、スコア記録は1曲にまとめます。",
+    "files": {
+      "GOLD RUSH.ssc": "c10870c92621a7fc98201d7331998cf10b9ce5c2061aca54ab3e2cca057e4e3e",
+      "goldrushbg.lua": "d18482e7facf19d64b8fd1a573f45ddda5109f82b31cb1a934a883f39ca89282",
+      "randommusic.lua": "f4a5ef3ef974d07249164958ee9d96ed9f9ef1129a2cdac488653985d9cf695d",
+      "GOLD RUSH (AC).avi": "ba1d864e6af501d569ee4218d26a83f371355740928c8ecb07da8e314f37c7a8",
+      "GOLD RUSH (AC).ogg": "4cf91bcd88206d347af962bafd6f542ae8ceee0df89b35aa714f3e34bfa9d21c",
+      "GOLD RUSH (CS).avi": "2deaa48478bcc95bf27b54bec2a923a38664d4e640aecf0e3e2d1d36fbf4406a",
+      "GOLD RUSH (CS).ogg": "b86101b6fa39000cee53d66351a8a14b3e921a82fc54db8410fe7cbd8e1e929b",
+      "GOLD RUSH (DX).avi": "f07fa162dd36253df9ebd5820ef9187fd17888acb0b8eaa82b5c205d1418a603",
+      "GOLD RUSH (DX).ogg": "7827026955deb8a144da11d2bdaebe1f719181be4ccc7b0d5b33bdceeda3d236"
+    },
+    "theme": {
+      "Appearance/Themes/DDR A3 - Advanced Iteration/BGAnimations/ScreenGameplay decorations/RandomStep/default.lua": "e241b5077e310fe902e13496b97b8edc94587fd15396ed11c4b105b02f17d7d9",
+      "Appearance/Themes/DDR A3 - Advanced Iteration/Scripts/09 StatsEngine.lua": "59827975d10df0a1402139646c6953bccfec2a7507ba86b2cb87baacfe0ab55c"
+    }
+  }
+}

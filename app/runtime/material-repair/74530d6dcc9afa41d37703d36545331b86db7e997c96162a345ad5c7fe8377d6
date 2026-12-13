@@ -1,0 +1,5 @@
+[Global]
+FallbackNoteSkin=sch-shared-normal-flat
+
+[NoteDisplay]
+SimpleHolds=0

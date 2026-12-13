@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "path": "DanceStages/(X) CAPTURE ME/LoaderA.lua",
+      "size": 10645,
+      "sha256": "501443265cacc653422b2dea0d10339b9c93c0b2f944158dfd5ec1af1357067e"
+    },
+    {
+      "path": "DanceStages/(X) CAPTURE ME/Movie1.mp4",
+      "size": 2398035,
+      "sha256": "a65a18dc4f6b82827a14243b0a8f6d4c860839d238a70066b9b44e319937971a"
+    },
+    {
+      "path": "DanceStages/(X) CAPTURE ME/Movie2.mp4",
+      "size": 2396736,
+      "sha256": "08fa5f9dba6a7db6fd607cd68de06e2dba9ff92f41ae0e494e7d1bfbc4f69084"
+    },
+    {
+      "path": "DanceStages/(X) CAPTURE ME/Movie3.mp4",
+      "size": 2399217,
+      "sha256": "13b98329ca8edd2ab257e3dd9f4590f78004aff690c720dd34e25818c1e99e05"
+    }
+  ],
+  "loader_before": [
+    "52f44a95500092bb77fab4fb7ddd2c7d91fe0e3792683430fe121144fd2f7f2f",
+    "dc746e3063cb30b3c13a8b5a06e200c62dc56d06b5abe1ff56676df13d48c4bd",
+    "a4178a6c8b35b9278cbd69096455cd06f9ea9413873b0cf3987cce3158443422",
+    "e473299f31d25aa523f20669582be985826f23049fb5d0c755d44f1985fe1f4c",
+    "39a9187770b4e755158ad6dafa8f1232d39e2dab6248951c3f7088cbb01943cd",
+    "849df854ae4d24bf3514303a82d9bfd3395f455914bda9c40a572bfe06409b7e",
+    "e1e3f238eb37f0ed14da0a1ff564d0c10d3bbd5fdf245b2048b3c44584fd6033",
+    "37e547096f07ac32d86e26155eea7049e7fead3a5c0f0532b6c5c7a027ed71ce",
+    "eeaa45ad2515e29d65bf374dd90db3823dcf3faa8cdee3e5fcd1674571743197"
+  ],
+  "source_sha256": "b162ca3213f8aad9ae1385d337bafdca320445377756adc4e2076a99fe7e20d4",
+  "phase_before": {
+    "DanceStages/(X) CAPTURE ME/SEM-Phase13.mp4": [
+      "177ed7f8017fdc6f9f7aaa18615ba2d7a69d2b4f3c229639038051eacf074f47"
+    ],
+    "DanceStages/(X) CAPTURE ME/SEM-Phase28.mp4": [
+      "afbd56a9e96947706c3653c6a569a2cdbe07019f2579b28b7b67b1dc91e42a1c"
+    ]
+  },
+  "movie_before": {
+    "DanceStages/(X) CAPTURE ME/Movie1.mp4": [
+      "b162ca3213f8aad9ae1385d337bafdca320445377756adc4e2076a99fe7e20d4"
+    ],
+    "DanceStages/(X) CAPTURE ME/Movie2.mp4": [
+      "b162ca3213f8aad9ae1385d337bafdca320445377756adc4e2076a99fe7e20d4"
+    ],
+    "DanceStages/(X) CAPTURE ME/Movie3.mp4": [
+      "b162ca3213f8aad9ae1385d337bafdca320445377756adc4e2076a99fe7e20d4"
+    ]
+  },
+  "legacy_files": {
+    "DanceStages/(X) CAPTURE ME/SEM-Phase00.mp4": [
+      "08fa5f9dba6a7db6fd607cd68de06e2dba9ff92f41ae0e494e7d1bfbc4f69084"
+    ],
+    "DanceStages/(X) CAPTURE ME/SEM-Phase13.mp4": [
+      "13b98329ca8edd2ab257e3dd9f4590f78004aff690c720dd34e25818c1e99e05",
+      "177ed7f8017fdc6f9f7aaa18615ba2d7a69d2b4f3c229639038051eacf074f47"
+    ],
+    "DanceStages/(X) CAPTURE ME/SEM-Phase28.mp4": [
+      "a65a18dc4f6b82827a14243b0a8f6d4c860839d238a70066b9b44e319937971a",
+      "afbd56a9e96947706c3653c6a569a2cdbe07019f2579b28b7b67b1dc91e42a1c"
+    ]
+  }
+}

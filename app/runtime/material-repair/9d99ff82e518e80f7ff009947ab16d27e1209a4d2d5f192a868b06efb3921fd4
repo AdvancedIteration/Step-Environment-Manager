@@ -1,0 +1,86 @@
+--If a Command has "NOTESKIN:GetMetricA" in it, that means it gets the command from the metrics.ini, else use cmd(); to define command.
+--If you dont know how "NOTESKIN:GetMetricA" works here is an explanation.
+--NOTESKIN:GetMetricA("The [Group] in the metrics.ini", "The actual Command to fallback on in the metrics.ini");
+
+
+
+--press receptor animation
+local function pressreceptor(player)
+	return function(self) --self:finishtweening()
+			self:zoom(0.9):sleep(1/60)
+			:linear(4/60):zoom(1.0)
+	end
+end
+
+local player = Var "Player";
+
+-- The first note and the current beat must use the same chart timing.
+local LEAD_IN_BEATS = 8
+local BEAT_EPSILON = 0.00001
+local cachedSong, cachedSteps, cachedTiming, startBeat
+
+local function GetChartNotes(song, steps)
+    if type(steps.GetNoteData) == "function" then return steps:GetNoteData() end
+    -- OutFox 0.4 exposes note data on Song, with a one-based chart index.
+    for index, chart in ipairs(song:GetAllSteps()) do
+        if chart == steps then return song:GetNoteData(index) end
+    end
+    return {}
+end
+
+local function RefreshTiming(song, steps)
+    cachedSong, cachedSteps = song, steps
+    cachedTiming, startBeat = nil, nil
+    if not song or not steps then return end
+
+    cachedTiming = steps:GetTimingData()
+    if not cachedTiming then return end
+
+    local firstBeat
+    local notes = GetChartNotes(song, steps)
+    for _, note in ipairs(notes) do
+        local kind = note[3]
+        if kind == "TapNoteType_Tap" or kind == "TapNoteSubType_Hold" or
+            kind == "TapNoteSubType_Roll" or kind == "TapNoteType_HoldHead" or
+            kind == "TapNoteType_Lift" then
+            if not firstBeat or note[1] < firstBeat then firstBeat = note[1] end
+        end
+    end
+    if firstBeat then startBeat = firstBeat - LEAD_IN_BEATS end
+end
+
+local t = Def.ActorFrame {
+	LoadActor(NOTESKIN:GetPath( '_down', 'Go Receptor' ))..{
+		Name="Receptor";
+		InitCommand=cmd(effectclock,"beat");
+        NoneCommand=NOTESKIN:GetMetricA("ReceptorArrow", "NoneCommand");
+		PressCommand=pressreceptor(player);
+		OnCommand=function(s) s:animate(false):setstate(2) end,
+	};
+};
+
+local function update(self)
+    local song = GAMESTATE:GetCurrentSong()
+    local steps = GAMESTATE:GetCurrentSteps(player)
+    if song ~= cachedSong or steps ~= cachedSteps then RefreshTiming(song, steps) end
+
+    local receptor = self:GetChild("Receptor")
+    if not receptor then return end
+    if not cachedTiming or not startBeat then
+        receptor:setstate(2)
+        return
+    end
+
+    local beat = cachedTiming:GetBeatFromElapsedTime(GAMESTATE:GetSongPosition():GetMusicSeconds())
+    local range = (beat * 10) % 10
+    if beat >= startBeat - BEAT_EPSILON then
+        if range >= 1 and range < 9 then receptor:setstate(1)
+        else receptor:setstate(0) end
+    else
+        receptor:setstate(2)
+    end
+end
+
+	t.InitCommand=cmd(SetUpdateFunction,update;);
+
+return t;

@@ -1,0 +1,160 @@
+{
+  "basis": "現行0.5.0の設定画面確認済み項目（非表示候補は追加確認待ち）",
+  "values": [
+    {
+      "section": "Options|-|GameSettings",
+      "key": "AllowW1",
+      "value": "Everywhere"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "Announcer",
+      "value": "DDR A"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "Center1Player",
+      "value": "0"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "CoinMode",
+      "value": "Home"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "ComboContinuesBetweenSongs",
+      "value": "0"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "Disqualification",
+      "value": "0"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "EnableAttackSounds",
+      "value": "1"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "EnableMineHitSound",
+      "value": "1"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "FailOffForFirstStageEasy",
+      "value": "0"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "FailOffInBeginner",
+      "value": "0"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "FastLoad",
+      "value": "1"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "FastLoadAdditionalSongs",
+      "value": "1"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "HiddenSongs",
+      "value": "0"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "Language",
+      "value": "ja"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "MenuTimer",
+      "value": "1"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "MusicWheelUsesSections",
+      "value": "Always"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "ShowDancingCharacters",
+      "value": "Random"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "ShowLyrics",
+      "value": "1"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "ShowNativeLanguage",
+      "value": "1"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "ShowSongOptions",
+      "value": "Ask"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "Theme",
+      "value": "DDR A3 - Advanced Iteration"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "TimingWindowScale",
+      "value": "0.840000"
+    },
+    {
+      "section": "Options|-|ArcadeSettings",
+      "key": "EventMode",
+      "value": "0"
+    },
+    {
+      "section": "Options|-|GameSettings",
+      "key": "Vsync",
+      "value": "1"
+    }
+  ],
+  "excluded_pending_review": [
+    "AllowExtraStage",
+    "AutoJoin",
+    "AutoPlay",
+    "CurrentGame",
+    "CustomShadersDisabled",
+    "DefaultModifiers",
+    "ForceJapanese",
+    "GimmickMode",
+    "LifeDifficultyScale",
+    "MercifulBeginner",
+    "MercifulDrain",
+    "MercifulSuperMeter",
+    "MinTNSToHideNotes",
+    "MusicWheelSwitchSpeed",
+    "PercentageScoring",
+    "TimingWindowAdd",
+    "TimingWindowSecondsAttack",
+    "TimingWindowSecondsCheckpoint",
+    "TimingWindowSecondsHold",
+    "TimingWindowSecondsMine",
+    "TimingWindowSecondsProW1",
+    "TimingWindowSecondsProW2",
+    "TimingWindowSecondsProW3",
+    "TimingWindowSecondsProW4",
+    "TimingWindowSecondsProW5",
+    "TimingWindowSecondsRoll",
+    "TimingWindowSecondsW1",
+    "TimingWindowSecondsW2",
+    "TimingWindowSecondsW3",
+    "TimingWindowSecondsW4",
+    "TimingWindowSecondsW5",
+    "VideoRenderers",
+    "OnlyDedicatedMenuButtons"
+  ]
+}

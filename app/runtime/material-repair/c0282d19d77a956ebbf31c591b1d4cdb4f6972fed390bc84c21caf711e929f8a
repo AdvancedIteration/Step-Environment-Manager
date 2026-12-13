@@ -1,0 +1,5 @@
+[Global]
+FallbackNoteSkin=sch-shared-cyber-smnote
+
+[NoteDisplay]
+SimpleHolds=0

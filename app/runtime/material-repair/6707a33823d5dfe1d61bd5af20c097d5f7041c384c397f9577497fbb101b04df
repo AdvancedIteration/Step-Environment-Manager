@@ -1,0 +1,27 @@
+[Stage]
+DisplayName=default
+OnePlayerCharacterX=0
+OnePlayerCharacterY=0
+CharacterP1X=0
+CharacterP1Y=0
+CharacterP2X=0
+CharacterP2Y=0
+LightX=-3
+LightY=-7.5
+LightZ=9
+StopCharacterOnStops=1
+CharacterSpeedTiedToBPM=1
+
+# Control the lighting color here. Alpha is also accepted.
+AmbientColor=#ffffff
+AmbientDangerColor=#ffffff
+AmbientFailedColor=#ffffff
+# Diffuse color of the scene. Alpha is also accepted.
+DiffuseColor=#ffffff
+DiffuseDangerColor=#ffffff
+DiffuseFailedColor=#ffffff
+
+[Camera]
+CameraFOV=45
+SequencialCamera=1
+BeatsUntilNextCamPos=8

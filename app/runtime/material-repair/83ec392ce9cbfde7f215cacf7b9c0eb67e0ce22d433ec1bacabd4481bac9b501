@@ -1,0 +1,145 @@
+-- Clear from the step zone toward the far end of the lightning.
+local MINE_WIPE_HOLD = 0.05
+local MINE_WIPE_SECONDS = 0.3
+local MINE_WIPE_EDGE = 0.1
+local minePlayer = Var "Player"
+local mineState = minePlayer and GAMESTATE:GetPlayerState(minePlayer)
+local mineReverse = mineState and mineState:GetPlayerOptions("ModsLevel_Preferred"):Reverse() > 0.5
+local function MineWipe(self)
+    if type(DDRShockFallEnabled) == "table" and DDRShockFallEnabled[minePlayer] then
+        MESSAGEMAN:Broadcast("DDRShockContact", {Player=minePlayer})
+        self:stoptweening():diffusealpha(0)
+        return
+    end
+    self:finishtweening():diffusealpha(1):cropbottom(0):croptop(0):fadebottom(0):fadetop(0)
+    if mineReverse then
+        self:fadebottom(MINE_WIPE_EDGE):sleep(MINE_WIPE_HOLD):linear(MINE_WIPE_SECONDS):cropbottom(1)
+    else
+        self:fadetop(MINE_WIPE_EDGE):sleep(MINE_WIPE_HOLD):linear(MINE_WIPE_SECONDS):croptop(1)
+    end
+    self:sleep(0.001):diffusealpha(0):cropbottom(0):croptop(0):fadebottom(0):fadetop(0)
+end
+
+local marvelouscolour = color("#ffffff")
+local perfectcolour = color("#fff064")
+local greatcolour = color("#3fff3f")
+local goodcolour = color("#3effbf")
+
+local inneralpha = 0.0
+
+
+-- Marvelous Flash COMMAND
+local function brightflash(thecolour)
+	return function(self) self:finishtweening()
+		self:diffuse(thecolour):diffusealpha(0.9):zoom(0.7)
+		:linear(6/60):zoom(0.95)
+		:sleep(0):diffuse(0,0,0,1)
+	end
+end
+
+-- Regular Flash COMMAND
+local function dimflash(thecolour)
+	return function(self) self:finishtweening()
+		self:diffuse(thecolour):diffusealpha(0.9):zoom(1)
+		:linear(9/60):diffuse(0,0,0,1):zoom(1.25)
+	end
+end
+
+-- Hold Held Emitter COMMAND
+local holdflash = NOTESKIN:LoadActor(Var "Button", "Flash Dim")..{ Name="holdflash",
+	InitCommand=function(self) self:blend(Blend.Add):diffuse(0,0,0,0) end,
+	FlashCommand=dimflash(perfectcolour)
+}
+
+
+------------------------------------------------------
+
+return Def.ActorFrame {
+	--Regular Flash
+	NOTESKIN:LoadActor(Var "Button", "Flash Dim")..{ 
+		JudgmentCommand=function(self) self:finishtweening() end,
+		InitCommand=function(self) self:blend(Blend.Add):diffuse(0,0,0,0) end,
+		
+		W2Command=dimflash(perfectcolour),
+		W3Command=dimflash(greatcolour),
+		W4Command=dimflash(goodcolour),
+	},
+
+	--Marvelous Flash
+	NOTESKIN:LoadActor(Var "Button", "Flash Bright")..{
+		JudgmentCommand=function(self) self:finishtweening() end,
+		InitCommand=function(self) self:blend(Blend.Add):diffuse(0,0,0,0) end,
+		
+		W1Command=brightflash(marvelouscolour),
+		
+		--Perfect (Inner Marvelous Flash)
+		W2Command=function(self) self:finishtweening()
+			self:diffuse(color("#ffffff")):zoom(0.54)
+			:linear(3/60):zoom(0.7)
+			:sleep(2/60):diffuse(0,0,0,1)
+		end,
+	},
+	
+	--Hold Held Emitter
+	Def.ActorFrame {
+		InitCommand=function(self)
+			self.emitting = false
+			self.emitnumber = 1
+			self.emissions = self:GetChild("holdflash")
+		end,
+		HoldingOnCommand=function(self) 
+			self.emitting = true; 
+			self:finishtweening():playcommand("Emit") 
+		end,
+		HoldingOffCommand=function(self) self.emitting = false end,
+		RollOnCommand=function(self) 
+			self.emitting = true; 
+			self:finishtweening():playcommand("Emit") 
+		end,
+		RollOffCommand=function(self) self.emitting = false end,
+		EmitCommand=function(self)
+			self.emissions[self.emitnumber]:finishtweening():playcommand("Flash")
+			if self.emitnumber == 3 then self.emitnumber = 1 else self.emitnumber = self.emitnumber+1 end
+			if self.emitting then
+				self:sleep(4/60):queuecommand("Emit")
+			end
+		end,
+		holdflash, holdflash, holdflash,
+	},
+	--Hold End Flash
+	NOTESKIN:LoadActor(Var "Button", "Flash Bright")..{ 
+		JudgmentCommand=function(self) self:finishtweening() end,
+		InitCommand=function(self) self:blend(Blend.Add):diffuse(0,0,0,0) end,
+		HeldCommand=brightflash(perfectcolour),
+	},
+	
+	--Mine Explosion Commands
+	NOTESKIN:LoadActor( Var "Button", "HitMine Explosion" ) .. {
+		InitCommand=NOTESKIN:GetMetricA("GhostArrowBright", "MineInitCommand"),
+		HitMineCommand=MineWipe,
+	},
+
+    -- Short contact discharge, separate from the theme's falling lightning.
+    Def.ActorFrame{
+        Def.Sprite{
+            Texture=NOTESKIN:GetPath("", "_Mine Spark"),
+            InitCommand=function(self)
+                self:pause():SetAllStateDelays(0.012):blend(Blend.Add):diffusealpha(0):rotationz(0)
+            end,
+            HitMineCommand=function(self)
+                self:stoptweening():setstate(0):play():diffusealpha(1):zoom(0.65)
+                    :linear(0.12):zoom(0.95):diffusealpha(0)
+            end,
+        },
+        Def.Sprite{
+            Texture=NOTESKIN:GetPath("", "_Mine Spark"),
+            InitCommand=function(self)
+                self:pause():SetAllStateDelays(0.012):blend(Blend.Add):diffusealpha(0):rotationz(90)
+            end,
+            HitMineCommand=function(self)
+                self:stoptweening():setstate(4):play():diffusealpha(1):zoom(0.65)
+                    :linear(0.12):zoom(0.95):diffusealpha(0)
+            end,
+        },
+    },
+}

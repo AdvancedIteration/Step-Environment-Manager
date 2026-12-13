@@ -1,0 +1,5 @@
+[Global]
+FallbackNoteSkin=sch-shared-medium-smnote
+
+[NoteDisplay]
+SimpleHolds=0

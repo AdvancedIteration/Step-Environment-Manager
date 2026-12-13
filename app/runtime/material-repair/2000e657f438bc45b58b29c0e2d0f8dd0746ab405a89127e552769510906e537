@@ -1,0 +1,5 @@
+[Global]
+FallbackNoteSkin=sch-shared-medium-rainbow
+
+[NoteDisplay]
+SimpleHolds=0

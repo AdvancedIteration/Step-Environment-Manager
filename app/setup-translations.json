@@ -8888,5 +8888,109 @@
   "画面の更新に描画を合わせます。通常はONを推奨します。OFFも選択できます。": [
     "Synchronizes rendering with the display refresh. ON is recommended; OFF is also available.",
     "화면 주사율에 맞춰 렌더링합니다. ON을 권장하며 OFF도 선택할 수 있습니다."
+  ],
+  "作業途中の更新…": [
+    "Unfinished updates…",
+    "진행 중인 업데이트…"
+  ],
+  "作業途中の更新": [
+    "Unfinished updates",
+    "진행 중인 업데이트"
+  ],
+  "作業途中の更新はありません。": [
+    "There are no unfinished updates.",
+    "진행 중인 업데이트가 없습니다."
+  ],
+  "開始日時": [
+    "Started",
+    "시작 일시"
+  ],
+  "残りの曲数": [
+    "Songs remaining",
+    "남은 곡 수"
+  ],
+  "ダウンロード途中": [
+    "Download incomplete",
+    "다운로드 미완료"
+  ],
+  "選択した作業を再開": [
+    "Resume selected task",
+    "선택한 작업 재개"
+  ],
+  "選択した作業を破棄": [
+    "Discard selected task",
+    "선택한 작업 삭제"
+  ],
+  "作業途中の更新を破棄": [
+    "Discard unfinished update",
+    "진행 중인 업데이트 삭제"
+  ],
+  "曲名・ファイル": [
+    "Song / file",
+    "곡명·파일"
+  ],
+  "選択した確認済みの曲を適用": [
+    "Apply selected reviewed songs",
+    "선택한 확인 완료 곡 적용"
+  ],
+  "適用可能 ": [
+    "Ready to apply: ",
+    "적용 가능: "
+  ],
+  "。未確認の曲は保留します。": [
+    ". Unreviewed songs remain pending.",
+    ". 미확인 곡은 보류됩니다."
+  ],
+  "曲を適用します。残り ": [
+    " songs will be applied. The remaining ",
+    "곡을 적용합니다. 나머지 "
+  ],
+  "曲は保存して保留します。": [
+    " songs will be saved for later.",
+    "곡은 상태를 저장하고 보류합니다."
+  ],
+  "未完了の楽曲更新は保持します。それ以外の": [
+    "Unfinished song updates are retained. Otherwise: ",
+    "미완료 곡 업데이트는 유지됩니다. 그 외의"
+  ],
+  "取得済みデータを検索中…": [
+    "Searching saved downloads…",
+    "저장된 다운로드 검색 중…"
+  ],
+  "取得済みデータを検索中：": [
+    "Searching saved downloads: ",
+    "저장된 다운로드 검색 중: "
+  ],
+  "取得済みファイルを再利用・照合中：": [
+    "Reusing saved file: ",
+    "저장된 파일 재사용 중: "
+  ],
+  "取得済みファイルを照合中：": [
+    "Verifying saved file: ",
+    "저장된 파일 확인 중: "
+  ],
+  "曲の差分を準備中：": [
+    "Preparing song differences: ",
+    "곡 차이 준비 중: "
+  ],
+  "差分確認済み：": [
+    "Songs compared: ",
+    "차이 확인 완료: "
+  ],
+  "曲。進捗を保存中…": [
+    " songs. Saving progress…",
+    "곡. 진행 상태 저장 중…"
+  ],
+  "この作業の取得済みファイルと未適用の変更案を削除します。導入済みの曲は変更されません。": [
+    "Delete downloaded files and unapplied changes for this task. Installed songs will remain unchanged.",
+    "이 작업의 다운로드 파일과 미적용 변경안을 삭제합니다. 설치된 곡은 변경되지 않습니다."
+  ],
+  "確認完了": [
+    "Reviewed",
+    "확인 완료"
+  ],
+  "確認済み": [
+    "Verified",
+    "확인됨"
   ]
 }

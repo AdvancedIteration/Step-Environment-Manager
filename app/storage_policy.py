@@ -174,7 +174,7 @@ def open_dialog(app):
     from setup_windows import attach
     if app.busy:return
     window=attach(app,tk.Toplevel(app.window));window.title('保管データの整理');window.geometry('980x590');body=ttk.Frame(window,padding=12);body.pack(fill='both',expand=True)
-    ttk.Label(body,text='作業用の一時ダウンロードは正常終了時に自動削除されます（エラー発生時は7日間保持）。元のZIPファイルや導入済みの素材は削除されません。バックアップは最新3世代および作成から30日以内のものが保護されます。',wraplength=920).pack(anchor='w')
+    ttk.Label(body,text='未完了の楽曲更新は保持します。それ以外の作業用の一時ダウンロードは正常終了時に自動削除されます（エラー発生時は7日間保持）。元のZIPファイルや導入済みの素材は削除されません。バックアップは最新3世代および作成から30日以内のものが保護されます。',wraplength=920).pack(anchor='w')
     status=tk.StringVar(value='バックアップを確認中…');ttk.Label(body,textvariable=status).pack(anchor='w',pady=6)
     tree=app.table(body,('check','date','name','games','size','reason'),('✓','日時','操作','対象','容量','状態'),(35,140,220,220,95,190),12);checked=set();rows=[]
     def render():

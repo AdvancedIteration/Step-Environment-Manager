@@ -4,6 +4,10 @@ A Windows desktop tool for managing OutFox, ITGMania, and StepMania environments
 
 **Version: 1.1.1** | [Downloads](https://github.com/AdvancedIteration/Step-Environment-Manager/releases) | [Support development (PayPal, USD)](https://www.paypal.com/ncp/payment/BTWDTLSNDNQBG)
 
+## 1.1.1 refresh — 2026-12-14
+
+Song updates now group files by song, support batch review decisions and partial application, and retain unfinished tasks across restarts. Resume them under Other → Unfinished updates…. Download and local verification progress are shown separately.
+
 ## Features
 
 - Register multiple game installations and switch the active working target.

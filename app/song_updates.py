@@ -138,12 +138,12 @@ def _sm_to_ssc(raw):
     header=re.sub(r'(?i)#FREEZES\s*:', '#STOPS:',header)
     return ('#VERSION:0.83;\n'+header+''.join(charts)).encode('utf-8')
 
-def prepare(root,rows,client=None):
+def prepare(root,rows,client=None,workspace=None,progress=None):
     """Keep each song atomic while allowing other downloads to succeed."""
-    client=client or Client();combined=None;errors=[];destinations=set();interrupted=False
+    client=client or Client();combined=None;errors=[];destinations=set();interrupted=False;bases=destination_roots(root)
     for row in rows:
         try:
-            current=_prepare_batch(root,[row],client)
+            current=_prepare_batch(root,[row],client,workspace(row) if workspace else None,bases)
             paths={str(Path(c['path']).resolve()).casefold() for c in current['changes']+current['conflicts']}
             if destinations.intersection(paths):raise ValueError('複数のカテゴリが同じ曲・ファイルを更新対象にしています。対象を1つに絞ってください。')
             if combined is None:combined=current
@@ -151,6 +151,7 @@ def prepare(root,rows,client=None):
                 if current['history_before']!=combined['history_before']:raise ValueError('更新履歴が変更されました。もう一度確認してください。')
                 for key in ('changes','conflicts','songs','allowed','random_updates'):combined[key].extend(current[key])
             destinations.update(paths)
+            if progress:progress(combined)
         except InterruptedError:
             interrupted=True;break
         except Exception as error:
@@ -162,9 +163,9 @@ def prepare(root,rows,client=None):
     return combined
 
 
-def _prepare_batch(root,rows,client=None):
-    client=client or Client();hist=history();stage=__import__('storage_policy').workspace('manager-ziv-');files=[];conflicts=[];songs=[];allowed=[];destinations=set();random_updates=[]
-    bases=destination_roots(root)
+def _prepare_batch(root,rows,client=None,workspace=None,bases=None):
+    client=client or Client();hist=history();stage=Path(workspace) if workspace else __import__('storage_policy').workspace('manager-ziv-');stage.mkdir(parents=True,exist_ok=True);files=[];conflicts=[];songs=[];allowed=[];destinations=set();random_updates=[]
+    bases=destination_roots(root) if bases is None else bases
     if not bases:raise ValueError('更新先のSongsフォルダが見つかりません。ゲームの参照先を確認してください。')
     for row in rows:
         client.check();detail=client.detail(row['id']);old=hist['songs'].get(str(row['id']),{})
@@ -230,7 +231,7 @@ def _prepare_batch(root,rows,client=None):
             localSSC=sscs[0].read_text(encoding='utf-8-sig',errors='replace')
             goldrush='goldrushbg.lua' in localSSC and 'randommusic.lua' in localSSC
             if goldrush:
-                assembled=songstage/'goldrush';shutil.copytree(folder,assembled)
+                assembled=songstage/'goldrush';shutil.copytree(folder,assembled,dirs_exist_ok=True)
                 (assembled/sscs[0].name).write_bytes(convertedFile.read_bytes())
                 for p,t,_ in incoming:
                     rel=t.relative_to(folder);(assembled/rel).parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,assembled/rel)
@@ -289,12 +290,37 @@ def resolve_conflict(p,index,action):
     if action not in ('upstream','keep'):raise ValueError('競合箇所の採用指定が正しくありません。')
     entry['action']=action
 
+def song_key(song):
+    return str(song['id'])+'|'+str(Path(song['folder']).resolve()).casefold()
+
+def entry_song(p,entry):
+    if entry.get('song_key'):return entry['song_key']
+    path=Path(entry['path']).resolve()
+    key=next((song_key(s) for s in p['songs'] if path.is_relative_to(Path(s['folder']))),None)
+    if key:entry['song_key']=key
+    return key
+
+def ready_songs(p,keys):
+    """A song is indivisible: never update its chart without its reviewed media."""
+    unresolved={entry_song(p,c) for c in p['conflicts'] if not c.get('action')}
+    return (set(keys)&{song_key(s) for s in p['songs']})-unresolved
+
+def select_songs(p,keys):
+    selected=set(keys);q=__import__('copy').deepcopy(p)
+    q['songs']=[s for s in q['songs'] if song_key(s) in selected]
+    if not q['songs']:raise ValueError('適用できる曲が選択されていません。')
+    for field in ('changes','conflicts'):q[field]=[c for c in q[field] if entry_song(p,c) in selected]
+    q['allowed']=[s['folder'] for s in q['songs']]
+    q['random_updates']=[f for f in q.get('random_updates',[]) if any(Path(f).resolve()==Path(s['folder']).resolve() for s in q['songs'])]
+    return q
+
 def finalize(p):
     if any(not c.get('action') for c in p['conflicts']):raise ValueError('独自編集との差分を確認し、すべての競合箇所でどちらを採用するか選択してください。')
     from content_transaction import validate
     validate(p)
     items=[(c['source'],c['path']) for c in p['changes']]
     for c in p['conflicts']:
+        if not any(Path(c['path']).resolve().is_relative_to(Path(b).resolve()) for b in p['allowed']) or digest_file(c['source'])!=c['after']:raise ValueError('確認後に配布元のファイルまたは配置先が変更されました。')
         if digest_file(c['path'])!=c['before']:raise ValueError('差分の確認後に曲データが変更されました。もう一度確認してください。')
         if c['action']=='upstream':items.append((c['source'],c['path']))
         else:

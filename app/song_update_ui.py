@@ -31,7 +31,7 @@ class SongUpdatePage:
         msg.tooltip(self.list_button,'選択中の配布元カテゴリから曲一覧を取得します（曲ファイル本体はまだダウンロードしません）')
         msg.tooltip(self.metadata_button,lambda:'ここまでの進捗を保存して更新確認を一時停止します（後から続きを再開できます）'if self.metadata.running else'保存された進捗から更新情報の確認を再開します'if self.metadata.paused else'ページ情報とHTTPヘッダーのみを確認して更新候補を調べます（曲ファイル本体は取得しません）')
         more=ttk.Menubutton(top,text='その他');menu=tk.Menu(more,tearoff=False);more.configure(menu=menu);more.pack(side='right')
-        for text,command in [('新規曲の配置先Songs…',self.choose_destination),('ダウンロード保管先を開く',self.open_cache),('直前の楽曲更新を復元',self.undo),('選択曲の配置を整理…',self.relocate),('直前のグループ移動を復元',self.undo_move)]:menu.add_command(label=text,command=command)
+        for text,command in [('新規曲の配置先Songs…',self.choose_destination),('ダウンロード保管先を開く',self.open_cache),('作業途中の更新…',lambda:__import__('song_update_review').pending_dialog(self)),('直前の楽曲更新を復元',self.undo),('選択曲の配置を整理…',self.relocate),('直前のグループ移動を復元',self.undo_move)]:menu.add_command(label=text,command=command)
         menu.add_command(label='期限切れ曲を復元…',command=self.restore_expired)
         menu.add_command(label='保管データを整理…',command=lambda:__import__('storage_policy').open_dialog(app))
         menu.add_command(label='全曲を再確認',command=lambda:self.metadata.restart())
@@ -78,6 +78,9 @@ class SongUpdatePage:
         try:
             while True:
                 url,done,total=self.events.get_nowait()
+                if total==-1:
+                    if self.communicating and self.app.busy:self.status.set(url)
+                    continue
                 if self.communicating and self.app.busy:self.progress.configure(maximum=max(total,done,1),value=done);self.status.set(('取得中：'+str(round(done/1024**2,1))+' MiB / '+(str(round(total/1024**2,1))+' MiB' if total else '容量不明')+' / '+url))
         except queue.Empty:pass
         self.page.after(250,self.poll)
@@ -408,7 +411,8 @@ class SongUpdatePage:
         root=self.app.path.get();client=self.client()
         if not msg.askokcancel('取得の確認',str(len(selected))+'曲のファイル一式を取得して内容を照合します。初回は音源・動画を含むため通信量が大きくなる場合があります（取得済みデータは再利用されます）。\n※実際の曲フォルダへの反映は次の差分確認後に行います。',parent=self.app.window):return
         self.status.set('ダウンロード中… 完了後に配置先・差分を表示します。')
-        self.app.work(lambda:updates.prepare(root,selected,client),self.review)
+        self.communicating=True
+        self.app.work(lambda:__import__('song_update_tasks').prepare(root,selected,client),self.review)
     def review(self,p):
         self.communicating=False;self.status.set('ダウンロード完了。差分画面で確認してから「変更を適用」を押してください。')
         errors=p.get('download_errors',[])
@@ -418,43 +422,7 @@ class SongUpdatePage:
                 if error:row['status']='取得失敗：'+error['error']
             self.render()
             msg.showinfo('取得結果',str(len(p['songs']))+'曲の取得が完了しました。失敗した曲を除いて適用できます。\n\n'+'\n'.join(str(e['title'])+'：'+e['error']for e in errors),parent=self.app.window)
-        self.plan=p;window=tk.Toplevel(self.app.window);window.title('楽曲更新の差分・容量確認');window.geometry('950x650');attach(self.app,window)
-        body=ttk.Frame(window,padding=12);body.pack(fill='both',expand=True)
-        bar=ttk.Frame(body);bar.pack(side='bottom',fill='x',pady=(8,0))
-        size=sum(c['size'] for c in p['changes']+p['conflicts']);ttk.Label(body,text=f"変更 {len(p['changes'])} / 要確認 {len(p['conflicts'])} / 配置量 {size/1024**2:.1f} MiB。更新元にないファイルは削除しません。").pack(anchor='w',pady=(0,4))
-        affected=[g['label'] for g in registry()['games'] if set(mounts(g['root'],'Songs')).intersection(mounts(p['root'],'Songs'))]
-        ttk.Label(body,text='共有素材の影響先：'+' / '.join(affected),wraplength=880).pack(anchor='w')
-        random_checked=tk.BooleanVar(master=window,value=not bool(p.get('random_updates')))
-        if p.get('random_updates'):
-            ttk.Label(body,text='ランダム音源の設定を保持して更新します。元音源・別音源の同期を再確認してください。',wraplength=880).pack(anchor='w')
-            ttk.Checkbutton(body,text='ランダム音源の同期と変更内容を確認した',variable=random_checked).pack(anchor='w')
-        tree=self.app.table(body,('state','file','size'),('扱い','ファイル','容量'),(150,620,100),9)
-        def shown(c):return '/'.join(Path(c['path']).parts[-3:]),f"{c['size']/1024:.1f} KiB"if c['size']<1024**2 else f"{c['size']/1024**2:.1f} MiB"
-        def redraw():
-            tree.delete(*tree.get_children())
-            for i,c in enumerate(p['conflicts']):tree.insert('','end',iid='c'+str(i),values=({'keep':'現在を保持','upstream':'配布元を採用'}.get(c.get('action'),'差分確認が必要'),*shown(c)))
-            for i,c in enumerate(p['changes']):tree.insert('','end',iid='a'+str(i),values=('更新' if c['before'] else '追加',*shown(c)))
-        from tkinter.scrolledtext import ScrolledText
-        detail=ScrolledText(body,height=8,wrap='word');detail.pack(fill='both',expand=True,pady=(8,0))
-        def show(_=None):
-            key=tree.focus()
-            if not key:return
-            c=(p['conflicts'] if key[0]=='c' else p['changes'])[int(key[1:])];before=Path(c['path']);after=Path(c['source'])
-            text='配置先：'+c['path']+'\n'+c.get('reason','')+'\n現在：'+str(c['before'])+'\n配布元の適用案：'+c['after']+'\n'
-            if after.suffix.lower() in ('.sm','.ssc','.lua','.converted','.txt') and after.stat().st_size<1024**2 and (not before.exists() or before.stat().st_size<1024**2):
-                text+=''.join(difflib.unified_diff(before.read_text(encoding='utf-8-sig',errors='replace').splitlines(True) if before.exists() else [],after.read_text(encoding='utf-8-sig',errors='replace').splitlines(True),fromfile='Current',tofile='Incoming'))
-            detail.configure(state='normal');detail.delete('1.0','end');detail.insert('end',text);detail.configure(state='disabled')
-        tree.bind('<<TreeviewSelect>>',show)
-        def decide(action):
-            key=tree.focus()
-            if key.startswith('c'):updates.resolve_conflict(p,int(key[1:]),action);redraw()
-        def commit():
-            if self.app.busy:return
-            if not random_checked.get():return msg.showinfo('ランダム音源','元音源・別音源の同期と差分を確認してからチェックを付けてください。',parent=window)
-            if any(not c.get('action') for c in p['conflicts']):return msg.showinfo('差分確認','「差分確認が必要」となっているすべてのファイルについて、「現在のファイルを保持」または「配布元を採用」を選択してください。',parent=window)
-            if msg.askokcancel('楽曲更新の適用','確認した内容をバックアップして適用しますか？\n'+p['root'],parent=window):self.app.work(lambda:updates.apply(p),lambda b:(window.destroy(),self.metadata.applied(p),self.status.set('楽曲更新を適用しました。バックアップ先：'+str(b))))
-        ttk.Button(bar,text='現在のファイルを保持',command=lambda:decide('keep')).pack(side='left');ttk.Button(bar,text='配布元を採用',command=lambda:decide('upstream')).pack(side='left',padx=6);ttk.Button(bar,text='変更を適用',command=commit,style='Accent.TButton').pack(side='right');ttk.Button(bar,text='閉じる',command=lambda:None if self.app.busy else window.destroy()).pack(side='right',padx=8);redraw()
-        if tree.get_children():tree.focus(tree.get_children()[0]);tree.selection_set(tree.get_children()[0]);show()
+        self.plan=p;self.review_window=__import__('song_update_review').Review(self,p)
     def undo(self):
         if self.app.busy:return
         from games import mounts

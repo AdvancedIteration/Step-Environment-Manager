@@ -60,8 +60,8 @@ def parse_detail(text,url):
     return result
 
 class Client:
-    def __init__(self,cache=None,opener=urlopen,cancel=None,progress=None):
-        self.owned_cache=cache is None;self.cache=Path(cache)if cache is not None else __import__('storage_policy').cache();self.cache.mkdir(parents=True,exist_ok=True);self.opener=opener;self.cancel=cancel;self.progress=progress;self.last=0
+    def __init__(self,cache=None,opener=urlopen,cancel=None,progress=None,reuse_downloads=False,cache_lookup=None):
+        self.owned_cache=cache is None;self.cache=Path(cache)if cache is not None else __import__('storage_policy').cache();self.cache.mkdir(parents=True,exist_ok=True);self.opener=opener;self.cancel=cancel;self.progress=progress;self.last=0;self.reuse_downloads=reuse_downloads;self.cache_lookup=cache_lookup
     def check(self):
         if self.cancel and self.cancel.is_set():raise InterruptedError('通信をキャンセルしました（ゲーム側のファイルは変更されていません）。')
     def metadata_snapshot(self,detail):
@@ -70,13 +70,20 @@ class Client:
         return MetadataClient(cancel=self.cancel,opener=self.opener).snapshot(page)if page else None
     def fetch(self,url):
         self.check();key=hashlib.sha256(url.encode()).hexdigest();path=self.cache/key;metaPath=self.cache/(key+'.json')
+        if not path.exists() and self.cache_lookup:self.cache_lookup(key,self.cache)
         if self.owned_cache and not path.exists():__import__('storage_policy').restore_cached(key,self.cache)
         try:meta=json.loads(metaPath.read_text(encoding='utf-8'))
         except (OSError,ValueError):meta={}
         headers={'User-Agent':'Step-Environment-Manager/2 (+manual simfile update)'}
         if path.exists():
-            with path.open('rb') as cached:valid=meta.get('sha256')==hashlib.file_digest(cached,'sha256').hexdigest()
-            if not valid:meta={}
+            h=hashlib.sha256();done=0
+            with path.open('rb') as cached:
+                for block in iter(lambda:cached.read(4*1024*1024),b''):
+                    self.check();h.update(block);done+=len(block)
+                    if self.reuse_downloads and self.progress:self.progress('取得済みファイルを照合中：'+str(meta.get('name',key))+' / '+str(round(done/1024**2,1))+' MiB',0,-1)
+            valid=meta.get('sha256')==h.hexdigest()
+            if not valid or meta.get('url')!=url:meta={}
+        if self.reuse_downloads and path.exists() and meta:return path,meta
         if path.exists() and meta:
             if meta.get('etag'):headers['If-None-Match']=meta['etag']
             if meta.get('modified'):headers['If-Modified-Since']=meta['modified']

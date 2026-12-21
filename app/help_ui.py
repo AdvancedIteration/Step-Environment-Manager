@@ -8,6 +8,7 @@ from tkinter.scrolledtext import ScrolledText
 import webbrowser
 from setup_windows import attach
 from setup_i18n import language, ui_font
+from stage_installation import LINKS as STAGE_LINKS
 
 VJOY_URL='https://github.com/BrunnerInnovation/vJoy/releases/tag/v2.2.2.0'
 
@@ -72,10 +73,13 @@ def open_help(app):
             tree.item(row,open=not tree.item(row,'open'))
     tree.bind('<Button-1>',expand)
     body.tag_configure('heading',font=ui_font(11,'bold'),spacing1=10,spacing3=5)
-    body.tag_configure('link',foreground='#38BDF8',underline=True)
-    body.tag_bind('link','<Button-1>',lambda _:webbrowser.open(VJOY_URL))
-    body.tag_bind('link','<Enter>',lambda _:body.configure(cursor='hand2'))
-    body.tag_bind('link','<Leave>',lambda _:body.configure(cursor=''))
+    links = [VJOY_URL, *(url for _, url in STAGE_LINKS)]
+    for index, url in enumerate(links):
+        tag = f'link-{index}'
+        body.tag_configure(tag,foreground='#38BDF8',underline=True)
+        body.tag_bind(tag,'<Button-1>',lambda _, url=url:webbrowser.open(url))
+        body.tag_bind(tag,'<Enter>',lambda _:body.configure(cursor='hand2'))
+        body.tag_bind(tag,'<Leave>',lambda _:body.configure(cursor=''))
     def select(_=None):
         key=tree.focus()
         if key not in nav:return
@@ -88,12 +92,13 @@ def open_help(app):
             body.insert('end',lines[0]+'\n','heading' if heading else ())
             if len(lines)>1:body.insert('end','\n'.join(lines[1:])+'\n')
             body.insert('end','\n')
-        position='1.0'
-        while True:
-            position=body.search(VJOY_URL,position,stopindex='end')
-            if not position:break
-            end=body.index(position+'+'+str(len(VJOY_URL))+'c')
-            body.tag_add('link',position,end);position=end
+        for index, url in enumerate(links):
+            position='1.0'
+            while position := body.search(url,position,stopindex='end'):
+                end=body.index(position+'+'+str(len(url))+'c')
+                if url != links[1] or body.get(end, end+'+1c') != '/':
+                    body.tag_add(f'link-{index}',position,end)
+                position=end
         body.configure(state='disabled')
     tree.bind('<<TreeviewSelect>>',select)
     selected=app.tabs.select()

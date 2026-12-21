@@ -7,7 +7,7 @@ from pathlib import Path
 KEYS={**{str(i):i for i in range(10)},'.':10,'Enter':11,'DEL / Backspace':214,
       '÷':765,'×':255,'−':274,'＋':278,'00':100}
 LIMITS={1:64,2:24}
-FUNCTION_KEYS=('F7','F8','F11','F12','Shift','Ctrl+Backspace')
+FUNCTION_KEYS=tuple(f'F{i}' for i in range(1,25))+('Shift','Ctrl+Backspace')
 
 def path():
     return Path(os.environ.get('B2L_KEYPAD_OUTPUT_CONFIG') or Path(__file__).with_name('keypad-output.json'))

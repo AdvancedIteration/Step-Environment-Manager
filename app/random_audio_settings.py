@@ -24,7 +24,7 @@ def annotate(root,rows):
     active=links(root)
     for row in rows:
         row.pop('random_link',None)
-        if not row.get('Dir'):continue
+        if not active or not row.get('Dir'):continue
         path=Path(row['Dir']).resolve()
         for link in active:
             if path in (link['target'],link['source']):

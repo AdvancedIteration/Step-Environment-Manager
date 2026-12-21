@@ -32,12 +32,13 @@ def save_language(value):
     temp.replace(PREFERENCE)
 
 def set_language(value):
-    global _language, _terms
+    global _language, _terms, _ja_pattern
     if value not in LANGUAGES.values():
         raise ValueError(value)
     _language = value
     # Longest fragments first, one replacement pass: translated text is not
     # translated a second time. Single characters only match complete strings.
+    _ja_pattern = None
     _terms = sorted((k for k in _catalog if len(k) >= 2 and k.strip()), key=len, reverse=True)
 
 def language():
@@ -88,15 +89,20 @@ def localized_font(value):
     if isinstance(value,(tuple,list)) and value and value[0]=='Yu Gothic UI':return ui_font(*value[1:])
     return value
 
+_ja_pattern = None
+
 def translate(value):
+    global _ja_pattern
     if not isinstance(value, str):
         return value
     if value in _catalog:
         return (_catalog[value][2] if len(_catalog[value])>2 else value) if _language=='ja' else _catalog[value][0 if _language == 'en' else 1]
     if _language=='ja':
-        keys=[k for k,v in _catalog.items() if len(v)>2 and v[2]!=k]
-        if not keys:return value
-        pattern=re.compile('|'.join(re.escape(k)for k in sorted(keys,key=len,reverse=True)))
+        if _ja_pattern is None:
+            keys=[k for k,v in _catalog.items() if len(v)>2 and v[2]!=k]
+            _ja_pattern=re.compile('|'.join(re.escape(k)for k in sorted(keys,key=len,reverse=True))) if keys else False
+        if not _ja_pattern:return value
+        pattern=_ja_pattern
         protected=re.compile(r'https?://[^\s]+|[A-Za-z]:[\\/][^\n]*')
         parts=[];start=0
         for match in protected.finditer(value):

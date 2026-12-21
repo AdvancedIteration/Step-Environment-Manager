@@ -145,6 +145,10 @@ def make_preview(folder,settings):
     finally:temporary.unlink(missing_ok=True)
     return courses.fingerprint(destination.read_bytes())
 
+class PreviewMigrationConflict(ValueError):
+    """An optional legacy preview migration would overwrite changed content."""
+
+
 def repair_preview(root,sim):
     """Upgrade only the managed full-file preview, retaining restoration history."""
     raw=sim.read_bytes();text,encoding=library.decode(raw)
@@ -165,15 +169,15 @@ def repair_preview(root,sim):
         if Path(data.get('sim','')).resolve()==sim.resolve():
             if data.get('after')!=courses.fingerprint(raw):
                 if match[2].lower()=='preview.wav':return False
-                raise ValueError('ランダム化後に譜面が編集されています。試聴修正を中止しました。')
+                raise PreviewMigrationConflict('ランダム化後に譜面が編集されています。試聴修正を中止しました。')
             records.append((record,record.read_bytes(),data))
     preview=folder/'preview.wav';prior=preview.read_bytes()if preview.exists()else None
     if match[2].lower()=='preview.wav':
         if not records:return False
         if all(data.get('preview_version',0)>=2 for _,_,data in records):return False
         if prior is not None and any(data.get('preview_sha256')!=courses.fingerprint(prior)for _,_,data in records):
-            raise ValueError('適用後に試聴音源が変更されています。')
-    elif prior is not None:raise ValueError('試聴用ファイルが既に存在します。内容を確認してください。')
+            raise PreviewMigrationConflict('適用後に試聴音源が変更されています。')
+    elif prior is not None:raise PreviewMigrationConflict('試聴用ファイルが既に存在します。内容を確認してください。')
     backup=history(root)/('preview-'+uuid.uuid4().hex);backup.mkdir(parents=True)
     (backup/'before.ssc').write_bytes(raw)
     if prior is not None:(backup/'before-preview.wav').write_bytes(prior)
@@ -199,7 +203,7 @@ def refresh_installed_caches(root):
     state_path=Path(__file__).with_name('random-audio-cache-state.json')
     try:state=json.loads(state_path.read_text(encoding='utf-8'))
     except (OSError,ValueError):state={}
-    changed=False
+    changed=False;deferred=[]
     for base in song_roots(root):
         for settings in base.glob('*/*/Random/selection.tsv'):
             folder=settings.parent.parent
@@ -207,12 +211,22 @@ def refresh_installed_caches(root):
             charts=list(folder.glob('*.ssc'))
             if len(charts)!=1:continue
             sim=charts[0]
-            repaired=repair_preview(root,sim)if preview_supported(root)else False
+            try:
+                repaired=repair_preview(root,sim)if preview_supported(root)else False
+            except PreviewMigrationConflict as error:
+                # Preview migration is optional. Retain changed files and still
+                # invalidate stale song caches before allowing the game to load.
+                repaired=False
+                deferred.append(dict(sim=str(sim.resolve()),reason=str(error)))
             key=str(Path(root).resolve())+'|'+str(sim.resolve())
             digest=courses.fingerprint(sim.read_bytes())
             if state.get(key)==digest and not repaired:continue
             refresh_song_cache(root,folder);state[key]=digest;changed=True
     if changed:replace(state_path,json.dumps(state,ensure_ascii=False).encode('utf-8'))
+    report=state_path.parent/'logs/random-preview-migration.json'
+    if deferred or report.exists():
+        report.parent.mkdir(parents=True,exist_ok=True)
+        replace(report,json.dumps(dict(root=str(Path(root).resolve()),deferred=deferred),ensure_ascii=False,indent=2).encode('utf-8'))
 
 
 def apply(proposal):

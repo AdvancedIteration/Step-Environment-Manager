@@ -5,7 +5,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 APP_NAME = 'Step Environment Manager'
-VERSION = '1.1.1'
+VERSION = '1.2.0'
 REPOSITORY_URL = 'https://github.com/AdvancedIteration/Step-Environment-Manager'
 RELEASES_URL = REPOSITORY_URL + '/releases'
 LATEST_API = 'https://api.github.com/repos/AdvancedIteration/Step-Environment-Manager/releases/latest'

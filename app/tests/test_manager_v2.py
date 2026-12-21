@@ -68,6 +68,33 @@ class Isolated(unittest.TestCase):
         row['destination_base']=str(self.root/'Songs');p=updates.prepare(self.root,[row],Fake());self.assertTrue(all(Path(c['path']).is_relative_to(self.root/'Songs')for c in p['changes']))
         row['destination_base']=str(self.base/'unmounted')
         with self.assertRaises(ValueError):updates.prepare(self.root,[row],Fake())
+
+        # A different series number must reuse the existing group in the other library.
+        local_group=self.root/'Songs/09 - DDR SuperNOVA'
+        local_group.mkdir()
+        row=dict(id=9,title='New',group='13 - DDR SuperNOVA')
+        prepared=updates.prepare(self.root,[row],Fake())
+        self.assertEqual(Path(prepared['songs'][0]['folder']),local_group/'New')
+
+        # The explicitly configured folder wins when the same series is in both libraries.
+        shared_group=shared/'08 - DDR SuperNOVA'
+        shared_group.mkdir()
+        with self.assertRaisesRegex(ValueError,'追加先グループが複数'):
+            updates.prepare(self.root,[row],Fake())
+        category=dict(id=1,group=row['group'],destination_roots={str(self.root.resolve()).casefold():str(shared)})
+        fake=Fake()
+        fake.category=lambda _:dict(songs=[row])
+        scanned=updates.scan(self.root,[category],fake)
+        self.assertFalse(scanned[0]['folder'])
+        self.assertEqual(scanned[0]['destination_base'],str(shared))
+        planned=updates.prepare(self.root,scanned,fake)
+        self.assertEqual(Path(planned['songs'][0]['folder']),shared_group/'New')
+        import update_metadata
+        with patch.object(update_metadata,'STATE',self.base/'checks.json'):
+            update_metadata.change_exclusions(self.root,scanned,True)
+            with patch.object(fake,'detail',side_effect=AssertionError('Excluded song was requested')):
+                with self.assertRaisesRegex(ValueError,update_metadata.EXCLUDED):updates.prepare(self.root,scanned,fake)
+            with self.assertRaisesRegex(ValueError,update_metadata.EXCLUDED):updates.finalize(planned)
     def test_cancel_sharing_during_conversion(self):
         import threading,subprocess,save_group
         other=engine(self.base/'other','StepMania.exe')

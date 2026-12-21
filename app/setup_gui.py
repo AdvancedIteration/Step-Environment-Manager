@@ -32,7 +32,7 @@ class SetupApp:
         report_error=window.report_callback_exception
         def callback_error(*args):storage_policy.failed(args[1]);report_error(*args)
         window.report_callback_exception=callback_error
-        self.window=window;self.busy=False;self.plan=None;self.plan_path=None;self.events=queue.Queue();self.backups={}
+        self.window=window;self.busy=False;self.jobs=set();self.deferred_transfer=None;self.plan=None;self.plan_path=None;self.events=queue.Queue();self.backups={}
         window.title('Step Environment Manager');window.geometry('1040x716');window.minsize(820,580)
         from ui_theme import install
         install(window)
@@ -155,7 +155,7 @@ class SetupApp:
 
     def library_entry(self,_=None):
         if self.tabs.select()!=str(self.library_page)or self.library.scanned or self.library.prompting:return
-        if self.busy:self.select_assets();return
+        if self.busy and self.jobs!={'transfer'}:return
         self.library.prompting=True
         try:
             if messagebox.askokcancel('曲のスキャン','楽曲・コース管理に必要な曲スキャンを開始しますか？',parent=self.window,ok_text='OK',cancel_text='Cancel'):self.library.scan()
@@ -501,34 +501,62 @@ class SetupApp:
             self.refresh_backups()
         if hasattr(getattr(self,'library',None),'course_actions'):self.library.course_actions()
 
-    def work(self,fn,callback):
-        if self.busy:return
-        focused=self.window.focus_get();self.error_owner=focused.winfo_toplevel() if focused else self.window
-        self.set_busy(True)
+    def work(self,fn,callback,*,job='exclusive'):
+        # Only a read-only library inspection may overlap a staged download.
+        if self.busy and not (job=='inspection' and self.jobs=={'transfer'}):return
+        focused=self.window.focus_get();owner=focused.winfo_toplevel() if focused else self.window
+        self.jobs.add(job)
+        if not self.busy:self.set_busy(True)
+        self.library.scan_button.configure(state='normal' if self.jobs=={'transfer'} else 'disabled')
         def run():
-            try:self.events.put((callback,fn(),None))
+            try:self.events.put((job,owner,callback,fn(),None))
             except Exception as exc:
-                if not isinstance(exc,InterruptedError):__import__('storage_policy').failed(exc)
-                self.events.put((callback,None,str(exc)))
+                # Failure reporting must never strand the UI in busy state,
+                # even when the error itself was a completely full drive.
+                if not isinstance(exc,InterruptedError):
+                    try:__import__('storage_policy').failed(exc)
+                    except Exception:pass
+                self.events.put((job,owner,callback,None,str(exc) or type(exc).__name__))
         threading.Thread(target=run,daemon=True).start()
 
     def poll(self):
         try:
             while True:
-                callback,result,error=self.events.get_nowait();self.set_busy(False)
+                job,self.error_owner,callback,result,error=self.events.get_nowait()
+                if job=='transfer' and 'inspection' in self.jobs:
+                    # Review may offer Apply immediately. Deliver it after the reader exits.
+                    self.deferred_transfer=(job,self.error_owner,callback,result,error)
+                    continue
+                self.jobs.remove(job)
+                if job=='inspection' and getattr(self,'deferred_transfer',None):
+                    self.events.put(self.deferred_transfer)
+                    self.deferred_transfer=None
+                if not self.jobs:self.set_busy(False)
+                self.library.scan_button.configure(state='normal' if not self.jobs or self.jobs=={'transfer'} else 'disabled')
                 if error:
-                    self.plan=None;self.status.set('処理を完了できませんでした。診断を更新してください。')
-                    messagebox.showerror('処理を中止しました',self.friendly(error),parent=self.error_owner if self.error_owner.winfo_exists() else self.window)
+                    import disk_space
+                    self.plan=None
+                    if disk_space.PAUSED in error:
+                        self.status.set(disk_space.PAUSED)
+                        messagebox.showinfo('容量不足で一時停止',self.friendly(error),parent=self.error_owner if self.error_owner.winfo_exists() else self.window)
+                    else:
+                        self.status.set('処理を完了できませんでした。診断を更新してください。')
+                        messagebox.showerror('処理を中止しました',self.friendly(error),parent=self.error_owner if self.error_owner.winfo_exists() else self.window)
                 else:
                     try:callback(result)
                     except Exception as exc:
-                        __import__('storage_policy').failed(exc)
+                        try:__import__('storage_policy').failed(exc)
+                        except Exception:pass
                         self.status.set('画面の更新に失敗しました。再読込してください。')
                         messagebox.showerror('画面更新のエラー',str(exc),parent=self.window)
         except queue.Empty:pass
         self.window.after(100,self.poll)
 
     def friendly(self,error):
+        import disk_space
+        if disk_space.PAUSED in error:
+            from setup_i18n import translate
+            return translate(error)
         if any(key in error for key in ("UnauthorizedAccess","PSSecurityException","error.txt")):
             from setup_i18n import translate
             return translate("補助処理を実行できませんでした。詳細：")+"\n"+error

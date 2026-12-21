@@ -32,6 +32,36 @@ class CourseEditing(unittest.TestCase):
   self.assertIn(b':HEAVY:1.5x,DARK;',c.repair(self.course,0,self.songs[0],self.catalog))
   self.path.write_bytes(self.raw.replace(b':HEAVY:',b':8-12:'));row=c.scan(self.root,self.catalog)[0]
   self.assertIn(b':8-12:1.5x,DARK;',c.repair(row,0,self.songs[0],self.catalog))
+ def test_grand_prix_is_between_a20_plus_and_a3(self):
+  from group_layout import CANONICAL
+  for i,name in enumerate(CANONICAL,1):self.assertEqual(c.series(name),i,name)
+  self.assertEqual(c.series('19 - DDR A3'),20)
+  self.assertEqual(c.series('20 - DDR WORLD'),21)
+  songs=[dict(Group=g) for g in CANONICAL[-3:]]
+  self.assertEqual(c.initial_matches(songs,'19 - DDR GRAND PRIX'),songs[:1])
+  self.assertEqual(c.initial_matches(songs,'19 - DDR A3'),songs[:2])
+ def test_series_scope_and_restore(self):
+  first=dict(self.songs[0],Group='03 - DDR 3rdMIX')
+  later=dict(first,Dir='later',Group='12 - DDR X2')
+  remix=dict(first,Dir='remix',FolderName='Old Remix',Subtitle='Remix')
+  cat=c.Catalog([later,remix,first])
+  self.assertEqual(len(cat.matches('Old')),2)
+  self.assertEqual(cat.matches('Old Remix'),[remix])
+  self.assertFalse(cat.matches('Ol'))
+  for group in ['12 - DDR X2','CS','01 - DDR 1st']:
+   self.assertIsNone(next(cat.slots(self.raw.decode(),group))['proposed'])
+  self.assertEqual(c.series('19 - DDR A3'),c.series('20 - DDR A3'))
+  slots=list(cat.slots(self.raw.decode(),'04 - DDR 4thMIX'))
+  edits=c.reference_changes([dict(self.course,slots=slots)])
+  self.assertEqual(edits[0][1],self.raw.replace(b'Old:',b'03 - DDR 3rdMIX/Old:'))
+  backup=c.apply_difficulties(self.root,edits,kind='references')
+  self.assertEqual(self.path.read_bytes(),edits[0][1])
+  c.restore(self.root,backup)
+  self.assertEqual(self.path.read_bytes(),self.raw)
+ def test_explicit_and_dynamic_refs_never_batch(self):
+  cat=c.Catalog([dict(self.songs[0],Group='03 - DDR 3rdMIX'),dict(self.songs[0],Group='12 - DDR X2',Dir='future')])
+  for ref in ('*','random','03 - DDR 3rdMIX/*','12 - DDR X2/Old','Old:Challenge','Old:UNKNOWN'):
+   self.assertIsNone(next(cat.slots('#SONG:'+ref+';','03 - DDR 3rdMIX'))['proposed'])
  def test_empty_difficulty_can_be_set(self):
   self.path.write_bytes(b'#COURSE:Test;\n#STYLE:DOUBLE;\n#SONG:Old;')
   row=c.scan(self.root,self.catalog)[0];self.assertIn(b'#SONG:G/Old:Medium;',c.repair(row,0,self.songs[0],self.catalog,'Medium'))

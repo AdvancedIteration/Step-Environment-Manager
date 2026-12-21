@@ -14,6 +14,11 @@ def entries(root,key):
     return group_files(root,key,json.loads(REFERENCE.read_text(encoding='utf-8'))['groups'][key])
 
 def rules(root,key):
+    if key=='sch':
+        import sch_materials
+        layout=sch_materials.profile(root,for_repair=True)
+        result={i['path']:i for i in json.loads((DATA/'rules.json').read_text(encoding='utf-8'))[key+layout]}
+        return sch_materials.repair_rules(result,layout)
     version=engine_version(root)
     if describe(root)['family']!='outfox':version='0.4.19'
     if not version or not version.startswith(('0.4.','0.5.')):raise ValueError('対応するOutFoxバージョンを確認できません。')
@@ -30,7 +35,7 @@ def plan(root,key,choices=None):
     root=Path(root).resolve();expected=entries(root,key);pending=[];blocked=[]
     codes=rules(root,key) if key!='announcer' else {}
     # A standalone legacy installation needs a separate topology migration, not just code replacement.
-    if key=='sch' and engine_version(root).startswith('0.4.'):
+    if key=='sch':
         parents={resolve(root,e['path']).parent for e in expected if '/common/' in e['path']}
         if any(not p.is_dir() for p in parents):
             return dict(root=str(root),key=key+'-local',source='',changes=[],blocked=[dict(path='Appearance/NoteSkins/common',reason='0.4系用の共通素材フォルダ（common）が見つかりません。この配置構成の自動移行には対応していません。')])

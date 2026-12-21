@@ -17,10 +17,15 @@ if($q.action -eq 'scan') {
     Write-LibraryProgress '曲フォルダを列挙中' 0 0
     Scan-AllSongs ([string[]]@($q.roots)) $bar $status
     Write-LibraryProgress '重複曲を比較中' $script:SongDB.Count $script:SongDB.Count
+    $freshCount=$script:SongDB.Count
+    # Recompute cross-pack duplicates and target-specific record counts.
+    foreach ($s in $q.cachedSongs) { $script:SongDB.Add($s) }
+    foreach ($i in $q.cachedIssues) { $script:Issues.Add($i) }
     Analyze-Duplicates
     $data=Load-GenreData
     $decisionCount=0
     $songs=@(foreach($s in $script:SongDB){
+        if ($decisionCount -ge $freshCount) { break }
         Write-LibraryProgress 'ジャンル候補を判定中' $decisionCount $script:SongDB.Count $s.Title
         $decision=$null
         if($data){$decision=Decide-Genre $s $data}

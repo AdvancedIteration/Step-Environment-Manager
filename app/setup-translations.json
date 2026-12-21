@@ -1235,6 +1235,30 @@
     "Recommended",
     "권장값"
   ],
+  "今後の更新から除外": [
+    "Exclude from future updates",
+    "이후 업데이트에서 제외"
+  ],
+  "今後の更新から除外中": [
+    "Excluded from future updates",
+    "이후 업데이트에서 제외됨"
+  ],
+  "除外した曲を管理…": [
+    "Manage excluded songs…",
+    "제외한 곡 관리…"
+  ],
+  "選択した曲の除外を解除": [
+    "Remove exclusion for selected songs",
+    "선택한 곡의 제외 해제"
+  ],
+  "選択した曲を、このゲームの楽曲アップデートの一覧・更新確認・ダウンロードから除外します。配布元で更新されても、解除するまで除外が続きます。": [
+    "Exclude the selected songs from the song lists, update checks, and downloads for this game. The exclusion stays in effect after source updates until you remove it.",
+    "선택한 곡을 이 게임의 곡 업데이트 목록, 업데이트 확인 및 다운로드에서 제외합니다. 배포처에서 업데이트되어도 해제할 때까지 제외 상태가 유지됩니다."
+  ],
+  "追加先グループが複数あります。「新規曲の配置先Songs…」または「配布元・グループ設定…」で確認してください。": [
+    "More than one destination group matches. Check “New-song Songs destination…” or “Sources & groups…”.",
+    "추가할 그룹이 여러 개 있습니다. ‘새 곡의 Songs 저장 대상…’ 또는 ‘배포처·그룹 설정…’에서 확인하세요."
+  ],
   "未導入": [
     "Not installed",
     "미설치"
@@ -8989,8 +9013,192 @@
     "Reviewed",
     "확인 완료"
   ],
+  "空き容量不足": [
+    "Insufficient disk space",
+    "디스크 공간 부족"
+  ],
+  "容量不足で一時停止": [
+    "Paused: disk space",
+    "공간 부족으로 일시 중지"
+  ],
+  "空き容量不足のため一時停止しました。容量を確保して「その他 → 作業途中の更新…」から再開してください。": [
+    "Paused due to insufficient disk space. Free up space, then resume under Other → Unfinished updates….",
+    "디스크 공간이 부족하여 일시 중지했습니다. 공간을 확보한 후 ‘기타 → 작업 중인 업데이트…’에서 다시 시작하세요."
+  ],
+  "必要な空き容量：": [
+    "Required free space: ",
+    "필요한 여유 공간: "
+  ],
+  "現在の空き容量：": [
+    "Available space: ",
+    "현재 여유 공간: "
+  ],
   "確認済み": [
     "Verified",
     "확인됨"
+  ],
+  "配布元トップを開く": [
+    "Open repository",
+    "배포처 저장소 열기"
+  ],
+  "① 初版を入手…": [
+    "1. Get Initial Release…",
+    "① 초판 받기…"
+  ],
+  "② v1.1更新版を入手…": [
+    "2. Get v1.1 Update…",
+    "② v1.1 업데이트판 받기…"
+  ],
+  "難易度の修正案": [
+    "Review difficulties",
+    "난이도 수정안"
+  ],
+  "難易度を一括変換": [
+    "Convert difficulties",
+    "난이도 일괄 변환"
+  ],
+  "旧難易度表記": [
+    "Legacy difficulty",
+    "이전 난이도 표기"
+  ],
+  "未登録の難易度表記": [
+    "Unknown difficulty",
+    "미등록 난이도 표기"
+  ],
+  "難易度表記：": [
+    "Difficulty: ",
+    "난이도 표기: "
+  ],
+  "StepManiaで読み込めない可能性のある名前": [
+    "Name may be unreadable in StepMania",
+    "StepMania에서 읽지 못할 수 있는 이름"
+  ],
+  "すべての旧表記": [
+    "All legacy names",
+    "이전 표기 전체"
+  ],
+  "対応表に従う": [
+    "Use default mapping",
+    "대응표에 따름"
+  ],
+  "変更しない": [
+    "Keep unchanged",
+    "변경하지 않음"
+  ],
+  "検索": [
+    "Find",
+    "검색"
+  ],
+  "置換後": [
+    "Replace with",
+    "변환 후"
+  ],
+  "未登録の表記は「検索」で個別に選択し、置換後の難易度を指定できます。": [
+    "Select an unknown name in “Find” to specify its replacement difficulty.",
+    "‘검색’에서 미등록 표기를 개별 선택하여 변환 후 난이도를 지정할 수 있습니다."
+  ],
+  "一覧で対象のコースにチェックを付けてください。": [
+    "Check the target courses in the list.",
+    "목록에서 대상 코스에 체크하세요."
+  ],
+  "選択範囲に旧表記・未登録の表記はありません。": [
+    "No legacy or unknown difficulty names in the selection.",
+    "선택한 범위에 이전 표기나 미등록 표기가 없습니다."
+  ],
+  "一覧にある変更を適用しますか？": [
+    "Apply the listed changes?",
+    "목록의 변경 사항을 적용할까요?"
+  ],
+  "変更後をダブルクリックで編集。空欄は変更しません。": [
+    "Double-click the “After” column to edit. Blank entries stay unchanged.",
+    "‘변경 후’ 칸을 더블 클릭해 편집하세요. 빈칸은 변경하지 않습니다."
+  ],
+  "前回の続き": [
+    "Resumed",
+    "이전 작업 이어하기"
+  ],
+  "今回の作業": [
+    "Current task",
+    "이번 작업"
+  ],
+  "自動確認を保留中": [
+    "Automatic check on hold",
+    "자동 확인 보류 중"
+  ],
+  "取得済みの曲を先に確認": [
+    "Review downloaded songs first",
+    "다운로드한 곡 먼저 확인"
+  ],
+  "ダウンロード・照合中": [
+    "Downloading and comparing",
+    "다운로드 및 대조 중"
+  ],
+  "取得済みの曲がありません。「選択した作業を再開」を押してください。": [
+    "No completed downloads yet. Click “Resume selected task”.",
+    "다운로드가 완료된 곡이 없습니다. ‘선택한 작업 재개’를 누르세요."
+  ],
+  "取得済み": [
+    "Downloaded",
+    "다운로드 완료"
+  ],
+  "適用中": [
+    "Applying",
+    "적용 중"
+  ],
+  "ファイルを照合中…": [
+    "Checking files…",
+    "파일 대조 중…"
+  ],
+  "ダウンロード中断": [
+    "Download interrupted",
+    "다운로드 중단됨"
+  ],
+  "進捗を保存中…": [
+    "Saving progress…",
+    "진행 상황 저장 중…"
+  ],
+  "更新確認": [
+    "Checking for updates",
+    "업데이트 확인 중"
+  ],
+  "前回確認：未確認": [
+    "Last check: Never",
+    "마지막 확인: 없음"
+  ],
+  "前回確認：": [
+    "Last check: ",
+    "마지막 확인: "
+  ],
+  "後で確認": [
+    "Review later",
+    "나중에 확인"
+  ],
+  "ダウンロードを中断しました。ここまでに取得した曲のうち、適用できる ": [
+    "Download interrupted. Apply the ",
+    "다운로드를 중단했습니다. 지금까지 다운로드한 곡 중 적용 가능한 "
+  ],
+  "曲を今すぐ適用しますか？": [
+    " ready songs now?",
+    "곡을 지금 적용할까요?"
+  ],
+  "残りの作業は保存されます。": [
+    "Remaining work will be saved.",
+    "남은 작업은 저장됩니다."
+  ],
+  "参照先を固定可能": [
+    "Unique match by series",
+    "시리즈 기준으로 참조 확정 가능"
+  ],
+  "参照先を一括固定": [
+    "Pin song references",
+    "참조 경로 일괄 지정"
+  ],
+  "参照先候補に絞る": [
+    "Show matching candidates only",
+    "참조 후보만 표시"
+  ],
+  "共有曲の解析結果を再利用中": [
+    "Reusing shared song scan results",
+    "공유 곡 분석 결과 재사용 중"
   ]
 }

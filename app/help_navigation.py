@@ -48,7 +48,7 @@ def nodes(app,topics,lang):
      add('library:'+section,parent,topic='library',label=LABELS[section][language],section=section)
    else:add(child,parent)
    if child=='materials':
-    for extra in ('groups','random'):add(extra,child)
+    for extra in ('stage-installation','groups','random'):add(extra,child)
    if child=='theme_author':add('theme-definitions',child)
  support=group('support',LABELS['support'][language],'troubleshooting')
  for topic in ('troubleshooting','about'):add(topic,support)

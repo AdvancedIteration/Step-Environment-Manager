@@ -89,6 +89,22 @@ class DurableUpdates(TaskFixture):
         p=tasks.prepare(self.root,self.rows,client);self.assertTrue(p['download_interrupted']);self.assertEqual(len(p['songs']),1)
         storage_policy.finish();self.assertTrue((tasks.folder(p['task_id'])/'task.json').is_file())
         q=tasks.prepare(self.root,[],self.client(),p['task_id']);self.assertEqual(len(q['songs']),2)
+    def test_review_checkpoint_before_remaining_download(self):
+        def opener(request,**kwargs):
+            if 'simfileid=2' in request.full_url:raise InterruptedError()
+            return self.opener(request,**kwargs)
+        p=tasks.prepare(self.root,self.rows,Client(cache=self.base/'old',opener=opener))
+        saved=tasks.read(p['task_id'])['plan']
+        count=len(self.calls)
+        for c in saved['conflicts']:c['action']='upstream'
+        ticks=[]
+        tasks.apply(saved,{updates.song_key(saved['songs'][0])},lambda n,t:ticks.append((n,t)))
+        self.assertEqual(count,len(self.calls))
+        self.assertEqual(ticks[-1][0],ticks[-1][1])
+        self.assertEqual(len(tasks.pending(self.root)[0]['rows']),1)
+        q=tasks.prepare(self.root,[],self.client(),p['task_id'])
+        self.assertEqual([str(s['id']) for s in q['songs']],['2'])
+
     def test_source_changed_after_review_is_rejected(self):
         p=tasks.prepare(self.root,self.rows[:1],self.client())
         for c in p['conflicts']:c['action']='upstream'
@@ -153,7 +169,9 @@ class ProgressVisibility(unittest.TestCase):
     def test_confirmation_poll_does_not_hide_download_progress(self):
         import song_update_ui as ui
         page=SimpleNamespace(checked={0},rows=[dict(id=1,title='Test',folder='C:/fixture/Songs/G/Test')],metadata=SimpleNamespace(stop=lambda:None),communicating=False,review=lambda p:None,status=SimpleNamespace(set=lambda value:None))
-        page.app=SimpleNamespace(busy=False,path=SimpleNamespace(get=lambda:'C:/fixture'),window=None,work=lambda work,done:self.assertTrue(page.communicating))
+        page.destination_explicit=False
+        page.with_destination=lambda row:ui.SongUpdatePage.with_destination(page,row)
+        page.app=SimpleNamespace(busy=False,path=SimpleNamespace(get=lambda:'C:/fixture'),window=None,work=lambda work,done,job:self.assertTrue(page.communicating and job=='transfer'))
         def client():page.communicating=True;return object()
         page.client=client
         def confirm(*a,**kw):page.communicating=False;return True

@@ -6,7 +6,7 @@ PURPOSE
 Manage A3 AI assets, settings, song/course references, supported B2L hardware, scores and game launch. Supported engines: OutFox 0.4.19/0.5.0, ITGMania and StepMania 5.1-new. Requires 64-bit Windows 10/11; Python is included. Game executables and commercial song data are not supplied.
 
 FIRST USE
-1. Extract the entire package, keeping app and docs together. Run Launch-Setup.cmd.
+1. Extract the entire package, keeping app and docs together. Run Launch-Step-Environment-Manager.cmd.
 2. Use + to select the executable. Multiple installations of the same engine are allowed.
 3. Choose its icon/name at the top. Every tab edits that same selected game. Switching discards unapplied plans.
 4. Open the active game icon to inspect EXE, Save, Theme and actual song locations. If your active Save is in Roaming or another location, explicitly choose the folder containing the active Preferences.ini.
@@ -202,7 +202,7 @@ GENERAL ORDER
 Read the message → verify target and integration mode → follow the matching symptom → diagnose/retry. Avoid changing several unrelated settings at once.
 
 ■ No launch / only Python / init.tcl error
-Check for ZIP-internal launch or missing app/python files. Extract the full current package and use Launch-Setup.cmd. This Windows build does not run natively on macOS/Linux.
+Check for ZIP-internal launch or missing app/python files. Extract the full current package and use Launch-Step-Environment-Manager.cmd. This Windows build does not run natively on macOS/Linux.
 
 ■ vJoy missing / insufficient buttons
 Decide whether keypad conversion is needed. Normal launch uses B2L OFF. For integration, install official vJoy and Apply ID1=64 buttons, ID2>=24. Axes/POVs are separate.
@@ -262,7 +262,7 @@ Use the operation’s restore control. Files edited independently after installa
 
 Function keys from the keypad
 --------------------------------------------------
-In Register devices → Keypad outputs and test, select a key and Send function key to OutFox. Choose F7, F8, F11 or F12 and optional Shift. Set selected key, Save, then stop and restart reception.
+In Register devices → Keypad outputs and test, select a key and Send function key to OutFox. Choose F1–F24 and optional Shift. Set selected key, Save, then stop and restart reception.
 One chord is sent per press, only while OutFox is in the foreground. The configured key no longer emits vJoy or its theme keypad action, avoiding duplicate actions. Effects depend on the engine version and screen. Timing adjustments change actual engine settings. No function keys are assigned by default.
 
 Held Shift: assign Shift to a spare key, save, and restart reception. Hold it while pressing another key assigned to F11/F12. Multiple Shift owners must all release before Shift is released.
@@ -349,7 +349,12 @@ Uninstalled songs notify only when a source file was updated within 30 days. Old
 Scroll horizontally for reason, source date and baseline, or read References & issues in Song details. All songs includes unchanged entries.
 
 DISMISS AND APPLY
-Select candidates and Skip to suppress that source-file version. View dismissed entries with the Skipped filter. A further file change notifies again.
+SKIP AND EXCLUDE FROM FUTURE UPDATES
+To dismiss only the current update, select the song and click Skip. That source version is hidden from Notification candidates and remains viewable under the Skip filter. If the source files are updated again later, the song may reappear as an update candidate.
+
+For songs you do not plan to download in the future, select them in Song updates, right-click, and choose Exclude from future updates (you can also exclude multiple songs at once). Excluded source entries are omitted from song lists, update checks, and downloads for the currently selected game. Exclusions persist across Manager restarts and future upstream updates, while any already installed songs remain playable in the game.
+
+To restore an excluded song, open Other → Manage excluded songs…, select the song, and click Remove exclusion for selected songs. Then run Check updates to evaluate the latest state from the source.
 Download selected candidates, review differences, destinations and independent edits, then apply. Checking alone never advances the applied baseline. Application records the source metadata with the existing reversible update transaction.
 Checks/dismissals live in app/song-update-checks.json; startup preference in app/song-update-check-settings.json. They survive download-cache cleanup.
 
@@ -487,3 +492,17 @@ Saving changes automatically rebuilds rankings offline when local data is availa
 
 Courses that reference the other song
 When retiring or hiding the other song, the plan includes course-reference changes if the retained song has the required chart and can be identified uniquely. Review the affected course files before applying. Restoration also restores the original course references; later manual edits prevent overwriting them. References that cannot be resolved safely, including random selections whose scope would change, require manual repair or keeping the other song installed.
+
+Scanning and difficulty conversion
+--------------------------------------------------
+Song and course scans can run while song downloads are in progress (updates can be applied once scanning finishes).
+With StepMania selected, song and course checks flag file and folder names that cannot be represented in the Windows system code page under “Unplayable songs & references” and “Courses” in “Songs & courses”. Display titles are excluded from this check, and Manager does not rename files automatically.
+In “Unplayable songs & references”, check songs with difficulty issues to display “Review difficulties”. In “Courses”, filter Issues by “Legacy difficulty”, check the target courses, and click “Convert difficulties”. Review the proposed changes before applying them.
+To prevent misreading across engines, BASIC is saved as Easy, DIFFICULT as Medium, and EXPERT as Hard.
+
+Automatic checks wait for unfinished song updates. In the pending tasks list, choose “Review downloaded songs first” to apply completed downloads. Resume the selected task to fetch the rest.
+When you interrupt a download, Manager offers to apply any songs ready for installation. The last check time next to Check updates turns yellow after 14 days and red after 30 days.
+
+For numbered DDR courses, Manager checks same-name songs from the same and earlier numbered DDR releases. Filter by “Unique match by series”, check the courses and choose “Pin song references”. Review and apply the changes to save group/folder paths without changing difficulties or modifiers.
+
+When you switch games, Manager reuses scan results for shared Songs folders until you close Manager. Game-specific songs and unscanned courses are checked separately. If you edit or move files outside Manager, run a manual scan to refresh the results.

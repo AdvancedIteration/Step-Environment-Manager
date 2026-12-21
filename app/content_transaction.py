@@ -8,6 +8,7 @@ import uuid
 from games import HERE
 from material_transaction import stopped
 from operation_lock import exclusive
+import disk_space
 
 BACKUPS=HERE/'backups/content'
 
@@ -35,33 +36,47 @@ def validate(p):
         if not any(target.is_relative_to(Path(b).resolve()) for b in p['allowed']):raise ValueError('確認後に配置先が許可範囲外へ変更されました。')
         if digest_file(target)!=c['before'] or digest_file(c['source'])!=c['after']:raise ValueError('確認後にファイルの内容が変更されました。もう一度変更案を作成してください。')
 
-def copy_atomic(source,target):
+def copy_atomic(source,target,check_space=True):
     target=Path(target);target.parent.mkdir(parents=True,exist_ok=True);temp=target.with_name('.manager-'+uuid.uuid4().hex)
+    if check_space:disk_space.require([(target,Path(source).stat().st_size)])
     try:shutil.copyfile(source,temp);os.replace(temp,target)
     finally:
         if temp.exists():temp.unlink()
 
 @exclusive('Content')
-def apply(p):
+def apply(p,progress=None):
     stopped();validate(p)
     if not p['changes']:return None
+    # Account for backup + destination growth + the peak atomic-replacement
+    # temporary file, merging all requests that share the same volume.
+    volumes={};backup_size=0
+    for c in p['changes']:
+        parent=disk_space.existing(c['path']);key=os.stat(parent).st_dev
+        entry=volumes.setdefault(key,dict(path=parent,growth=0,peak=0,rollback=0))
+        old=Path(c['path']).stat().st_size if c['before'] is not None else 0
+        new=Path(c['source']).stat().st_size;backup_size+=old
+        entry['peak']=max(entry['peak'],entry['growth']+new)
+        entry['growth']+=new-old;entry['rollback']=max(entry['rollback'],old)
+    manifest=json.dumps(p,ensure_ascii=False,indent=2).encode('utf-8')
+    disk_space.require([(BACKUPS,backup_size+len(manifest)+1024**2)]+[(v['path'],v['peak']+v['rollback']) for v in volumes.values()])
     folder=BACKUPS/uuid.uuid4().hex;folder.mkdir(parents=True)
     for i,c in enumerate(p['changes']):
         if c['before'] is not None:shutil.copy2(c['path'],folder/str(i))
-    (folder/'plan.json').write_text(json.dumps(p,ensure_ascii=False,indent=2),encoding='utf-8')
+    disk_space.atomic_write(folder/'plan.json',manifest)
     written=[]
     try:
         for i,c in enumerate(p['changes']):
             if digest_file(c['path'])!=c['before']:raise ValueError('適用直前に対象ファイルが変更されました。')
             copy_atomic(c['source'],c['path']);written.append((i,c))
             if digest_file(c['path'])!=c['after']:raise ValueError('適用後のファイル照合に失敗しました。')
+            if progress:progress(i+1,len(p['changes']))
         from managed_updates import record_paths
         record_paths([c['path'] for c in p['changes']])
     except BaseException:
         for i,c in reversed(written):
             if digest_file(c['path'])==c['after']:
                 if c['before'] is None:Path(c['path']).unlink()
-                else:copy_atomic(folder/str(i),c['path'])
+                else:copy_atomic(folder/str(i),c['path'],check_space=False)
         raise
     (folder/'complete').touch();return str(folder)
 

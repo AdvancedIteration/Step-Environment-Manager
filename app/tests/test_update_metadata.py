@@ -79,6 +79,36 @@ class MetadataTests(unittest.TestCase):
         s=snap();row=dict(self.row,update_snapshot=s);m.dismiss([row]);value=m.read(m.STATE,{})['dismissed'][m.entry_key(row)]
         self.assertEqual(m.classify(row,s,dismissed=value)['update_kind'],'skipped');self.assertEqual(m.classify(row,snap(etag='v2'),dismissed=value)['update_kind'],'candidate')
         self.assertNotEqual(m.entry_key(row),m.entry_key(dict(row,folder=str(self.base/'Elsewhere'))))
+    def test_exclusion_stays_across_source_and_folder_changes_until_restored(self):
+        root=self.base/'game'
+        other=self.base/'other'
+        m.change_exclusions(root,[self.row],True)
+        variant=dict(self.row,group='Renumbered',folder='')
+        other_source=dict(self.row,id=2)
+        class Client:
+            calls=[]
+            prior=None
+            def check(self):pass
+            def detail(self,i):
+                self.calls.append(i)
+                return snap(etag='v2')
+            def snapshot(self,page,prior):
+                self.prior=prior
+                return page
+        client=Client()
+        results=m.check_rows([variant,other_source],client,root=root)
+        self.assertEqual({row['id']:row['update_kind'] for row in results},{1:'excluded',2:'candidate'})
+        self.assertEqual(client.calls,[2])
+        self.assertFalse(m.excluded_songs(other))
+        self.assertEqual(m.check_rows([variant],client,root=other)[0]['update_kind'],'new')
+        self.assertEqual(m.excluded_songs(root)['1']['title'],'Test')
+        m.change_exclusions(root,[variant],False)
+        cached={m.entry_key(variant):snap(etag='v1')}
+        restored=m.check_rows([variant],client,cached=cached,root=root)[0]
+        self.assertEqual(client.calls,[2,1,1])
+        self.assertIsNone(client.prior)
+        self.assertEqual(restored['update_kind'],'new')
+        self.assertEqual(m.song_policy(root),{})
     def test_head_failure_is_pending(self):
         s=snap();s['files'][0].update(head={},error='405',interval=None)
         self.assertEqual(m.classify(self.row,s,snap())['update_kind'],'pending')

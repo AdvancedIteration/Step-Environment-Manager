@@ -6,6 +6,7 @@ from material_transaction import replace
 import song_updates as updates
 from ziv_client import Client
 from content_transaction import copy_atomic
+import disk_space
 
 ROOT=HERE/'cache/song-update-tasks'
 IMPORTED=HERE/'cache/imported-song-downloads'
@@ -20,7 +21,26 @@ def read(task_id):
 def save(record):
     area=folder(record['id']);area.mkdir(parents=True,exist_ok=True)
     record['updated']=time.time()
-    replace(area/'task.json',json.dumps(record,ensure_ascii=False,indent=2).encode('utf-8'))
+    raw=json.dumps(record,ensure_ascii=False,indent=2).encode('utf-8')
+    # Real allocated bytes, not a sparse/truncated file. Release only our own
+    # reserve if another process exhausts the drive during a checkpoint.
+    reserve=area/'checkpoint.reserve'
+    wanted=max(4*1024**2,len(raw)*2+1024**2)
+    try:
+        current=reserve.stat().st_size if reserve.exists() else 0
+        if current<wanted:
+            disk_space.require([(area,wanted-current+len(raw))])
+            with reserve.open('ab') as out:
+                while current<wanted:
+                    block=bytes(min(1024**2,wanted-current));out.write(block);current+=len(block)
+    except OSError:
+        # Saving the checkpoint has priority over replenishing the reserve.
+        pass
+    try:disk_space.atomic_write(area/'task.json',raw)
+    except OSError as error:
+        if not disk_space.exhausted(error):raise
+        reserve.unlink(missing_ok=True)
+        disk_space.atomic_write(area/'task.json',raw)
 
 def pending(root):
     result=[]
@@ -101,7 +121,7 @@ def prepare(root,rows,client=None,task_id=None):
                 if meta is None:continue
                 status('取得済みファイルを再利用・照合中：'+str(meta.get('name',path.name)))
                 try:os.link(path,destination/key)
-                except OSError:shutil.copy2(path,destination/key)
+                except OSError:disk_space.copy_file(path,destination/key)
                 shutil.copy2(path.with_suffix('.json'),destination/(key+'.json'));return
         kwargs={k:getattr(source,k) for k in ('opener','cancel','progress') } if source else {}
         client=Client(cache=area/'downloads',reuse_downloads=True,cache_lookup=lookup,**kwargs)
@@ -118,8 +138,11 @@ def prepare(root,rows,client=None,task_id=None):
             if any(any(p.resolve().is_relative_to(imported.resolve()) for p in index.get(k,[])) for k in keys):return None
             return snapshot_method(value)
         client.detail=detail;client.metadata_snapshot=snapshot
+    started=time.monotonic()
     def progress(plan):
-        if isinstance(client,Client) and client.progress:client.progress('差分確認済み：'+str(len(plan['songs']))+' / '+str(len(rows))+'曲。進捗を保存中…',0,-1)
+        if isinstance(client,Client) and client.progress:
+            n=len(plan['songs']);total=len(rows)
+            client.progress((n,total,(time.monotonic()-started)*(total-n)/max(n,1)),0,-2)
         for c in plan['conflicts']:
             action=decisions.get((c['path'],c['before'],c['after']))
             if action:c['action']=action
@@ -129,14 +152,19 @@ def prepare(root,rows,client=None,task_id=None):
         def workspace(row):
             key=json.dumps([row['id'],row.get('folder'),row.get('group'),row.get('title')],ensure_ascii=False).encode('utf-8')
             return area/'work'/hashlib.sha256(key).hexdigest()
+        disk_space.require([(area,0)])
         plan=updates.prepare(root,rows,client,workspace=workspace,progress=progress)
-        progress(plan);record['state']='review';save(record);return plan
-    except BaseException:
-        record['state']='interrupted';save(record);raise
+        progress(plan);record['state']='paused_space' if plan.get('space_paused') else 'review';save(record);return plan
+    except BaseException as error:
+        record['state']='paused_space' if disk_space.exhausted(error) else 'interrupted'
+        try:save(record)
+        except OSError:pass # Preserve the original error and last atomic checkpoint.
+        if disk_space.exhausted(error) and not isinstance(error,disk_space.SpacePaused):raise disk_space.SpacePaused(area) from error
+        raise
 
 def save_plan(plan):
     if not plan.get('task_id'):return
-    record=read(plan['task_id']);record['plan']=copy.deepcopy(plan);record['state']='review';save(record)
+    record=read(plan['task_id']);record['plan']=copy.deepcopy(plan);record['state']='paused_space' if plan.get('space_paused') else 'review';save(record)
 
 def applied(plan,selected):
     """Retain the remaining songs and decisions after a partial transaction."""
@@ -151,16 +179,25 @@ def applied(plan,selected):
     plan['allowed']=[s['folder'] for s in plan['songs']]
     plan['random_updates']=[f for f in plan.get('random_updates',[]) if any(Path(f).resolve()==Path(s['folder']).resolve() for s in plan['songs'])]
     plan['history_before']=updates.digest_file(updates.HISTORY)
-    record['plan']=copy.deepcopy(plan);record['state']='review' if record['rows'] else 'complete';save(record)
+    record['plan']=copy.deepcopy(plan);record['state']=('paused_space' if plan.get('space_paused') else 'review') if record['rows'] else 'complete';save(record)
     # Complete is recorded before removing only this task's owned downloads.
     if record['state']=='complete':
+        (folder(record['id'])/'checkpoint.reserve').unlink(missing_ok=True)
         for name in ('downloads','work','imported'):
             path=folder(record['id'])/name
             if path.exists():__import__('storage_policy').remove_owned(path,folder(record['id']))
 
-def apply(plan,keys):
+def apply(plan,keys,progress=None):
     selected=updates.select_songs(plan,keys)
-    backup=updates.apply(selected)
+    try:backup=updates.apply(selected,progress) if progress else updates.apply(selected)
+    except OSError as error:
+        if not disk_space.exhausted(error):raise
+        plan['space_paused']=True;plan['space_pause_reason']=str(error)
+        if plan.get('task_id'):
+            record=read(plan['task_id']);record['state']='paused_space'
+            try:save(record)
+            except OSError:pass
+        raise disk_space.SpacePaused(getattr(error,'filename',None) or plan['root']) from error
     applied(plan,selected)
     return backup,selected
 

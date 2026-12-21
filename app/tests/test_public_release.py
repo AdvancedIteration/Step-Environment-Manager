@@ -21,7 +21,10 @@ class PublicReleaseTests(unittest.TestCase):
         return open_request
 
     def test_stable_versions_and_trusted_link(self):
-        for tag,state in [('v'+release.VERSION,'current'),('1.1.2','available'),('v0.9.0','current'),('v1.10.0','available')]:
+        major, minor, patch_version = release.version_tuple(release.VERSION)
+        newer_patch = f'{major}.{minor}.{patch_version + 1}'
+        newer_minor = f'v{major}.{minor + 10}.0'
+        for tag,state in [('v'+release.VERSION,'current'),(newer_patch,'available'),('v0.9.0','current'),(newer_minor,'available')]:
             result=release.latest(self.opener({'tag_name':tag,'html_url':'https://untrusted.invalid/'}))
             self.assertEqual(result['state'],state)
             self.assertEqual(result['url'],release.REPOSITORY_URL+'/releases/tag/'+tag)

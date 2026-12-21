@@ -15,12 +15,12 @@ def group_files(root,key,group):
         from capture05 import entries
         from stage_versions import entries as versions
         return versions(root,entries(root,group['files']))
-    if key=='sch' and ((engine_version(root) or '').startswith('0.4.') or describe(root)['family']!='outfox'):
-        if 'compat04_files' not in group:raise ValueError('この素材基準ファイルには0.4系用の互換設定がありません。')
-        return group['compat04_files']
+    if key=='sch':
+        import sch_materials
+        return sch_materials.entries(group, sch_materials.profile(root))
     return group['files']
 
-def inspect_materials(root, reference_path=None):
+def inspect_materials(root, reference_path=None, *, only=None):
     root = Path(root).resolve()
     if reference_path is None:
         from theme_profile import load,location
@@ -34,6 +34,8 @@ def inspect_materials(root, reference_path=None):
         raise ValueError('素材検査の基準ファイルの形式に対応していません。')
     results = {}
     for key, group in reference['groups'].items():
+        if only is not None and key != only:
+            continue
         if key=='announcer':
             from announcer_support import definition, inspect
             data=definition(root)
@@ -81,6 +83,9 @@ def inspect_materials(root, reference_path=None):
             state, label = 'matched', '基準と一致'
         results[key] = dict(state=state, label=label, counts=counts, total=sum(counts.values()),
                             issues=issues, validation_note=note, reference_id=reference['reference_id'])
+        if key == 'stage':
+            from stage_installation import assess
+            results[key]['installation'] = assess(root, issues, files)
     return results
 
 def explanation(result):

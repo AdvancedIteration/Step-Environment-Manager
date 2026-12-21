@@ -2,7 +2,25 @@
 
 A Windows desktop tool for managing OutFox, ITGMania, and StepMania environments.
 
-**Version: 1.1.1** | [Downloads](https://github.com/AdvancedIteration/Step-Environment-Manager/releases) | [Support development (PayPal, USD)](https://www.paypal.com/ncp/payment/BTWDTLSNDNQBG)
+**Version: 1.2.0** | [Downloads](https://github.com/AdvancedIteration/Step-Environment-Manager/releases) | [Support development (PayPal, USD)](https://www.paypal.com/ncp/payment/BTWDTLSNDNQBG)
+
+## What’s new in 1.2.0
+
+- Switching games reuses scan results for shared folders. Series numbers 19, 20 and 21 correspond to DDR GRAND PRIX, DDR A3 and DDR WORLD, respectively.
+
+- For numbered DDR courses, Manager checks same-name songs from the same and earlier numbered DDR releases. Filter by “Unique match by series”, check the courses and choose “Pin song references”. Review and apply the changes to save group/folder paths without changing difficulties or modifiers.
+- When you interrupt a download, Manager offers to apply any songs ready for installation. The last check time next to Check updates turns yellow after 14 days and red after 30 days.
+- Automatic checks wait for unfinished song updates. In the pending tasks list, choose “Review downloaded songs first” to apply completed downloads. Resume the selected task to fetch the rest.
+- Added checks for file and folder names that StepMania may be unable to read.
+- Added batch conversion of legacy difficulty names in charts and courses. The preview shows DDR names alongside the values saved to disk.
+- Song and course scans can now run during downloads. You can apply updates once scanning finishes.
+- Expanded keypad assignments to F1–F24 and prevented the same key from also triggering a theme shortcut.
+- Added **Exclude from future updates** to **Song updates**, keeping unwanted source entries out of song lists, update checks, and downloads on a per-game basis. Exclusions can be removed via **Other → Manage excluded songs…**.
+- Newly installed songs prioritize the configured destination group. When a single matching series folder already exists, Manager reuses that folder even if its leading number differs.
+- Song updates now pause automatically when disk space runs low. After freeing up space, resume from **Other → Unfinished updates…** to reuse completed downloads.
+- Updated SCH-NOTESKIN verification and recommended layout handling to support compatibility fixes shared across OutFox, ITGMania, and StepMania.
+- Added separate links for the DanceStages / Characters Initial Release and v1.1 Update in Help and asset details, along with status-specific installation steps.
+- If a chart configured with randomization or its preview audio was modified afterward, Manager now defers preview migration and continues launching the game.
 
 ## Features
 
@@ -10,9 +28,6 @@ A Windows desktop tool for managing OutFox, ITGMania, and StepMania environments
 - Check Theme assets, install supported asset ZIPs, and review recommended settings.
 - Check Zenius -I- vanisher song metadata, download selected updates, review differences, and apply or restore changes.
 - Manage song genres, duplicates, and missing song/course references.
-- Reorganize mapped song folders with score/course path updates and reversible backups.
-- Browse user simfiles, filter favorite packs or last-updating users, sample songs, and manage optional retention periods.
-- Convert SM-only random-audio targets to SSC, validating exact notes and bounded timing deviations.
 - Configure supported controllers and optional B2L keypad/card-reader integration.
 - Synchronize selected profile and score data between registered games using reviewed plans and backups.
 - Configure SkillAttack integration using supported local data and server workflows (Japanese UI).
@@ -33,14 +48,14 @@ Game executables, songs, commercial audiovisual assets, Themes, and the vJoy dri
 
 ## Install and start
 
-1. Download **Step-Environment-Manager-1.1.1-Windows.zip** from [Releases](https://github.com/AdvancedIteration/Step-Environment-Manager/releases). GitHub's automatically generated **Source code** archives are not the portable Windows package.
+1. Download **Step-Environment-Manager-1.2.0-Windows.zip** from [Releases](https://github.com/AdvancedIteration/Step-Environment-Manager/releases). GitHub's automatically generated **Source code** archives are not the portable Windows package.
 2. Extract the entire ZIP to a writable folder. Keep `app`, `docs`, and the launchers together.
 3. Run `Launch-Step-Environment-Manager.cmd`.
 4. Open the game selector and choose **Add game**. Select the game executable.
 5. Inspect the registered game's details, especially its active Save, Songs, and Theme locations.
 6. Use the in-app Help for each workflow. Review proposed changes before applying them.
 
-To create a shortcut after choosing the installation folder, run `app/Create-App-Shortcut.cmd`.
+To create a shortcut after choosing the installation folder, run `Create-App-Shortcut.cmd`.
 
 ## Updating
 

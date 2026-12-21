@@ -61,7 +61,7 @@ class SongDetails(unittest.TestCase):
             self.assertEqual([str(c.cget('state'))for c in children(pop)if isinstance(c,ttk.Combobox)],['disabled'])
             self.assertEqual(details.chart_values(dict(Charts=None),'dance-single','easy'),'未取得')
             self.assertTrue(any(c.tk.call(c._w,'cget','-text')=='Raw 日本語 Title'for c in children(pop)if c.winfo_class()=='TLabel'))
-            self.assertEqual(pop.tk.splitlist(ttk.Style(pop).lookup('Song.TLabel','font'))[0],{'ja':'Noto Sans JP','en':'Verdana','ko':'Pretendard'}[lang])
+            self.assertEqual(pop.tk.splitlist(ttk.Style(pop).lookup('Song.TLabel','font'))[0],{'ja':'SEM Noto Sans JP','en':'Verdana','ko':'Pretendard'}[lang])
             pop.destroy()
         self.assertEqual(details.ziv_url(dict(id=123)),'https://zenius-i-vanisher.com/v5.2/viewsimfile.php?simfileid=123')
         for bad in(None,'a','1&bad=2',0,-1):self.assertIsNone(details.ziv_url(dict(id=bad)))

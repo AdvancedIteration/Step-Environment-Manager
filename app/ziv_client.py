@@ -10,6 +10,7 @@ from urllib.parse import urljoin,urlparse,parse_qs,unquote
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from games import HERE
+import disk_space
 
 BASE='https://zenius-i-vanisher.com'
 CACHE=HERE/'cache/ziv'
@@ -95,16 +96,23 @@ class Client:
             except HTTPError as exc:
                 if exc.code==304 and path.exists():return path,meta
                 raise
-            with response as incoming,temp.open('wb') as out:
+            with response as incoming:
                 total=int(incoming.headers.get('Content-Length','0') or 0);done=0;h=hashlib.sha256()
-                for block in iter(lambda:incoming.read(256*1024),b''):
-                    self.check();out.write(block);h.update(block);done+=len(block)
-                    if self.progress:self.progress(url,done,total)
+                disk_space.require([(self.cache,total+64*1024)])
+                next_check=0
+                with temp.open('wb') as out:
+                    for block in iter(lambda:incoming.read(256*1024),b''):
+                        self.check()
+                        if done>=next_check:
+                            disk_space.require([(self.cache,max(total-done,len(block))+64*1024)])
+                            next_check=done+4*1024**2
+                        out.write(block);h.update(block);done+=len(block)
+                        if self.progress:self.progress(url,done,total)
                 disposition=incoming.headers.get('Content-Disposition','');m=re.search(r'filename\*?=(?:UTF-8\x27\x27)?["\x27]?([^"\x27;]+)',disposition,re.I)
                 name=unquote(m[1]) if m else unquote(Path(urlparse(incoming.geturl()).path).name)
                 if '/' in name or '\\' in name or ':' in name:name=Path(urlparse(url).path).name
                 meta=dict(url=url,etag=incoming.headers.get('ETag'),modified=incoming.headers.get('Last-Modified'),sha256=h.hexdigest(),size=done,name=name)
-            temp.replace(path);metaPath.write_text(json.dumps(meta),encoding='utf-8')
+            temp.replace(path);disk_space.atomic_write(metaPath,json.dumps(meta).encode('utf-8'))
             if self.owned_cache:__import__('storage_policy').download_receipt(meta)
             return path,meta
         finally:

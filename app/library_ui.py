@@ -23,13 +23,14 @@ class LibraryPage:
         status_label=ttk.Label(page,textvariable=self.status);status_label.pack(side='bottom',fill='x',anchor='w',pady=(6,0));fit_note(status_label)
         self.progress=ttk.Progressbar(page,mode='determinate');self.progress.pack(side='bottom',fill='x',pady=3)
         scanbar=ttk.Frame(page);scanbar.pack(fill='x',pady=(0,4))
-        ttk.Button(scanbar,text='曲スキャン',command=self.scan).pack(side='right')
+        self.scan_button=ttk.Button(scanbar,text='曲スキャン',command=self.scan);self.scan_button.pack(side='right')
         tabs=ttk.Notebook(page);self.subtabs=tabs;tabs.pack(fill='both',expand=True)
         for kind,title in [('genre','ジャンル'),('duplicate','重複曲'),('issues','遊べない曲・参照不備')]:
             pane=ttk.Frame(tabs,padding=8);tabs.add(pane,text=title)
             self.build(pane,kind)
         self.course_container=ttk.Frame(tabs,padding=8);tabs.add(self.course_container,text='コース')
         self.course_switch=tabs;tabs.bind('<<NotebookTabChanged>>',self.show_course_references)
+        self.song_cache={};self.course_cache={}
         app.path.trace_add('write',self.clear)
 
     def show_course_references(self,event=None):
@@ -43,7 +44,17 @@ class LibraryPage:
         for frame in self.frames:frame['checked'].clear();frame['tree'].delete(*frame['tree'].get_children())
         self.status.set('操作対象のゲームが切り替わりました。このタブを開き直すと曲スキャンを開始できます。')
         for child in self.course_container.winfo_children():child.destroy()
-        if hasattr(self.app,'library_page'):self.app.window.after_idle(self.app.library_entry)
+        if hasattr(self.app,'library_page'):self.app.window.after_idle(self.reuse_shared)
+
+    def reuse_shared(self):
+        if self.scanned or self.app.busy:return
+        if self.song_cache:
+            try:keys=backend.scan_keys(self.app.path.get())
+            except (ValueError,OSError):return
+            if any(p in self.song_cache and self.song_cache[p][0]==v and self.song_cache[p][1] for p,v in keys.items()):
+                self.scan(reuse=True)
+                return
+        self.app.library_entry()
 
     def build(self,pane,kind):
         initial_states={'genre':'すべて','duplicate':'完全一致','issues':'警告'}
@@ -118,6 +129,8 @@ class LibraryPage:
                 random_actions=ttk.Frame(footer);random_actions.pack(fill='x')
                 ttk.Button(random_actions,text='ランダム音源を設定…',command=lambda:configure(self,f)).pack(side='left')
                 ttk.Button(random_actions,text='ランダム音源設定を復元…',command=lambda:restore_dialog(self)).pack(side='left',padx=5)
+            if kind=='issues':
+                f['levels']=ttk.Button(actions,text='難易度の修正案',command=lambda:self.edit(f,'DIFFICULTY',''))
             ttk.Button(actions,text='チェック曲を退避',command=lambda:self.quarantine(f)).pack(side='left')
         ttk.Button(actions,text='変更・退避を復元…',command=self.restore).pack(side='right')
         for v in ('group','search','state','genre','content')+ (('candidate_genre','origin') if kind=='genre' else ()):f[v].trace_add('write',lambda *_,frame=f:self.render(frame))
@@ -129,17 +142,19 @@ class LibraryPage:
             root=self.app.path.get();self.status.set('オンラインから最新のジャンル判定データを取得しています…')
             self.app.work(lambda:backend.refresh_genre_data(root),lambda text:self.status.set(text+' 再スキャン後に候補へ反映されます。'))
 
-    def scan(self):
-        if self.app.busy:return
+    def scan(self,reuse=False):
+        if self.app.busy and self.app.jobs!={'transfer'}:return
         root=self.app.path.get();self.status.set('楽曲データを解析しています（曲数によっては時間がかかります）…')
         messages=queue.SimpleQueue();started=time.monotonic();latest={'phase':'解析エンジンを準備中','done':0,'total':0,'detail':''}
         self.progress.configure(mode='indeterminate');self.progress.start(12)
+        if not reuse:self.song_cache.clear();self.course_cache.clear()
+        previous=self.rows
         def completed(result):
             if self.app.path.get()==root:self.loaded(result)
-        self.app.work(lambda:backend.scan(root,progress=messages.put),completed)
+        self.app.work(lambda:backend.scan(root,progress=messages.put,cache=self.song_cache),completed,job='inspection')
         def tick():
             nonlocal latest
-            if not self.app.busy:
+            if 'inspection' not in self.app.jobs or self.scanned and self.rows is not previous:
                 self.progress.stop();self.progress.configure(mode='determinate',value=0);return
             while not messages.empty():latest=messages.get()
             total=latest.get('total',0);done=latest.get('done',0);phase=latest['phase']
@@ -155,6 +170,7 @@ class LibraryPage:
 
     def after_edit(self,paths=None):
         """Refresh edited rows cheaply; full diagnostics remain an explicit scan."""
+        self.song_cache.clear();self.course_cache.clear()
         affected={Path(p).resolve() for p in paths if p} if paths is not None else None
         kept=[]
         for row in self.rows:
@@ -162,6 +178,7 @@ class LibraryPage:
             directory=Path(row['Dir']).resolve()
             if not directory.is_dir():continue
             if affected is None or directory in affected:
+                backend.refresh_levels(row)
                 sim=Path(row['SimPath']) if row.get('SimPath') else None
                 if sim is None or not sim.is_file():
                     charts=list(directory.glob('*.ssc'))or list(directory.glob('*.sm'))
@@ -224,6 +241,7 @@ class LibraryPage:
                 except (ValueError,OSError):custom=[]
                 f['custom_presets']=custom
                 self.change_genre_policy(f)
+                continue
             if f['kind']=='issues':f['state'].set('警告')
             if f['kind']=='duplicate':f['sort']=('title',False);f['state'].set('完全一致')
             self.render(f)
@@ -301,13 +319,22 @@ class LibraryPage:
         font=tkfont.Font(root=tree,font=style.lookup('Treeview','font') or 'TkDefaultFont')
         heading=tkfont.Font(root=tree,font=style.lookup('Treeview.Heading','font') or font)
         limits={'check':3,'group':20,'title':28,'current':22,'detail':80,'file':24,'before':24,'after':24}
+        children=tree.get_children()
+        # Bound font measurement work on the UI thread for very large libraries.
+        sample=children if len(children)<=160 else children[::max(1,len(children)//128)]
         for column in tree['columns']:
             maximum=font.measure('漢')*limits.get(column,24)+20
             displayed=lambda value:str(value) if column in LocalizedTreeview.DATA_COLUMNS else translate(str(value))
-            width=max([heading.measure(tree.heading(column,'text'))+20]+[font.measure(displayed(tree.set(i,column)))+20 for i in tree.get_children()])
+            width=max([heading.measure(tree.heading(column,'text'))+20]+[font.measure(displayed(tree.set(i,column)))+20 for i in sample])
             tree.column(column,width=min(maximum,width),minwidth=30,stretch=False)
 
     def refresh_actions(self,f):
+        if f['kind']=='issues':
+            button=f['levels']
+            if any(i in f['checked'] and any(detail.startswith('難易度表記：') for _,detail in self.byid[i].get('Issues',[])) for i in f['tree'].get_children()):
+                button.pack(side='left',padx=5)
+                button.configure(state='disabled' if self.app.busy else 'normal')
+            else:button.pack_forget()
         if f['kind']!='genre':return
         rows=[self.byid[i] for i in f['tree'].get_children() if i in f['checked']]
         ready=bool(rows) and not self.app.busy
@@ -321,7 +348,7 @@ class LibraryPage:
         old,reverse=f['sort'];f['sort']=(column,not reverse if old==column else False);self.apply_sort(f)
     def apply_sort(self,f):
         column,reverse=f['sort'];tree=f['tree']
-        for index,ident in enumerate(sorted(tree.get_children(),key=lambda i:str(tree.set(i,column)).casefold(),reverse=reverse)):tree.move(ident,'',index)
+        tree.set_children('',*sorted(tree.get_children(),key=lambda i:str(tree.set(i,column)).casefold(),reverse=reverse))
 
     def toggle(self,e,f):
         if f['tree'].identify_column(e.x)!='#1':return
@@ -351,7 +378,7 @@ class LibraryPage:
         pop.protocol('WM_DELETE_WINDOW',lambda:None if self.app.busy else pop.destroy())
         pop.geometry('960x500')
         footer=ttk.Frame(pop,padding=10);footer.pack(side='bottom',fill='x')
-        field={'GENRE':'ジャンル','TITLE':'曲名','ARTIST':'アーティスト'}.get(p.get('field'),'内容')
+        field={'GENRE':'ジャンル','TITLE':'曲名','ARTIST':'アーティスト','DIFFICULTY':'難易度'}.get(p.get('field'),'内容')
         summary='曲を退避' if p['kind']=='quarantine' else field+'を変更'
         ttk.Label(pop,text=f"{summary} ／ 対象：{Path(p['root']).name} ／ {count}件",style='Heading.TLabel').pack(anchor='w',padx=12,pady=(12,4))
         ttk.Label(pop,text='退避した曲は選曲画面から除外されます（スコア記録自体は削除されません）。' if p['kind']=='quarantine' else '変更前後を確認し、右下の「変更を適用」を押してください。').pack(anchor='w',padx=12)
@@ -361,7 +388,22 @@ class LibraryPage:
             warning_text.insert('1.0','\n'.join(warnings));warning_text.configure(state='disabled')
         body=self.app.table(pop,('group','title','file','before','after'),('グループ','曲名','譜面ファイル','変更前','変更後'),(150,220,160,180,180),9)
         self.horizontal_scroll(body)
-        for i in p.get('changes',p.get('moves',[])):
+        choices=[]
+        if p.get('field')=='DIFFICULTY':
+            ttk.Label(footer,text='変更後をダブルクリックで編集。空欄は変更しません。').pack(side='left')
+            for item in p['changes']:
+                path=Path(item['path'])
+                choices.append([body.insert('','end',values=(path.parent.parent.name,path.parent.name,path.name,label+' '+(raw or '空欄'),backend.DDR_LABELS.get(new,new)))
+                                for label,a,b,raw,new in item['options']])
+            def choose(event):
+                iid=body.identify_row(event.y)
+                if not iid:return
+                menu=tk.Menu(pop,tearoff=False)
+                for value in (*backend.SAVE_LEVEL,''):
+                    menu.add_command(label=value or '変更しない',command=lambda v=value:body.set(iid,'after',v))
+                menu.tk_popup(event.x_root,event.y_root)
+            body.bind('<Double-1>',choose)
+        for i in ([] if choices else p.get('changes',p.get('moves',[]))):
             path=Path(i.get('path',i.get('source','')));directory=path.parent if 'path' in i else path
             row=next((r for r in self.rows if Path(r['Dir'])==directory),{})
             group=i.get('group',row.get('Group',directory.parent.name));title=i.get('title',row.get('Title',directory.name))
@@ -371,7 +413,12 @@ class LibraryPage:
         def apply():
             if self.app.busy:return
             def done(path):pop.destroy();self.after_edit(p.get('directories'))
-            self.app.work(lambda:backend.apply(p),done)
+            plan=p
+            if choices:
+                try:plan=backend.finish_levels(p,[[backend.SAVE_LEVEL.get(body.set(i,'after'),'') for i in group] for group in choices])
+                except ValueError as e:messagebox.showerror('難易度',str(e),parent=pop);return
+                if not plan['changes']:messagebox.showinfo('難易度','変更後の難易度を選択してください。',parent=pop);return
+            self.app.work(lambda:backend.apply(plan),done)
         ttk.Button(footer,text='変更を適用',style='Accent.TButton',command=apply).pack(side='right')
         ttk.Button(footer,text='閉じる',command=lambda:None if self.app.busy else pop.destroy()).pack(side='right',padx=8)
 
@@ -380,7 +427,11 @@ class LibraryPage:
         if field=='GENRE' and value==NO_GENRE:value=''
         try:rows=self.selected(f)
         except ValueError as ex:messagebox.showerror('対象曲',str(ex),parent=self.app.window);return
-        root=self.app.path.get();self.app.work(lambda:backend.plan_edit(root,rows,field,value),self.review)
+        root=self.app.path.get()
+        if field=='DIFFICULTY':
+            self.app.work(lambda:backend.level_plan(root,rows),self.review)
+            return
+        self.app.work(lambda:backend.plan_edit(root,rows,field,value),self.review)
     def apply_decisions(self,f):
         if self.app.busy:return
         try:rows=self.selected(f)

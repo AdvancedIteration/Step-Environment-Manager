@@ -21,6 +21,9 @@ def history():
 
 def norm(text):return re.sub(r'[^\w]','',str(text).casefold())
 
+def group_label(name):
+    return norm(re.sub(r'^\s*\d+(?:\.\d+)?\s*-\s*','',name))
+
 def title_keys(x):
     values=[]
     for key,sub in [('TITLE','SUBTITLE'),('TITLETRANSLIT','SUBTITLETRANSLIT')]:
@@ -59,7 +62,6 @@ def resolve_mapping(root,row,local,known=None):
     index=local if isinstance(local,dict)else local_lookup(local)
     candidates=list(dict.fromkeys(str(Path(p).resolve())for p in(saved or index.get(title,[]))))
     from song_sources import DATA,BRANCHES,group_key
-    def group_label(name):return norm(re.sub(r'^\s*\d+(?:\.\d+)?\s*-\s*','',name))
     target=group_label(row.get('group',''))
     aliases={group_label(n)for i,n,*_ in [*DATA,*BRANCHES]if str(i)==str(row.get('category'))}
     merged={group_label(n)for i,_,n in BRANCHES if str(i)==str(row.get('category'))}
@@ -85,6 +87,37 @@ def destination_roots(root):
     populated=[p for p in ordered if next(p.glob('*/*/*.sm'),None)or next(p.glob('*/*/*.ssc'),None)]
     return populated+[p for p in ordered if p not in populated]
 
+def destination_groups(bases):
+    exact, series = {}, {}
+    for base in bases:
+        for group in base.iterdir():
+            if group.is_dir():
+                exact.setdefault(group.name.casefold(), []).append(group)
+                series.setdefault(group_label(group.name), []).append(group)
+    return exact, series
+
+
+def new_song_group(row, bases, groups):
+    """Use a saved library choice or a unique existing group in the mounted libraries."""
+    name = valid_name(row['group'])
+    selected = row.get('destination_base')
+    base = Path(selected).resolve() if selected else bases[0]
+    if base not in bases:
+        raise ValueError('配置先はこのゲームが参照するSongsフォルダから選択してください。')
+    if row.get('source_kind') == 'user':
+        return base / name
+
+    exact, series = groups
+    matches = exact.get(name.casefold(), ())
+    alternate = series.get(group_label(name), ())
+    if selected:
+        matches = [group for group in matches if group.parent == base]
+        alternate = [group for group in alternate if group.parent == base]
+    candidates = {group.resolve(): group for group in (matches or alternate)}
+    if len(candidates) > 1:
+        raise ValueError('追加先グループが複数あります。「新規曲の配置先Songs…」または「配布元・グループ設定…」で確認してください。')
+    return next(iter(candidates.values()), base / name)
+
 def metadata(folder):
     p=next(iter(sorted(Path(folder).glob('*.ssc'))),None)or next(iter(sorted(Path(folder).glob('*.sm'))),None)
     if not p:return {}
@@ -102,14 +135,23 @@ def local_index(root):
                         if data:rows.append(dict(folder=str(folder.resolve()),**data))
     return rows
 
+def category_destinations(root, categories):
+    key = str(Path(root).resolve()).casefold()
+    return {str(category['id']): category.get('destination_roots', {}).get(key) for category in categories}
+
+
 def scan(root,categories,client=None):
     client=client or Client();known=history();local=local_lookup(local_index(root));result=[]
+    destinations = category_destinations(root, categories)
     for category in categories:
         data=client.category(category['id'])
         for row in data['songs']:
             client.check();entry=dict(row,category=row.get('category',category['id']),group=row.get('group',category['group']))
             entry.update(resolve_mapping(root,entry,{}if entry.get('source_kind')=='user'else local,known))
-            entry.update(status='対応先の確認が必要'if len(entry['candidates'])>1 else'既存曲'if entry['folder']else'未導入・対応先を確認',selected=False)
+            configured = destinations.get(str(category['id']))
+            if not entry.get('folder') and not entry.get('destination_base') and configured:
+                entry['destination_base'] = configured
+            entry.update(status='対応先の確認が必要'if len(entry['candidates'])>1 else'既存曲'if entry['folder']else'未導入',selected=False)
             if entry.get('source_kind')=='user':
                 from user_simfiles import decorate
                 decorate(entry)
@@ -140,10 +182,16 @@ def _sm_to_ssc(raw):
 
 def prepare(root,rows,client=None,workspace=None,progress=None):
     """Keep each song atomic while allowing other downloads to succeed."""
-    client=client or Client();combined=None;errors=[];destinations=set();interrupted=False;bases=destination_roots(root)
+    import disk_space
+    from update_metadata import EXCLUDED, excluded_songs
+    client=client or Client();combined=None;errors=[];destinations=set();interrupted=False;space_paused=False;space_reason='';bases=destination_roots(root)
+    excluded = excluded_songs(root)
+    groups = destination_groups(bases) if any(not row.get('folder') for row in rows) else None
     for row in rows:
         try:
-            current=_prepare_batch(root,[row],client,workspace(row) if workspace else None,bases)
+            if str(row['id']) in excluded:
+                raise ValueError(EXCLUDED)
+            current=_prepare_batch(root,[row],client,workspace(row) if workspace else None,bases,groups)
             paths={str(Path(c['path']).resolve()).casefold() for c in current['changes']+current['conflicts']}
             if destinations.intersection(paths):raise ValueError('複数のカテゴリが同じ曲・ファイルを更新対象にしています。対象を1つに絞ってください。')
             if combined is None:combined=current
@@ -155,27 +203,36 @@ def prepare(root,rows,client=None,workspace=None,progress=None):
         except InterruptedError:
             interrupted=True;break
         except Exception as error:
+            if disk_space.exhausted(error):
+                if combined is None:raise disk_space.SpacePaused(getattr(error,'filename',None) or root) from error
+                space_paused=True;space_reason=str(error) if isinstance(error,disk_space.SpacePaused) else str(disk_space.SpacePaused(getattr(error,'filename',None) or root));break
             errors.append(dict(id=row['id'],title=row['title'],error=str(error)))
     if combined is None:
         if interrupted:raise InterruptedError('ダウンロードを中断しました。')
         raise ValueError('\n'.join(str(r['title'])+'：'+r['error'] for r in errors) or '対象曲がありません。')
-    combined.update(download_errors=errors,download_interrupted=interrupted)
+    combined.update(download_errors=errors,download_interrupted=interrupted,space_paused=space_paused,space_pause_reason=space_reason)
     return combined
 
 
-def _prepare_batch(root,rows,client=None,workspace=None,bases=None):
+def _prepare_batch(root,rows,client=None,workspace=None,bases=None,groups=None):
+    import disk_space
     client=client or Client();hist=history();stage=Path(workspace) if workspace else __import__('storage_policy').workspace('manager-ziv-');stage.mkdir(parents=True,exist_ok=True);files=[];conflicts=[];songs=[];allowed=[];destinations=set();random_updates=[]
     bases=destination_roots(root) if bases is None else bases
     if not bases:raise ValueError('更新先のSongsフォルダが見つかりません。ゲームの参照先を確認してください。')
     for row in rows:
-        client.check();detail=client.detail(row['id']);old=hist['songs'].get(str(row['id']),{})
-        snapshot=getattr(client,'metadata_snapshot',lambda _:None)(detail)
-        existing=bool(row.get('folder'));base=Path(row.get('destination_base')or bases[0]).resolve()
-        if not existing and base not in bases:raise ValueError('配置先はこのゲームが参照するSongsフォルダから選択してください。')
-        folder=Path(row['folder']).resolve() if existing else base/valid_name(row['group'])/valid_name(re.sub(r'[<>:"/\\|?*]',' ',row['title']).strip(' .') or ('simfile-'+str(row['id'])))
+        client.check()
+        existing=bool(row.get('folder'))
+        if existing:
+            folder = Path(row['folder']).resolve()
+        else:
+            group = new_song_group(row, bases, groups if groups is not None else destination_groups(bases))
+            name = valid_name(re.sub(r'[<>:"/\\|?*]', ' ', row['title']).strip(' .') or ('simfile-'+str(row['id'])))
+            folder = (group / name).resolve()
         if not existing and row.get('source_kind')=='user':folder=folder.with_name(folder.name+' [ZIv '+str(row['id'])+']')
         if not any(folder.is_relative_to(b) for b in bases):raise ValueError('更新先がSongsフォルダの範囲外にあります。')
         if not existing and folder.exists():raise ValueError('未導入曲の配置先に同名フォルダがすでに存在します。「対応先フォルダを指定…」から既存曲へ対応付けてください。')
+        detail=client.detail(row['id']);old=hist['songs'].get(str(row['id']),{})
+        snapshot=getattr(client,'metadata_snapshot',lambda _:None)(detail)
         allowed.append(folder);incoming=[];songstage=stage/str(row['id']);songstage.mkdir(exist_ok=True)
         if not existing:
             asset=next((x for x in detail['files'] if x['kind']=='ZIP'),None)
@@ -185,6 +242,7 @@ def _prepare_batch(root,rows,client=None,workspace=None,bases=None):
                 entries=safe_entries(z);chartParents={p.parent for _,p in entries if p.suffix.lower() in ('.sm','.ssc')}
                 if len(chartParents)!=1:raise ValueError('ZIP内の曲フォルダを1つに特定できません。')
                 prefix=next(iter(chartParents))
+                disk_space.require([(songstage,sum(entry.file_size for entry,path in entries if path.is_relative_to(prefix)))])
                 for entry,path in entries:
                     if not path.is_relative_to(prefix):continue
                     relative=path.relative_to(prefix)
@@ -202,7 +260,7 @@ def _prepare_batch(root,rows,client=None,workspace=None,bases=None):
             for asset in detail['files']:
                 if asset['kind']=='ZIP':continue
                 path,meta=client.fetch(asset['url']);name=_filename(meta['name'])
-                p=songstage/name;shutil.copyfile(path,p);incoming.append((p,folder/name,meta['sha256']))
+                p=songstage/name;disk_space.copy_file(path,p);incoming.append((p,folder/name,meta['sha256']))
             # Keep the currently effective chart filename: a renamed upstream SM/SSC
             # must not sit beside a stale chart that the engine still loads first.
             remapped=[]
@@ -231,6 +289,7 @@ def _prepare_batch(root,rows,client=None,workspace=None,bases=None):
             localSSC=sscs[0].read_text(encoding='utf-8-sig',errors='replace')
             goldrush='goldrushbg.lua' in localSSC and 'randommusic.lua' in localSSC
             if goldrush:
+                disk_space.require([(songstage,sum(p.stat().st_size for p in folder.rglob('*') if p.is_file()))])
                 assembled=songstage/'goldrush';shutil.copytree(folder,assembled,dirs_exist_ok=True)
                 (assembled/sscs[0].name).write_bytes(convertedFile.read_bytes())
                 for p,t,_ in incoming:
@@ -315,6 +374,11 @@ def select_songs(p,keys):
     return q
 
 def finalize(p):
+    from update_metadata import EXCLUDED, excluded_songs
+    excluded = excluded_songs(p['root'])
+    titles = [song['title'] for song in p['songs'] if str(song['id']) in excluded]
+    if titles:
+        raise ValueError(EXCLUDED + '\n' + '\n'.join(titles))
     if any(not c.get('action') for c in p['conflicts']):raise ValueError('独自編集との差分を確認し、すべての競合箇所でどちらを採用するか選択してください。')
     from content_transaction import validate
     validate(p)
@@ -353,4 +417,4 @@ def finalize(p):
         receipt=stage/LEDGER.name;receipt.write_text(json.dumps(registrations,ensure_ascii=False,indent=2),encoding='utf-8');items.append((receipt,LEDGER))
     return file_plan(items,p['allowed']+[HISTORY.parent],p['description'])
 
-def apply(p):return apply_files(finalize(p))
+def apply(p,progress=None):return apply_files(finalize(p),progress)

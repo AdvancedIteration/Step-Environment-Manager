@@ -22,6 +22,7 @@ class SongUpdatePage:
     def __init__(self,app,page):
         self.app=app;self.page=page;self.rows=[];self.plan=None;self.checked=set();self.cancel=threading.Event();self.events=queue.Queue();self.communicating=False
         self.destination_roots=updates.destination_roots(app.path.get());self.destination=tk.StringVar(value=str(self.destination_roots[0])if self.destination_roots else '')
+        self.destination_explicit=False
         top=ttk.Frame(page);top.pack(fill='x')
         self.source_button=ttk.Button(top,text='配布元・グループ設定…',command=self.configure_sources,style='Accent.TButton');self.source_button.pack(side='left',padx=(0,7))
         self.return_button=ttk.Button(top,text='元の不備一覧へ戻る',command=lambda:self.app.tabs.select(self.app.library_page))
@@ -34,6 +35,7 @@ class SongUpdatePage:
         for text,command in [('新規曲の配置先Songs…',self.choose_destination),('ダウンロード保管先を開く',self.open_cache),('作業途中の更新…',lambda:__import__('song_update_review').pending_dialog(self)),('直前の楽曲更新を復元',self.undo),('選択曲の配置を整理…',self.relocate),('直前のグループ移動を復元',self.undo_move)]:menu.add_command(label=text,command=command)
         menu.add_command(label='期限切れ曲を復元…',command=self.restore_expired)
         menu.add_command(label='保管データを整理…',command=lambda:__import__('storage_policy').open_dialog(app))
+        menu.add_command(label='除外した曲を管理…',command=lambda:self.metadata.manage_exclusions())
         menu.add_command(label='全曲を再確認',command=lambda:self.metadata.restart())
         self.status=tk.StringVar(value='「配布元を選択…」で確認対象や追加先を設定・変更できます')
         self.status_label=ttk.Label(page,textvariable=self.status);self.status_label.pack(fill='x',anchor='w',pady=5);fit_note(self.status_label)
@@ -69,6 +71,7 @@ class SongUpdatePage:
     def clear(self,*_):
         if hasattr(self,'metadata'):self.metadata.target_changed()
         self.return_button.pack_forget()
+        self.destination_explicit=False
         self.cancel.set();self.rows=[];self.checked.clear();self.plan=None;self.tree.delete(*self.tree.get_children());self.download_button.configure(state='disabled');self.refresh_source_buttons();self.destination_roots=updates.destination_roots(self.app.path.get());self.destination.set(str(self.destination_roots[0])if self.destination_roots else '');self.status.set('対象が変更されました。「曲一覧を取得」で一覧を取得してください。')
     def poll(self):
         if not self.page.winfo_exists():return
@@ -76,33 +79,62 @@ class SongUpdatePage:
             if not self.transfer.winfo_manager():self.transfer.pack(fill='x',pady=(0,4))
         elif not self.app.busy:self.transfer.pack_forget();self.communicating=False
         try:
-            while True:
-                url,done,total=self.events.get_nowait()
-                if total==-1:
-                    if self.communicating and self.app.busy:self.status.set(url)
-                    continue
-                if self.communicating and self.app.busy:self.progress.configure(maximum=max(total,done,1),value=done);self.status.set(('取得中：'+str(round(done/1024**2,1))+' MiB / '+(str(round(total/1024**2,1))+' MiB' if total else '容量不明')+' / '+url))
+            # Coalesce bursts of chunk notifications before touching Tk.
+            latest=None
+            for _ in range(2048):
+                try:
+                    latest=self.events.get_nowait()
+                    if latest[2]==-2:
+                        from update_check_ui import eta_text
+                        n,t,seconds=latest[0]
+                        self.overall=f'{n}/{t} ({100*n//max(t,1)}%) '+(eta_text(seconds) if n<t else '')+' ｜ '
+                except queue.Empty:break
+            if latest:
+                url,done,total=latest
+                if self.communicating and self.app.busy:
+                    prefix=('2/3 ｜ '+('前回の続き' if self.resuming else '今回の作業')+' ｜ ダウンロード・照合中 ｜ '+self.overall) if 'transfer' in getattr(self.app,'jobs',()) else ''
+                    if total<0:self.status.set(prefix+('進捗を保存中…' if total==-2 else url))
+                    else:
+                        self.progress.configure(maximum=max(total,done,1),value=done)
+                        self.status.set(prefix+'取得中：'+str(round(done/1024**2,1))+' MiB / '+(str(round(total/1024**2,1))+' MiB' if total else '容量不明')+' / '+url)
         except queue.Empty:pass
         self.page.after(250,self.poll)
     def client(self):
+        self.overall='';self.events=queue.Queue()
         self.cancel.clear();self.communicating=True;return Client(cancel=self.cancel,progress=lambda *v:self.events.put(v))
     def render(self):
         self.refresh_source_buttons()
+        if hasattr(self,'metadata'):
+            self.checked={index for index in self.checked if str(self.rows[index]['id']) not in self.metadata.excluded}
         selected=set(self.checked);focus=self.tree.focus()
         song_bases=mounts(self.app.path.get(),'Songs')
+        groups = updates.destination_groups(self.destination_roots) if any(not row.get('folder') for row in self.rows) else None
         self.tree.delete(*self.tree.get_children())
         visible=[]
         for i,r in enumerate(self.rows):
             if hasattr(self,'metadata')and not self.metadata.visible(r):continue
-            visible.append(i);self.tree.insert('','end',iid=str(i),values=('✓' if i in selected else '',r['title'],r['group'],library_path(self.app.path.get(),r['folder'],'Songs',song_bases)if r.get('folder')else'（未導入）',r['status'],r.get('update_reason',''),r.get('update_remote',''),r.get('update_basis','')))
+            group, status = r['group'], r['status']
+            if not r.get('folder') and self.destination_roots and len(r.get('candidates') or []) < 2:
+                try:
+                    group = updates.new_song_group(self.with_destination(r), self.destination_roots, groups).name
+                    if status == '未導入・対応先を確認':
+                        status = '未導入'
+                except ValueError:
+                    status = '対応先の確認が必要'
+            visible.append(i);self.tree.insert('','end',iid=str(i),values=('✓' if i in selected else '',r['title'],group,library_path(self.app.path.get(),r['folder'],'Songs',song_bases)if r.get('folder')else'（未導入）',status,r.get('update_reason',''),r.get('update_remote',''),r.get('update_basis','')))
         if self.sort_state['column']:self.order(self.sort_state['column'],self.sort_state['reverse'])
         if selected:self.tree.selection_set([str(i)for i in sorted(selected)if i in visible])
         if self.tree.exists(focus):self.tree.focus(focus)
         self.selection_changed()
+    def with_destination(self,row):
+        if self.destination_explicit and not row.get('folder') and not row.get('destination_base'):
+            return dict(row,destination_base=self.destination.get())
+        return row
     def selection_changed(self,_=None):
         visible={int(key)for key in self.tree.get_children()}
-        self.checked=(self.checked-visible)|{int(key)for key in self.tree.selection()}
-        for key in self.tree.get_children():self.tree.set(key,'check','✓'if int(key)in self.checked else '')
+        previous=self.checked
+        self.checked=(previous-visible)|{int(key)for key in self.tree.selection()}
+        for key in (previous^self.checked)&visible:self.tree.set(str(key),'check','✓'if key in self.checked else '')
         self.download_button.configure(state='normal'if self.checked and not self.app.busy else 'disabled')
     def toggle(self,event=None):
         if self.app.busy:return 'break'
@@ -169,7 +201,8 @@ class SongUpdatePage:
         key=self.tree.focus()
         if key and not self.app.busy:
             self.metadata.stop()
-            r=self.rows[int(key)];proposed=dict(r,folder='',candidates=[],new_explicit=True,destination_base=self.destination.get(),status='未導入曲として追加')
+            r=self.rows[int(key)]
+            proposed=dict(r,folder='',candidates=[],new_explicit=True,destination_base=r.get('destination_base') or (self.destination.get() if self.destination_explicit else None),status='未導入曲として追加')
             try:updates.save_mapping(self.app.path.get(),proposed)
             except OSError as e:return msg.showerror('対応付け',str(e),parent=self.app.window)
             self.remember_mapping(r);r.update(proposed);self.render();self.status.set('対応付けを保存しました。再起動後も保持されます。')
@@ -182,7 +215,7 @@ class SongUpdatePage:
             except OSError as e:return msg.showerror('対応付け',str(e),parent=self.app.window)
             row.pop('_original_mapping',None);root=self.app.path.get()
             def ready(mapping):
-                row.update(mapping,status='既存曲'if mapping.get('folder')else'未導入・対応先を確認');self.render()
+                row.update(mapping,status='既存曲'if mapping.get('folder')else'対応先の確認が必要'if len(mapping.get('candidates',[]))>1 else'未導入');self.render()
             self.app.work(lambda:updates.resolve_mapping(root,row,updates.local_index(root)),ready)
     def choose_destination(self):
         if self.app.busy:return
@@ -196,9 +229,11 @@ class SongUpdatePage:
         ttk.Combobox(body,textvariable=value,values=list(map(str,roots)),state='readonly',width=85).pack(fill='x',pady=10)
         def accept():
             self.destination.set(value.get())
+            self.destination_roots=roots
+            self.destination_explicit=True
             for i in self.checked:
                 if not self.rows[i].get('folder'):self.rows[i]['destination_base']=value.get()
-            self.status.set('新規曲の配置先Songs：'+value.get());window.destroy()
+            self.render();self.status.set('新規曲の配置先Songs：'+value.get());window.destroy()
         ttk.Button(body,text='OK',command=accept).pack(anchor='e')
     def open_cache(self):
         from storage_policy import cache
@@ -240,6 +275,7 @@ class SongUpdatePage:
         menu=tk.Menu(self.tree,tearoff=False)
         for text,command in [('曲の詳細',self.details),('ZIvで開く',self.open_ziv),('フォルダを開く',self.open_folder),('対応先フォルダを指定…',self.map_folder),('対応付けを元に戻す',self.undo_mapping),('未導入曲として追加',self.mark_new),('新規曲の配置先Songs…',self.choose_destination)]:menu.add_command(label=text,command=command)
         menu.add_command(label='スキップ',command=self.metadata.dismiss)
+        menu.add_command(label='今後の更新から除外',command=self.metadata.exclude_selected)
         try:menu.tk_popup(event.x_root,event.y_root)
         finally:menu.grab_release()
 
@@ -303,7 +339,9 @@ class SongUpdatePage:
             if not selected:return
             path=Path(selected).resolve()
             if path.parent not in [Path(b).resolve()for b in mounts(root,'Songs')]:return msg.showerror('フォルダ名','Songs直下のグループフォルダを選択してください。',parent=window)
-            r=data['categories'][int(key)];r['group']=path.name;r['keep_name']=True;source_order.renumber(data);render();tree.focus(key)
+            r=data['categories'][int(key)];r['group']=path.name;r['keep_name']=True
+            r.setdefault('destination_roots', {})[str(Path(root).resolve()).casefold()] = str(path.parent)
+            source_order.renumber(data);render();tree.focus(key)
         ttk.Checkbutton(controls,text='並び順で自動採番',variable=auto,command=automatic).pack(side='left')
         for text,command in [('発売日順（新しい順）に戻す',chronological),('▲',lambda:arrow(-1)),('▼',lambda:arrow(1)),('現在のフォルダを指定…',keep_folder)]:ttk.Button(controls,text=text,command=command).pack(side='left',padx=3)
         drag={'row':None,'y':0}
@@ -363,7 +401,10 @@ class SongUpdatePage:
             from user_simfiles import scan,settings,sample_indices
             config=settings(data);client=self.client();root=self.app.path.get()
             def loaded(rows):
-                self.rows=rows;self.checked=sample_indices(rows,config['random_count']);self.render()
+                eligible=[i for i,row in enumerate(rows) if str(row['id']) not in self.metadata.excluded]
+                self.rows=rows
+                self.checked={eligible[i] for i in sample_indices([rows[i] for i in eligible],config['random_count'])}
+                self.render()
                 self.status.set('ユーザー譜面：'+str(len(rows))+'曲 ／ 抽出 '+str(len(self.checked))+'曲。詳細・差分を確認してから取得・適用してください。')
             self.status.set('ユーザー譜面を取得中…');self.app.work(lambda:scan(root,config,client),loaded);return
         if not categories:return self.configure_sources()
@@ -398,9 +439,7 @@ class SongUpdatePage:
     def prepare(self):
         if self.app.busy:return
         self.metadata.stop()
-        selected=[dict(self.rows[i]) for i in sorted(self.checked)]
-        for row in selected:
-            if not row.get('folder')and not row.get('destination_base'):row['destination_base']=self.destination.get()
+        selected=[dict(self.with_destination(self.rows[i])) for i in sorted(self.checked)]
         if not selected:return msg.showinfo('曲の選択','ダウンロードする曲を一覧から選択してください。',parent=self.app.window)
         pending=[r for r in selected if len(r.get('candidates')or[])>1 and not r.get('folder')]
         selected=[r for r in selected if r not in pending]
@@ -410,11 +449,17 @@ class SongUpdatePage:
         if not selected:return
         root=self.app.path.get();client=self.client()
         if not msg.askokcancel('取得の確認',str(len(selected))+'曲のファイル一式を取得して内容を照合します。初回は音源・動画を含むため通信量が大きくなる場合があります（取得済みデータは再利用されます）。\n※実際の曲フォルダへの反映は次の差分確認後に行います。',parent=self.app.window):return
-        self.status.set('ダウンロード中… 完了後に配置先・差分を表示します。')
+        self.resuming=False;self.overall=f'0/{len(selected)} (0%) ｜ '
+        self.status.set('2/3 ｜ 今回の作業 ｜ ダウンロード・照合中 ｜ '+self.overall)
         self.communicating=True
-        self.app.work(lambda:__import__('song_update_tasks').prepare(root,selected,client),self.review)
-    def review(self,p):
-        self.communicating=False;self.status.set('ダウンロード完了。差分画面で確認してから「変更を適用」を押してください。')
+        self.app.work(lambda:__import__('song_update_tasks').prepare(root,selected,client),self.review,job='transfer')
+    def review(self,p,*,saved=False):
+        self.communicating=False
+        self.status.set('3/3 ｜ '+('前回の続き' if getattr(self,'resuming',False) else '今回の作業')+' ｜ '+('ダウンロード中断 ｜ ' if p.get('download_interrupted') else '')+'差分確認 ｜ '+str(len(p['songs']))+'曲')
+        if p.get('space_paused'):
+            import disk_space
+            self.status.set(disk_space.PAUSED)
+            msg.showinfo('空き容量不足',p.get('space_pause_reason') or disk_space.PAUSED,parent=self.app.window)
         errors=p.get('download_errors',[])
         if errors:
             for row in self.rows:
@@ -423,6 +468,8 @@ class SongUpdatePage:
             self.render()
             msg.showinfo('取得結果',str(len(p['songs']))+'曲の取得が完了しました。失敗した曲を除いて適用できます。\n\n'+'\n'.join(str(e['title'])+'：'+e['error']for e in errors),parent=self.app.window)
         self.plan=p;self.review_window=__import__('song_update_review').Review(self,p)
+        if not saved and p.get('download_interrupted') and not p.get('space_paused'):
+            self.review_window.commit(interrupted=True)
     def undo(self):
         if self.app.busy:return
         from games import mounts

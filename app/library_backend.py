@@ -143,19 +143,67 @@ def bridge(request,progress=None):
     maintenance(HERE)
     return json.loads(out.read_text(encoding='utf-8-sig'))
 
-def scan(root,progress=None):
+def stepmania_codec(root):
+    from games import locate
+    try:
+        if locate(root)[2]!='stepmania':return None
+    except ValueError:return None
+    import ctypes
+    return 'cp'+str(ctypes.windll.kernel32.GetACP())
+
+def incompatible_name(name,codec):
+    if not codec or name.isascii():return False
+    try:return name.encode(codec).decode(codec)!=name
+    except UnicodeError:return True
+
+def check_names(row,codec):
+    if not codec:return
+    folder=Path(row['Dir'])
+    names=[folder.parent.name,folder.name]
+    try:
+        names.extend(p.name for p in folder.iterdir() if p.suffix.lower() in
+                     ('.sm','.ssc','.dwi','.ogg','.mp3','.flac','.wav','.opus','.png','.jpg','.jpeg','.bmp','.avi','.mp4','.mpg','.mpeg','.webm','.lua','.lrc'))
+    except OSError:return
+    for name in sorted(set(names)):
+        if incompatible_name(name,codec):
+            row['Issues'].append(['エラー','StepManiaで読み込めない可能性のある名前：'+name])
+
+def scan_keys(root):
+    from managed_updates import state
+    revisions=state().get('resources',{})
+    return {p:revisions.get(str(p)) for p in song_roots(root) if p.is_dir()}
+
+def scan(root,progress=None,cache=None):
     root=Path(root).resolve();roots=[str(p) for p in song_roots(root) if p.is_dir()]
     if not roots:return dict(songs=[],duplicates=[],issues=[])
-    result = bridge(dict(action='scan',root=str(root),roots=roots), progress=progress)
+    keys=scan_keys(root) if cache is not None else {}
+    reuse={p:cache[p] for p,v in keys.items() if p in cache and cache[p][0]==v}
+    request=dict(action='scan',root=str(root),roots=[p for p in roots if Path(p) not in reuse])
+    if reuse:
+        request['cachedSongs']=[s['song'] for _,songs,_ in reuse.values() for s in songs]
+        request['cachedIssues']=[i for _,_,issues in reuse.values() for i in issues]
+        if progress:progress(dict(phase='共有曲の解析結果を再利用中',done=0,total=0,detail=''))
+    result=bridge(request,progress=progress)
+    if cache is not None:
+        import copy
+        for base in keys.keys()-reuse.keys():
+            songs=[s for s in result['songs'] if Path(s['song']['Dir']).parent.parent==base]
+            issues=[i for i in result['issues'] if Path(i['Dir']).parent.parent==base]
+            for item in songs:refresh_levels(item['song'])
+            cache[base]=(keys[base],copy.deepcopy(songs),copy.deepcopy(issues))
+        for _,songs,_ in reuse.values():result['songs'].extend(copy.deepcopy(songs))
     result['duplicate_rows'] = compare_duplicates(result['duplicates'] or [], decode, progress)
     rules = stage_movie_rules(root)
     if rules and progress:
         progress(dict(phase='DanceStage動画を確認中', done=0, total=0, detail=''))
+    codec=stepmania_codec(root)
     diagnostics=[]
     # These are derived checks. Discard an older result before recomputing it.
     result['issues']=[i for i in result.get('issues',[]) if DANCESTAGE_VIDEO not in str(i.get('Detail',''))]
     for item in result['songs']:
         row = item['song']
+        if cache is None:refresh_levels(row)
+        check_names(row,codec)
         row['Issues']=[i for i in row.get('Issues',[]) if DANCESTAGE_VIDEO not in str(i[1])]
         if issue := stage_movie_issue(row, rules):
             row['Issues'].append(issue)
@@ -168,6 +216,17 @@ def scan(root,progress=None):
     report.write_text(json.dumps(dict(root=str(root),checker=str(Path(__file__).with_name('library_scan.py')),
         checker_sha256=digest(Path(__file__).with_name('library_scan.py').read_bytes()),
         manager=str(manager),manager_sha256=digest(manager.read_bytes()) if manager.exists() else None,results=diagnostics),ensure_ascii=False,indent=2),encoding='utf-8')
+    # Parser failures may appear only in the issue list.
+    known={i['song']['Dir'] for i in result['songs']}
+    for problem in list(result.get('issues') or []):
+        directory=problem['Dir']
+        if directory in known:continue
+        known.add(directory)
+        row={'Dir':directory}
+        refresh_levels(row)
+        check_names(row,codec)
+        for kind,detail in row['Issues']:
+            result['issues'].append(dict(problem,Kind=kind,Detail=detail))
     return result
 
 def validate_song(root,directory):
@@ -304,3 +363,103 @@ def refresh_genre_data(root):
         backup=BACKUPS/('genre-data-'+uuid.uuid4().hex);backup.mkdir(parents=True);(backup/'genre_data.json').write_bytes(old)
     replace(target,incoming)
     return str(data['count'])+'曲のジャンル情報を更新しました。曲のGENREはまだ変更していません。'
+
+DIFFICULTIES=('Beginner','Easy','Medium','Hard','Challenge','Edit')
+_ALIASES={'novice':'Beginner','basic':'Easy','light':'Easy','simple':'Easy',
+          'another':'Medium','standard':'Medium','trick':'Medium','difficult':'Medium',
+          'maniac':'Hard','heavy':'Hard','expert':'Hard','ssr':'Hard',
+          'oni':'Challenge','smaniac':'Challenge','s-maniac':'Challenge','challenge':'Challenge'}
+# The native parsers disagree on EXPERT. DDR names are UI labels only.
+DDR_LABELS=dict(zip(DIFFICULTIES,('BEGINNER','BASIC (Easy)','DIFFICULT (Medium)','EXPERT (Hard)','CHALLENGE','EDIT')))
+SAVE_LEVEL={label:native for native,label in DDR_LABELS.items()}
+
+def suggest_level(raw,desc):
+    from difflib import get_close_matches
+    labels={x.lower():x for x in DIFFICULTIES}
+    labels.update(_ALIASES)
+    key=raw.casefold()
+    if key in labels:return labels[key]
+    if desc.casefold() in labels:return labels[desc.casefold()]
+    near=get_close_matches(key,labels,n=2,cutoff=.74)
+    return labels[near[0]] if len(near)==1 else ''
+
+def level_fields(text):
+    # Preserve source offsets, line endings, comments and all note data.
+    clean=re.sub(r'//[^\r\n]*',lambda m:' '*len(m[0]),text)
+    for m in re.finditer(r'(?i)#NOTES2?\s*:\s*([^:;]+):([^:;]*):([^:;]*):[^:;]*:[^:;]*:',clean):
+        yield m[1].strip(),m[2].strip(),m.span(3)
+    for part in re.finditer(r'(?is)#NOTEDATA\s*;?(?::[^;]*;)?(.*?)(?=#NOTEDATA\s*:|\Z)',clean):
+        def tag(name):return re.search(r'(?i)#'+name+r'\s*:([^;]*);',part[1])
+        typ,desc,diff=map(tag,['STEPSTYPE','DESCRIPTION','DIFFICULTY'])
+        if typ and diff:
+            yield typ[1].strip(),desc[1].strip() if desc else '',tuple(part.start(1)+i for i in diff.span(1))
+
+def level_files(directory):
+    for p in sorted(Path(directory).glob('*')):
+        if p.suffix.lower() not in ('.sm','.ssc') or not p.is_file() or p.is_symlink():continue
+        data=p.read_bytes()
+        # Latin-1 is a lossless byte view for ASCII tags even in mixed encodings.
+        text=data.decode('latin1')
+        entries=[]
+        for typ,desc,(a,b) in level_fields(text):
+            while a<b and text[a].isspace():a+=1
+            while b>a and text[b-1].isspace():b-=1
+            raw=text[a:b]
+            if '//' in raw or '\n' in raw:continue
+            if not raw.isascii():
+                try:raw=decode(data[a:b])[0]
+                except UnicodeError:raw=data[a:b].decode('utf-8',errors='replace')
+            entries.append((typ,a,b,raw,suggest_level(raw,desc)))
+        yield p,data,entries
+
+def refresh_levels(row):
+    prefix='難易度表記：'
+    issues=[i for i in row.get('Issues') or [] if not i[1].startswith(prefix)]
+    row['Issues']=issues
+    try:
+        for p,data,entries in level_files(row['Dir']):
+            for typ,a,b,raw,new in entries:
+                if raw not in DIFFICULTIES:
+                    issues.append(['エラー',f'{prefix}{p.name} {typ} {raw or "空欄"} → {DDR_LABELS.get(new,"要確認")}'])
+    except OSError as e:issues.append(['エラー',prefix+str(e)])
+
+def level_plan(root,rows):
+    changes=[];warnings=[];dirs=set()
+    for row in rows:
+        directory=validate_song(Path(root).resolve(),row['Dir'])
+        if directory in dirs:continue
+        dirs.add(directory)
+        for p,data,entries in level_files(directory):
+            options=[]
+            for typ,a,b,raw,new in entries:
+                if raw in DIFFICULTIES:continue
+                label=f'{typ} L{data.count(bytes([10]),0,a)+1}'
+                if new and new!='Edit' and sum(t.lower()==typ.lower() and v==new for t,_,_,_,v in entries)>1:
+                    warnings.append(f'{p.name} {label} {new} は重複するため手動確認')
+                    new=''
+                options.append((label,a,b,raw,new))
+            if options:changes.append(dict(path=str(p),before=digest(data),options=options,entries=entries))
+    return dict(kind='edit',root=str(root),field='DIFFICULTY',changes=changes,warnings=warnings,directories=list(map(str,dirs)))
+
+def finish_levels(plan,choices):
+    result=[]
+    for item,values in zip(plan['changes'],choices,strict=True):
+        data=Path(item['path']).read_bytes()
+        if digest(data)!=item['before']:raise ValueError('譜面が変更されました。再スキャンしてください。')
+        edits={};old=[];new=[]
+        for (label,a,b,raw,_),value in zip(item['options'],values,strict=True):
+            if not value:continue
+            if value not in DIFFICULTIES:raise ValueError(value)
+            edits[a]=(b,value)
+            old.append(label+' '+(raw or '空欄'));new.append(value)
+        if not edits:continue
+        used={}
+        for typ,a,b,raw,guess in item['entries']:
+            v=edits[a][1] if a in edits else guess
+            key=(typ.lower(),v)
+            if v and v!='Edit' and key in used and (a in edits or used[key]):
+                raise ValueError(Path(item['path']).name+' '+typ+' '+v+' が重複します。片方を変更対象から外してください。')
+            used[key]=a in edits
+        for a,(b,v) in sorted(edits.items(),reverse=True):data=data[:a]+v.encode('ascii')+data[b:]
+        result.append(dict(path=item['path'],before=item['before'],after=digest(data),data=data.hex(),field='DIFFICULTY',old_value=' / '.join(old),value=' / '.join(new)))
+    return dict(plan,changes=result,directories=sorted({str(Path(i["path"]).parent) for i in result}))

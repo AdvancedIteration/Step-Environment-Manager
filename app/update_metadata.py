@@ -31,14 +31,51 @@ def set_automatic(value):
     replace(SETTINGS,(json.dumps(dict(schema_version=1,startup=bool(value)))+'\n').encode())
 
 def entry_key(row):return str(row['id'])+'|'+str(Path(row['folder']).resolve()).casefold()if row.get('folder')else str(row['id'])+'|uninstalled'
+
+EXCLUDED = '今後の更新から除外中'
+
+
+def game_key(root):
+    return str(Path(root).resolve()).casefold()
+
+
+def song_policy(root, state=None):
+    state = read(STATE,{}) if state is None else state
+    return state.get('song_policy', {}).get(game_key(root), {})
+
+
+def excluded_songs(root, state=None):
+    return {identifier: row for identifier, row in song_policy(root, state).items() if not row.get('recheck')}
+
+
 @exclusive('UpdateMetadata')
-def remember(row,snapshot,pass_key=None,pass_started=None):
+def change_exclusions(root, rows, exclude):
+    with _lock:
+        state = read(STATE, {'schema_version': 1})
+        entries = state.setdefault('song_policy', {}).setdefault(game_key(root), {})
+        for row in rows:
+            key = str(row['id'])
+            if exclude:
+                entries[key] = {field: row.get(field, '') for field in ('id', 'title', 'group')}
+            elif key in entries and not entries[key].get('recheck'):
+                entries[key] = {'recheck': uuid.uuid4().hex}
+        write(STATE, state)
+
+
+@exclusive('UpdateMetadata')
+def remember(row,snapshot,pass_key=None,pass_started=None,recheck=None):
     with _lock:
         data=read(STATE,dict(schema_version=1,observations={},dismissed={}))
         data.setdefault('observations',{})[entry_key(row)]=snapshot
         scope=data.get('scopes',{}).get(pass_key)
         if scope and scope.get('started')==pass_started:
             scope.setdefault('completed',{})[entry_key(row)]=True
+        if recheck and not any(f.get('error') for f in snapshot['files']):
+            root_key, token = recheck
+            entries = data.get('song_policy', {}).get(root_key, {})
+            key = str(row['id'])
+            if entries.get(key, {}).get('recheck') == token:
+                entries.pop(key)
         write(STATE,data)
 @exclusive('UpdateMetadata')
 def dismiss(rows):
@@ -196,24 +233,31 @@ def classify(row,snapshot,applied=None,dismissed=None):
     if category!='none'and dismissed==signature(snapshot):category='skipped';reason='スキップ'
     return dict(update_kind=category,update_reason=reason,update_basis=baseline,update_remote=remote_stamp(snapshot),update_snapshot=snapshot)
 
-def check_rows(rows,client,progress=lambda *a:None,cached=None,pass_key=None,pass_started=None):
+def check_rows(rows,client,progress=lambda *a:None,cached=None,pass_key=None,pass_started=None,root=None):
     from song_updates import history
     data=read(STATE,{});seen={};result=[]
+    policy=song_policy(root,data) if root is not None else {}
     rows=list({(str(r['id']),str(Path(r['folder']).resolve()).casefold()if r.get('folder')else r['group']):r for r in rows}.values())
     for n,row in enumerate(sorted(rows,key=lambda r:not bool(r.get('folder')))):
         client.check();key=str(row['id']);copy=dict(row)
-        copy['_metadata_network']=key not in seen and not(cached or{}).get(entry_key(row))
+        recheck=policy.get(key, {}).get('recheck')
+        excluded=key in policy and not recheck
+        copy['_metadata_network']=not excluded and key not in seen and (bool(recheck) or not(cached or{}).get(entry_key(row)))
         try:
-            if len(row.get('candidates',[]))>1 and not row.get('folder'):raise ValueError('対応先フォルダの候補が複数あります。対応付けを行ってから再確認してください。')
-            if key not in seen:
-                prior=(cached or{}).get(entry_key(row))
-                if prior:seen[key]=prior
-                else:
-                    page=client.detail(row['id']);prior=next((v for k,v in data.get('observations',{}).items()if k.startswith(key+'|')),None)
-                    seen[key]=client.snapshot(page,prior)
-            snap=seen[key];old=history()['songs'].get(key,{})
-            applied=old.get('metadata_locations',{}).get(str(Path(row['folder']).resolve()).casefold())if row.get('folder')else None
-            client.check();copy.update(classify(row,snap,applied,read(STATE,{}).get('dismissed',{}).get(entry_key(row))));remember(row,snap,pass_key,pass_started)
+            if excluded:
+                copy.update(update_kind='excluded',update_reason=EXCLUDED,update_basis='',update_remote='',update_snapshot=None)
+            else:
+                if len(row.get('candidates',[]))>1 and not row.get('folder'):raise ValueError('対応先フォルダの候補が複数あります。対応付けを行ってから再確認してください。')
+                if key not in seen:
+                    prior=None if recheck else (cached or{}).get(entry_key(row))
+                    if prior:seen[key]=prior
+                    else:
+                        page=client.detail(row['id']);prior=None if recheck else next((v for k,v in data.get('observations',{}).items()if k.startswith(key+'|')),None)
+                        seen[key]=client.snapshot(page,prior)
+                snap=seen[key];old=history()['songs'].get(key,{})
+                applied=old.get('metadata_locations',{}).get(str(Path(row['folder']).resolve()).casefold())if row.get('folder')else None
+                client.check();copy.update(classify(row,snap,applied,read(STATE,{}).get('dismissed',{}).get(entry_key(row))))
+                remember(row,snap,pass_key,pass_started,(game_key(root),recheck) if recheck else None)
         except InterruptedError:raise
         except Exception as e:copy.update(update_kind='pending',update_reason='更新日時を判定できません',update_basis=str(e),update_remote='')
         result.append(copy);progress(n+1,len(rows),copy)
@@ -225,7 +269,7 @@ def save_scope(key,scope):
         data=read(STATE,dict(schema_version=1,observations={},dismissed={}));data.setdefault('scopes',{})[key]=scope;write(STATE,data)
 
 def refresh(root,categories,client,progress=lambda *a:None,full=False,phase=lambda text:None):
-    from song_updates import scan,local_index,local_lookup,history,norm,resolve_mapping
+    from song_updates import scan,local_index,local_lookup,history,norm,resolve_mapping,category_destinations
     from games import mounts
     key=scope_key(root,categories)
     state=read(STATE,{});scope=state.get('scopes',{}).get(key,{});now=time.time();feed=None
@@ -258,30 +302,36 @@ def refresh(root,categories,client,progress=lambda *a:None,full=False,phase=lamb
         scope['catalog']=rows
     # Resolve installed/uninstalled transitions even when the catalog is reused.
     local=local_lookup(local_index(root));known=history();bases=mounts(root,'Songs')
+    destinations=category_destinations(root,categories)
     rows=list({(r['id'],r['group']):dict(r)for r in rows}.values())
     for row in rows:
-        row.update(resolve_mapping(root,row,{}if row.get('source_kind')=='user'else local,known))
+        mapping=resolve_mapping(root,row,{}if row.get('source_kind')=='user'else local,known)
+        if row.get('source_kind') != 'user':
+            row['destination_base'] = mapping.get('destination_base') or destinations.get(str(row.get('category')))
+        row.update(mapping)
     client.check();scope['catalog']=rows;save_scope(key,scope)
     changed={r['id']for r in(feed or{}).get('rows',[])if not r['interval']or r['interval'][1]>=(scope.get('started',now)if initial else last)-3600}
     observations=read(STATE,{}).get('observations',{});cached={}
+    policy=song_policy(root)
     for row in rows:
         prior=observations.get(entry_key(row))
         completed_in_pass=entry_key(row) in scope['completed'] if 'completed' in scope else bool(scope.get('started') and prior and prior.get('observed',0)>=scope['started'])
-        if prior and not any(f.get('error')for f in prior['files'])and (resuming and completed_in_pass or (not initial and row['id']not in changed)):
+        if str(row['id']) not in policy and prior and not any(f.get('error')for f in prior['files'])and (resuming and completed_in_pass or (not initial and row['id']not in changed)):
             cached[entry_key(row)]=dict(prior,observed=now)
     ordered=sorted(rows,key=lambda r:(r['id']not in changed,not bool(r.get('folder'))))
     completed_rows={(entry_key(r),r['group']) for r in rows if entry_key(r) in cached}
     if resuming:phase('確認済み '+str(len(completed_rows))+' / '+str(len(rows))+' 曲の続きから再開します。')
-    remaining={str(r['id'])for r in rows if entry_key(r)not in cached};began=time.monotonic();samples=[0]
+    excluded={key for key, value in policy.items() if not value.get('recheck')}
+    remaining={str(r['id'])for r in rows if entry_key(r)not in cached and str(r['id']) not in excluded};began=time.monotonic();samples=[0]
     def report(done,total,row):
         if row.get('_metadata_network'):remaining.discard(str(row['id']));samples[0]+=1
         row['_eta_seconds']=(time.monotonic()-began)/samples[0]*len(remaining)if samples[0]>=2 else None
         completed_rows.add((entry_key(row),row['group']))
         progress(min(total,len(completed_rows)),total,row)
-    result=check_rows(ordered,client,report,cached,pass_key=key,pass_started=scope['started'])
+    result=check_rows(ordered,client,report,cached,pass_key=key,pass_started=scope['started'],root=root)
     client.check()
     scope['completed']=read(STATE,{}).get('scopes',{}).get(key,{}).get('completed',{})
-    if all(r['update_kind']!='pending'for r in result):scope.update(last=started,started=0)
+    if all(r['update_kind']!='pending'for r in result):scope.update(last=started,started=0,finished_at=time.time())
     save_scope(key,scope);return result
 
 def scope_key(root,categories):return hashlib.sha256(json.dumps([str(Path(root).resolve()).casefold(),sorted((c['id'],c['group'])for c in categories)],sort_keys=True).encode()).hexdigest()

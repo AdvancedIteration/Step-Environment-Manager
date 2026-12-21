@@ -1,0 +1,352 @@
+{
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-FLAT/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-FLAT/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-NOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-NOTE/NoteSkin.lua": {
+    "baseline": "72f4e029211157d16ed211e6ef940ddae955ad2d4719c43908a81d06934b8265",
+    "sha256": "9c34de115aa4b79b78c4046f19521d342b7a06081f453dc15f7971bfc5129241",
+    "size": 6903
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-RAINBOW/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-RAINBOW/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-SMNOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-SMNOTE/NoteSkin.lua": {
+    "baseline": "ffe86707ae356ec71936fa3cccf32024e179ddbb96e4d36040ca53685335defc",
+    "sha256": "44580ee42524d42bb283faf34ca9acc010c247a10cf500316a1d9700f0e4692f",
+    "size": 6874
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-VIVID/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CLASSIC-VIVID/NoteSkin.lua": {
+    "baseline": "5266487a9cce696cd87dbc4dcc22e7fd1784368dc2d0450c18327c66ddc5c17b",
+    "sha256": "3112ed9be656c6f42248a11905e401c545f827e3da488533c3b327c7495c8ca9",
+    "size": 6864
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-FLAT/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-FLAT/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-NOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-NOTE/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-RAINBOW/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-RAINBOW/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-SMNOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-SMNOTE/NoteSkin.lua": {
+    "baseline": "ffe86707ae356ec71936fa3cccf32024e179ddbb96e4d36040ca53685335defc",
+    "sha256": "44580ee42524d42bb283faf34ca9acc010c247a10cf500316a1d9700f0e4692f",
+    "size": 6874
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-VIVID/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-CYBER-VIVID/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-FLAT/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-FLAT/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-NOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-NOTE/NoteSkin.lua": {
+    "baseline": "72f4e029211157d16ed211e6ef940ddae955ad2d4719c43908a81d06934b8265",
+    "sha256": "9c34de115aa4b79b78c4046f19521d342b7a06081f453dc15f7971bfc5129241",
+    "size": 6903
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-RAINBOW/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-RAINBOW/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-SMNOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-SMNOTE/NoteSkin.lua": {
+    "baseline": "ffe86707ae356ec71936fa3cccf32024e179ddbb96e4d36040ca53685335defc",
+    "sha256": "44580ee42524d42bb283faf34ca9acc010c247a10cf500316a1d9700f0e4692f",
+    "size": 6874
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-VIVID/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-DOT-VIVID/NoteSkin.lua": {
+    "baseline": "5266487a9cce696cd87dbc4dcc22e7fd1784368dc2d0450c18327c66ddc5c17b",
+    "sha256": "3112ed9be656c6f42248a11905e401c545f827e3da488533c3b327c7495c8ca9",
+    "size": 6864
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-FLAT/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-FLAT/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-NOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-NOTE/NoteSkin.lua": {
+    "baseline": "72f4e029211157d16ed211e6ef940ddae955ad2d4719c43908a81d06934b8265",
+    "sha256": "9c34de115aa4b79b78c4046f19521d342b7a06081f453dc15f7971bfc5129241",
+    "size": 6903
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-RAINBOW/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-RAINBOW/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-SMNOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-SMNOTE/NoteSkin.lua": {
+    "baseline": "ffe86707ae356ec71936fa3cccf32024e179ddbb96e4d36040ca53685335defc",
+    "sha256": "44580ee42524d42bb283faf34ca9acc010c247a10cf500316a1d9700f0e4692f",
+    "size": 6874
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-VIVID/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-MEDIUM-VIVID/NoteSkin.lua": {
+    "baseline": "5266487a9cce696cd87dbc4dcc22e7fd1784368dc2d0450c18327c66ddc5c17b",
+    "sha256": "3112ed9be656c6f42248a11905e401c545f827e3da488533c3b327c7495c8ca9",
+    "size": 6864
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-FLAT/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-FLAT/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-NOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-NOTE/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-RAINBOW/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-RAINBOW/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-SMNOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-SMNOTE/NoteSkin.lua": {
+    "baseline": "ffe86707ae356ec71936fa3cccf32024e179ddbb96e4d36040ca53685335defc",
+    "sha256": "44580ee42524d42bb283faf34ca9acc010c247a10cf500316a1d9700f0e4692f",
+    "size": 6874
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-VIVID/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-NORMAL-VIVID/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-FLAT/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-FLAT/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-NOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-NOTE/NoteSkin.lua": {
+    "baseline": "72f4e029211157d16ed211e6ef940ddae955ad2d4719c43908a81d06934b8265",
+    "sha256": "9c34de115aa4b79b78c4046f19521d342b7a06081f453dc15f7971bfc5129241",
+    "size": 6903
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-RAINBOW/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-RAINBOW/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-SMNOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-SMNOTE/NoteSkin.lua": {
+    "baseline": "ffe86707ae356ec71936fa3cccf32024e179ddbb96e4d36040ca53685335defc",
+    "sha256": "44580ee42524d42bb283faf34ca9acc010c247a10cf500316a1d9700f0e4692f",
+    "size": 6874
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-VIVID/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-SMALL-VIVID/NoteSkin.lua": {
+    "baseline": "5266487a9cce696cd87dbc4dcc22e7fd1784368dc2d0450c18327c66ddc5c17b",
+    "sha256": "3112ed9be656c6f42248a11905e401c545f827e3da488533c3b327c7495c8ca9",
+    "size": 6864
+  },
+  "Appearance/NoteSkins/dance/SCH-X-FLAT/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-X-FLAT/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-X-NOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-X-NOTE/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-X-RAINBOW/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-X-RAINBOW/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  },
+  "Appearance/NoteSkins/dance/SCH-X-SMNOTE/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-X-SMNOTE/NoteSkin.lua": {
+    "baseline": "ffe86707ae356ec71936fa3cccf32024e179ddbb96e4d36040ca53685335defc",
+    "sha256": "44580ee42524d42bb283faf34ca9acc010c247a10cf500316a1d9700f0e4692f",
+    "size": 6874
+  },
+  "Appearance/NoteSkins/dance/SCH-X-VIVID/Down Receptor.lua": {
+    "baseline": "9d99ff82e518e80f7ff009947ab16d27e1209a4d2d5f192a868b06efb3921fd4",
+    "sha256": "f2136f9be23fab321ead2bf2abcd4968e350c8b4dab3430d520fa78bcb0ca26b",
+    "size": 3136
+  },
+  "Appearance/NoteSkins/dance/SCH-X-VIVID/NoteSkin.lua": {
+    "baseline": "6a41cf428c481f3ade5e8c2073e858dc1b33789fdec587897faa27c92d5ebd45",
+    "sha256": "92330529ac341c68dc78e6039018021ad87244b7a42ea993bdabc802e6a07b98",
+    "size": 6897
+  }
+}

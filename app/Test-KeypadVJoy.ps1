@@ -69,7 +69,7 @@ $extra=@'
  }
  bool NativeKey(ushort vk,bool down){
   // DirectInput games need hardware scan codes rather than VK-only injection.
-  ushort scan=vk==0x10?(ushort)0x2A:vk==0x11?(ushort)0x1D:vk==8?(ushort)0x0E:vk==118?(ushort)0x41:vk==119?(ushort)0x42:vk==122?(ushort)0x57:vk==123?(ushort)0x58:(ushort)0;
+  ushort scan=vk==0x10?(ushort)0x2A:vk==0x11?(ushort)0x1D:vk==8?(ushort)0x0E:(ushort)(vk>=112 && vk<=121 ? 0x3B+vk-112 : vk==122 ? 0x57 : vk==123 ? 0x58 : vk>=124 && vk<=134 ? 0x64+vk-124 : vk==135 ? 0x76 : 0);
   if(scan==0)return false;
   var input=new Input {type=1,data=new InputUnion {keyboard=new KeyboardInput {vk=0,scan=scan,flags=8u|(down?0u:2u)}}};
   bool sent=SendInput(1,new Input[]{input},Marshal.SizeOf(typeof(Input)))==1;
@@ -140,7 +140,9 @@ $extra=@'
  void PublishActive(bool enabled) {
   string temp=ActivePath+".tmp";
   try {
-   File.WriteAllText(temp,activeSession+"\nstate,"+(enabled?"1":"0")+","+(++activePulse)+"\n"+String.Join("\n",actions.ToArray())+"\n",new UTF8Encoding(false));
+   string bindings="bindings,1\n";
+   foreach(string id in Shortcuts.Keys)bindings+="bind,"+id.Split(':')[1]+"\n";
+   File.WriteAllText(temp,activeSession+"\nstate,"+(enabled?"1":"0")+","+(++activePulse)+"\n"+bindings+String.Join("\n",actions.ToArray())+"\n",new UTF8Encoding(false));
    if(File.Exists(ActivePath))File.Replace(temp,ActivePath,null);else File.Move(temp,ActivePath);
   } catch(IOException) { /* Retry a transient reader sharing conflict at the next tick. */ }
  }
@@ -219,7 +221,8 @@ if($LASTEXITCODE -ne 0){throw 'Invalid keypad output configuration'}
 $routes=($routeRaw -join "`n") | ConvertFrom-Json
 foreach($route in $routes){
  if($null -ne $route.shortcut){
-  $vk=@{F7=118;F8=119;F11=122;F12=123;Shift=16;'Ctrl+Backspace'=8}[[string]$route.shortcut.key]
+  $vk=@{Shift=16;'Ctrl+Backspace'=8}[[string]$route.shortcut.key]
+  if([string]$route.shortcut.key -cmatch '^F([1-9]|1[0-9]|2[0-4])$'){ $vk=111+[int]$Matches[1] }
   if($null -eq $vk){throw 'Unsupported shortcut key'}
   [B2LKeypadProbe]::AddShortcut([string]$route.side,[int]$route.key,[int]$vk,[bool]$route.shortcut.shift)
  }

@@ -65,6 +65,7 @@ def open_details(app,key):
     from tkinter import ttk
     from tkinter.scrolledtext import ScrolledText
     from pathlib import Path
+    import stage_installation
     if app.busy or key not in CATALOG:return
     item=CATALOG[key];root=Path(app.path.get()).resolve()
     popup=tk.Toplevel(app.window);popup.title(item['name']+' の詳細');popup.geometry('720x610');popup.minsize(560,460)
@@ -96,7 +97,11 @@ def open_details(app,key):
             app.work(lambda:inspect_materials(root),finished)
     ttk.Button(footer,text='状態を確認',command=recheck).pack(side='left')
     from theme_profile import sources
-    if key in sources(root):
+    definitions = sources(root)
+    enciso = key == 'stage' and stage_installation.upstream(definitions.get(key, {}).get('url', ''))
+    if enciso:
+        stage_installation.link_buttons(frame).pack(side='bottom', anchor='w', pady=(8,0))
+    if key in definitions:
         from archive_import import open_dialog
         ttk.Button(footer,text='配布元・素材ZIP…',command=lambda:open_dialog(app,key)).pack(side='left',padx=6)
     def evidence():
@@ -113,6 +118,8 @@ def open_details(app,key):
         body.configure(state='normal');body.delete('1.0','end')
         summary=current_explanation(key,result)
         if key!='patch'and result:summary='\n'.join(summary.splitlines()[:3])+'\n不足ファイルの一覧は「復元・技術情報」→「判定根拠の詳細…」で確認できます。'
+        if enciso:
+            body.insert('end', stage_installation.guide(result.get('installation') if result else None) + '\n\n')
         for heading,text in (('このウィンドウでの操作',item['action']),('現在の状態と判定根拠',summary),('A3 AIでの修正点','\n'.join('・'+line for line in CHANGES[key])),('プレイへの影響',PLAY_IMPACT[key])):
             body.insert('end',heading+'\n','heading');body.insert('end',text+'\n\n')
         body.configure(state='disabled')
@@ -169,14 +176,20 @@ def open_inventory_details(app,key,result):
     from tkinter import ttk
     from tkinter.scrolledtext import ScrolledText
     from theme_profile import sources,asset_source
+    import stage_installation
     popup=attach(app,tk.Toplevel(app.window));popup.title('素材の詳細');popup.geometry('760x480')
     bar=ttk.Frame(popup,padding=10);bar.pack(side='bottom',fill='x')
     ttk.Button(bar,text='閉じる',command=popup.destroy).pack(side='right')
     identifier=asset_source(app.path.get(),key)
-    if identifier in sources(app.path.get()):
+    definitions = sources(app.path.get())
+    enciso = identifier in ('stage', 'characters') and stage_installation.upstream(definitions.get(identifier, {}).get('url', ''))
+    if identifier in definitions:
         from archive_import import open_dialog
         ttk.Button(bar,text='配布元・素材ZIP…',command=lambda:open_dialog(app,identifier)).pack(side='left')
     text=ScrolledText(popup,wrap='word');text.pack(fill='both',expand=True,padx=10,pady=10)
+    if enciso:
+        stage_installation.link_buttons(bar).pack(side='left', padx=6)
+        text.insert('end', stage_installation.guide(compatibility=False) + '\n\n')
     lines=(result['entries']or result['paths'])if result else[]
     text.insert('end',('先に一覧画面で「チェックする」を実行してください。'if not result else result.get('description','')+'\n'+result['label']+'\n\n'+'\n'.join(lines)));text.configure(state='disabled')
     return popup

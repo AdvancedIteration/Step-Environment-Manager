@@ -114,25 +114,55 @@ class Review:
                 text+=''.join(difflib.unified_diff(before.read_text(encoding='utf-8-sig',errors='replace').splitlines(True) if before.exists() else [],after.read_text(encoding='utf-8-sig',errors='replace').splitlines(True),fromfile='Current',tofile='Incoming'))
         self.detail.configure(state='normal');self.detail.delete('1.0','end');self.detail.insert('end',text);self.detail.configure(state='disabled')
 
-    def commit(self):
+    def commit(self,*,interrupted=False):
         if self.app.busy:return
         ready=updates.ready_songs(self.p,self.checked)
+        if interrupted:
+            # Unconfirmed random audio, unchanged files and unresolved songs stay pending.
+            blocked={Path(f).resolve() for f in self.p.get('random_updates',[])}
+            changed={updates.entry_song(self.p,c) for c in self.p['changes']+self.p['conflicts']
+                     if c.get('action')!='keep' and c['before']!=c['after']}
+            ready &= changed
+            ready={updates.song_key(s) for s in self.p['songs']
+                   if updates.song_key(s) in ready and Path(s['folder']).resolve() not in blocked}
         if not ready:return
         selected=updates.select_songs(self.p,ready)
         if selected.get('random_updates') and not self.random_checked.get():return msg.showinfo('ランダム音源','元音源・別音源の同期と差分を確認してからチェックを付けてください。',parent=self.window)
         text=f"{len(ready)}曲を適用します。残り {len(self.p['songs'])-len(ready)}曲は保存して保留します。"
-        if msg.askokcancel('楽曲更新の適用',text,parent=self.window):self.app.work(lambda:tasks.apply(self.p,ready),self.applied)
+        if interrupted:
+            text=f'ダウンロードを中断しました。ここまでに取得した曲のうち、適用できる {len(ready)}曲を今すぐ適用しますか？\n残りの作業は保存されます。'
+        if msg.askokcancel('楽曲更新の適用',text,parent=self.window,**({'ok_text':'適用する','cancel_text':'後で確認'} if interrupted else {})):
+            import queue,time
+            events=queue.SimpleQueue();start=time.monotonic()
+            prefix='3/3 ｜ '+('前回の続き' if getattr(self.page,'resuming',False) else '今回の作業')+' ｜ 適用中 ｜ '
+            self.summary.set(prefix+'ファイルを照合中…')
+            self.page.status.set(self.summary.get())
+            self.app.work(lambda:tasks.apply(self.p,ready,lambda n,t:events.put((n,t))),self.applied)
+            def tick():
+                if not self.window.winfo_exists():return
+                if not self.app.busy:self.redraw();return
+                last=None
+                while not events.empty():last=events.get()
+                if last:
+                    from update_check_ui import eta_text
+                    n,t=last
+                    self.summary.set(prefix+f'{n}/{t} ({n*100//t}%) '+(eta_text((time.monotonic()-start)*(t-n)/n) if n<t else '進捗を保存中…'))
+                    self.page.status.set(self.summary.get())
+                self.window.after(200,tick)
+            tick()
 
     def applied(self,result):
         backup,selected=result;self.page.metadata.applied(selected)
-        self.page.status.set('楽曲更新を適用しました。バックアップ先：'+str(backup))
+        self.page.status.set(f"3/3 ｜ 適用完了 {len(selected['songs'])}曲 ｜ バックアップ先："+str(backup))
         self.checked.intersection_update(updates.song_key(s) for s in self.p['songs'])
         if self.p['songs']:self.redraw()
         else:self.window.destroy()
+        if not self.p['songs'] and hasattr(self.page.metadata,'offer_pending'):self.page.metadata.offer_pending()
 
     def close(self):
         if self.app.busy:return
         self.save();self.window.destroy()
+        if hasattr(self.page.metadata,'offer_pending'):self.page.metadata.offer_pending()
 
 def pending_dialog(page):
     if page.app.busy:return
@@ -141,15 +171,29 @@ def pending_dialog(page):
     from datetime import datetime
     window=attach(page.app,tk.Toplevel(page.app.window));window.title('作業途中の更新');window.geometry('780x430')
     tree=page.app.table(window,('date','songs','state'),('開始日時','残りの曲数','状態'),(210,150,200),10)
-    for r in records:tree.insert('','end',iid=r['id'],values=(datetime.fromtimestamp(r['created']).strftime('%Y-%m-%d %H:%M'),len(r['rows']),{'review':'差分確認','downloading':'ダウンロード途中','interrupted':'中断'}.get(r['state'],r['state'])))
+    for r in records:tree.insert('','end',iid=r['id'],values=(datetime.fromtimestamp(r['created']).strftime('%Y-%m-%d %H:%M'),len(r['rows']),{'review':'差分確認','downloading':'ダウンロード途中','interrupted':'中断','paused_space':'容量不足で一時停止'}.get(r['state'],r['state'])))
+    if len(records)==1:tree.selection_set(records[0]['id'])
+    def review_saved():
+        chosen=tree.selection()
+        if not chosen or page.app.busy:return
+        record=tasks.read(chosen[0])
+        if Path(record['root']).resolve()!=Path(page.app.path.get()).resolve():return
+        plan=record.get('plan',{})
+        if not plan.get('songs'):
+            msg.showinfo('作業途中の更新','取得済みの曲がありません。「選択した作業を再開」を押してください。',parent=window);return
+        page.metadata.stop();page.metadata.notice.pack_forget()
+        window.destroy();page.resuming=True
+        page.review(plan,saved=True)
+    ttk.Button(window,text='取得済みの曲を先に確認',command=review_saved,style='Accent.TButton').pack(side='right',padx=8)
     def resume():
         chosen=tree.selection()
         if not chosen or page.app.busy:return
-        task_id=chosen[0];root=page.app.path.get();client=page.client();window.destroy();page.app.work(lambda:tasks.prepare(root,[],client,task_id),page.review)
+        page.metadata.stop();page.metadata.notice.pack_forget();page.resuming=True
+        task_id=chosen[0];root=page.app.path.get();client=page.client();page.status.set('2/3 ｜ 前回の続き ｜ ダウンロード・照合中');window.destroy();page.app.work(lambda:tasks.prepare(root,[],client,task_id),page.review,job='transfer')
     ttk.Button(window,text='選択した作業を再開',command=resume,style='Accent.TButton').pack(side='right',padx=12,pady=10)
     def discard():
         chosen=tree.selection()
         if not chosen or page.app.busy:return
         if msg.askokcancel('作業途中の更新を破棄','この作業の取得済みファイルと未適用の変更案を削除します。導入済みの曲は変更されません。',parent=window):
-            task_id=chosen[0];page.app.work(lambda:tasks.discard(task_id),lambda _:window.destroy())
+            task_id=chosen[0];page.app.work(lambda:tasks.discard(task_id),lambda _:(window.destroy(),page.metadata.offer_pending()))
     ttk.Button(window,text='選択した作業を破棄',command=discard).pack(side='left',padx=12,pady=10)
